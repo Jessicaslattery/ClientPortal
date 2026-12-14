@@ -2,7 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 
-type RoadmapWeek = { week: number; focus: string; priority: string; milestone: string };
+type RoadmapWeek = { week: number; acquireFocus?: string; retainFocus?: string; scaleFocus?: string; focus?: string; priority: string; milestone: string };
 
 export default async function RoadmapPage() {
   const session = await requireAuth("client");
@@ -65,20 +65,22 @@ export default async function RoadmapPage() {
 
       {phases.map((phase) => (
         <div key={phase.label} className="space-y-3">
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-baseline gap-3 mb-1">
             <h2 className="text-xl font-[300] text-[#1A1917] uppercase">
               {phase.label}
             </h2>
             <span className="text-xs text-[#b0a89e] tracking-wide">{phase.subLabel}</span>
-            {phase.focus && (
-              <span
-                className="px-3 py-0.5 rounded-full text-[10px] tracking-[0.1em] uppercase font-medium text-white"
-                style={{ backgroundColor: phase.color }}
-              >
-                {phase.focus}
-              </span>
-            )}
           </div>
+
+          {phase.focus && (
+            <div
+              className="rounded-2xl px-5 py-4 mb-1"
+              style={{ backgroundColor: phase.color + "12", border: `1px solid ${phase.color}30` }}
+            >
+              <p className="text-[9px] tracking-[0.18em] uppercase mb-1" style={{ color: phase.color }}>Monthly goal</p>
+              <p className="text-sm text-[#1A1917] leading-relaxed font-[300]">{phase.focus}</p>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {phase.weeks.map((w) => {
@@ -86,7 +88,7 @@ export default async function RoadmapPage() {
               weekStart.setDate(weekStart.getDate() + (w.week - 1) * 7);
               const weekEnd = new Date(weekStart);
               weekEnd.setDate(weekEnd.getDate() + 6);
-              const hasContent = w.focus || w.priority || w.milestone;
+              const hasContent = w.focus || w.acquireFocus || w.retainFocus || w.scaleFocus || w.priority || w.milestone;
 
               return (
                 <div
@@ -109,10 +111,32 @@ export default async function RoadmapPage() {
                     <p className="text-xs text-[#b0a89e] italic">Not yet planned</p>
                   ) : (
                     <div className="space-y-3">
-                      {w.focus && (
+                      {w.focus && !w.acquireFocus && !w.retainFocus && !w.scaleFocus && (
                         <div>
                           <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Weekly focus</p>
                           <p className="text-sm text-[#1A1917] leading-relaxed">{w.focus}</p>
+                        </div>
+                      )}
+                      {(w.acquireFocus || w.retainFocus || w.scaleFocus) && (
+                        <div className="space-y-2">
+                          {w.acquireFocus && (
+                            <div className="flex gap-2 items-start">
+                              <span className="mt-0.5 shrink-0 text-[9px] tracking-[0.08em] uppercase font-medium px-2 py-0.5 rounded-full bg-[#2D6A4F]/10 text-[#2D6A4F]">Acquire</span>
+                              <p className="text-sm text-[#1A1917] leading-relaxed">{w.acquireFocus}</p>
+                            </div>
+                          )}
+                          {w.retainFocus && (
+                            <div className="flex gap-2 items-start">
+                              <span className="mt-0.5 shrink-0 text-[9px] tracking-[0.08em] uppercase font-medium px-2 py-0.5 rounded-full bg-[#9B7DB8]/10 text-[#9B7DB8]">Retain</span>
+                              <p className="text-sm text-[#1A1917] leading-relaxed">{w.retainFocus}</p>
+                            </div>
+                          )}
+                          {w.scaleFocus && (
+                            <div className="flex gap-2 items-start">
+                              <span className="mt-0.5 shrink-0 text-[9px] tracking-[0.08em] uppercase font-medium px-2 py-0.5 rounded-full bg-[#C8B89A]/20 text-[#8a6d4a]">Scale</span>
+                              <p className="text-sm text-[#1A1917] leading-relaxed">{w.scaleFocus}</p>
+                            </div>
+                          )}
                         </div>
                       )}
                       {w.priority && (

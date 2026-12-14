@@ -88,16 +88,16 @@ export default async function ClientHomePage() {
         <h1 className="text-5xl font-[200] text-[#1A1917] leading-tight">
           {profile.founderName.includes("&") ? profile.founderName.split(" ").slice(0, -1).join(" ") : profile.founderName.split(" ")[0]}
         </h1>
-        <p className="mt-1.5 text-xs tracking-[0.1em] text-[#7B746B]">Growth Partnership</p>
+        <p className="mt-1.5 text-xs tracking-[0.1em] text-[#7B746B]">Consulting Partnership</p>
       </div>
 
       {/* Stats row: hairline top border tiles */}
       <div className="grid grid-cols-4 gap-6">
         {[
-          { label: "Completed this week", value: completedTasksThisWeek },
-          { label: "Goals on track", value: goalsOnTrack },
-          { label: "Open tasks", value: profile.tasks.length },
-          { label: "Goals total", value: profile.goals.length },
+          { label: "My goals", value: profile.goals.length },
+          { label: "On track", value: goalsOnTrack },
+          { label: "Open actions", value: profile.tasks.length },
+          { label: "Done this week", value: completedTasksThisWeek },
         ].map((stat) => (
           <div key={stat.label} className="border-t border-[#1A1917] pt-4">
             <p className="text-[9px] tracking-[0.2em] uppercase text-[#7B746B]">{stat.label}</p>
@@ -253,7 +253,6 @@ export default async function ClientHomePage() {
             { label: "Tasks", href: "/tasks" },
             { label: "Goals", href: "/goals" },
             { label: "Wins", href: "/wins" },
-            { label: "Deliverables", href: "/deliverables" },
             { label: "Messages", href: "/messages" },
           ].map((link) => (
             <Link

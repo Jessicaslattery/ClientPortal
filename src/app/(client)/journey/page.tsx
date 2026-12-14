@@ -80,7 +80,7 @@ export default async function JourneyPage() {
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-1">Your story</p>
         <h1 className="text-4xl font-[200] text-[#1A1917]">My Journey</h1>
         <p className="mt-1.5 text-sm text-[#7a7268]">
-          "Growth Partnership" · Started{" "}
+          "Consulting Partnership" · Started{" "}
           {new Date(profile.startDate).toLocaleDateString("en-AU", {
             month: "long",
             year: "numeric",

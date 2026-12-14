@@ -5,10 +5,8 @@ import {
   calculateHealthScore,
   getWeekStart,
   getPreviousWeekStarts,
-  formatWeekLabel,
 } from "@/lib/healthScore";
 import { HealthScoreHero } from "@/components/client/HealthScoreHero";
-import { WeeklyScorecardForm } from "@/components/client/WeeklyScorecardForm";
 import { RunwayGauge } from "@/components/client/RunwayGauge";
 import { PLSnapshot } from "@/components/client/PLSnapshot";
 import { ContentScoreChart } from "@/components/client/ContentScoreChart";
@@ -154,34 +152,14 @@ export default async function HealthPage() {
     ratio: w.ratio,
   }));
 
-  // History for scorecard (exclude current week)
-  const mapRow = (s: NonNullable<ReturnType<typeof byWeek.get>>) => ({
-    weekStart: s.weekStart,
-    revenue: s.revenue,
-    leads: s.leads,
-    callsBooked: s.callsBooked,
-    callsConverted: s.callsConverted,
-    contentPieces: s.contentPieces,
-    hoursWorked: s.hoursWorked,
-    energyScore: s.energyScore,
-    contentEnquiries: s.contentEnquiries,
-    currentClients: s.currentClients ?? null,
-    cancellations: s.cancellations ?? null,
-    avgClientValue: s.avgClientValue ?? null,
-    followerGrowth: s.followerGrowth ?? null,
-    bestPerformingPost: s.bestPerformingPost ?? null,
-    biggestWin: s.biggestWin ?? null,
-    biggestBlock: s.biggestBlock ?? null,
-  });
-
-  const history = weekStarts
-    .slice(0, -1)
-    .map((w) => byWeek.get(w.toISOString()))
-    .filter((s): s is NonNullable<typeof s> => s != null)
-    .map(mapRow)
-    .reverse();
-
-  const currentWeekForForm = thisWeekData ? mapRow(thisWeekData) : null;
+  const currentWeekForForm = thisWeekData ? {
+    revenue: thisWeekData.revenue,
+    leads: thisWeekData.leads,
+    callsBooked: thisWeekData.callsBooked,
+    callsConverted: thisWeekData.callsConverted,
+    contentPieces: thisWeekData.contentPieces,
+    energyScore: thisWeekData.energyScore,
+  } : null;
 
   return (
     <div className="space-y-8 pb-16">
@@ -198,15 +176,40 @@ export default async function HealthPage() {
       {/* Hero: Health Score */}
       <HealthScoreHero breakdown={breakdown} insight={insight} />
 
-      {/* Row: Scorecard + Runway */}
+      {/* Scorecard status + Runway */}
       <div className="grid grid-cols-3 gap-6">
         <div className="col-span-2">
-          <WeeklyScorecardForm
-            currentWeek={currentWeekForForm}
-            targets={defaultTargets}
-            history={history}
-            totalExpenses={totalMonthlyExpenses}
-          />
+          <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6">
+            <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268] mb-3">This week&apos;s numbers</p>
+            {currentWeekForForm ? (
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { label: "Revenue", value: currentWeekForForm.revenue != null ? `$${currentWeekForForm.revenue.toLocaleString("en-AU")}` : "—" },
+                  { label: "Leads", value: currentWeekForForm.leads ?? "—" },
+                  { label: "Calls booked", value: currentWeekForForm.callsBooked ?? "—" },
+                  { label: "Converted", value: currentWeekForForm.callsConverted ?? "—" },
+                  { label: "Content pieces", value: currentWeekForForm.contentPieces ?? "—" },
+                  { label: "Energy", value: currentWeekForForm.energyScore ? `${currentWeekForForm.energyScore}/10` : "—" },
+                ].map((s) => (
+                  <div key={s.label} className="border-t border-[#EDEBE6] pt-3">
+                    <p className="text-[9px] tracking-[0.15em] uppercase text-[#b0a89e] mb-1">{s.label}</p>
+                    <p className="text-xl font-[300] text-[#1A1917]">{String(s.value)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <p className="text-sm text-[#7a7268]">No numbers yet this week.</p>
+                <p className="text-xs text-[#b0a89e] mt-1">Complete your weekly check-in and your scorecard updates automatically.</p>
+                <a
+                  href="/check-in"
+                  className="inline-block mt-4 text-xs tracking-[0.1em] uppercase text-[#8C735A] hover:opacity-70 transition-opacity"
+                >
+                  Complete check-in →
+                </a>
+              </div>
+            )}
+          </div>
         </div>
         <div className="space-y-6">
           <RunwayGauge

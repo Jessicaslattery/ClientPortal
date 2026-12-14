@@ -67,7 +67,7 @@ export function NewClientForm() {
                 className="w-full appearance-none rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm focus:outline-none focus:border-[#C8B89A] transition-colors cursor-pointer"
               >
                 <option value="" disabled>Select a package…</option>
-                <option value="Growth Partnership">Growth Partnership</option>
+                <option value="Consulting Partnership">Consulting Partnership</option>
                 <option value="Socials Strategy">Socials Strategy</option>
               </select>
               <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
@@ -228,8 +228,6 @@ export function NewClientForm() {
             { key: "roadmap",          label: "Roadmap",           desc: "Phase-by-phase business roadmap" },
             { key: "content-calendar", label: "Content Calendar",  desc: "Content planning calendar" },
             { key: "session-notes",    label: "Session Notes",     desc: "Notes from your sessions" },
-            { key: "deliverables",     label: "Deliverables",      desc: "Files and deliverables" },
-            { key: "resources",        label: "Resources",         desc: "Library of resources and tools" },
             { key: "check-in",         label: "Check-in",          desc: "Weekly check-in form" },
             { key: "social-strategy",  label: "Social Strategy",   desc: "Post plan, story plan, audit" },
           ].map((f) => (
