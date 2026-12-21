@@ -1,9 +1,7 @@
 import { DEFAULT_STEPS } from "@/lib/content";
 import { requireAuth } from "@/lib/auth";
-import { getContent, getLabelOverrides, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
+import { getContent, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
 import { saveContentAction } from "./actions";
-import { FormWordingEditor } from "./FormWordingEditor";
-import formStrings from "@/lib/formStrings.json";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +22,6 @@ export default async function SettingsPage() {
     "onboarding:steps:social",
   ];
   const c = await getContent(keys);
-  const labels = await getLabelOverrides();
   for (const k of ["onboarding:steps:consulting", "onboarding:steps:social"] as const) {
     if (!c[k]) c[k] = DEFAULT_STEPS.join("\n");
   }
@@ -48,12 +45,9 @@ export default async function SettingsPage() {
         <p className="mt-1.5 text-sm text-[#7a7268]">Edit wording used across the portal. Clear a box and save to go back to the built-in version.</p>
       </div>
 
-      <section className="space-y-3">
-        <h2 className="text-lg text-[#1A1917]">Form wording</h2>
-        <p className="text-xs text-[#7a7268]">
-          Change the wording of questions, section titles, hints and placeholders on the client onboarding and check-in forms. Only the wording changes. The answers are saved the same way.
-        </p>
-        <FormWordingEditor forms={formStrings as Record<string, string[]>} initial={labels} />
+      <section className="space-y-2">
+        <h2 className="text-lg text-[#1A1917]">Forms</h2>
+        <p className="text-sm text-[#7a7268]">Question wording now lives in its own section. <a href="/forms" className="underline text-[#8C735A]">Open Forms</a></p>
       </section>
 
       <form action={saveContentAction} className="space-y-10">

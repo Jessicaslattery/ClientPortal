@@ -47,3 +47,24 @@ export async function saveLabelsAction(labels: Record<string, string>) {
   }
   revalidatePath("/", "layout");
 }
+
+// Saves wording for ONE form without disturbing the other forms' wording.
+// `edits` maps original text -> new text for every item shown on that form (blank = reset).
+export async function saveFormWordingAction(edits: Record<string, string>) {
+  await requireAuth("founder");
+  const row = await prisma.appContent.findUnique({ where: { key: "labels" } });
+  let current: Record<string, string> = {};
+  try { current = row ? JSON.parse(row.value) : {}; } catch {}
+  for (const [orig, next] of Object.entries(edits)) {
+    const v = typeof next === "string" ? next.trim() : "";
+    if (v && v !== orig) current[orig] = v;
+    else delete current[orig];
+  }
+  if (Object.keys(current).length === 0) {
+    await prisma.appContent.deleteMany({ where: { key: "labels" } });
+  } else {
+    const value = JSON.stringify(current);
+    await prisma.appContent.upsert({ where: { key: "labels" }, create: { key: "labels", value }, update: { value } });
+  }
+  revalidatePath("/", "layout");
+}
