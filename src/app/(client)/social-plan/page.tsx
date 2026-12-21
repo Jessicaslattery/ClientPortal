@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { ContentCalendarSection } from "@/components/client/ContentCalendarSection";
 import { SocialPlanView } from "@/components/client/SocialPlanView";
 
 const MONTHS = [
@@ -34,7 +35,7 @@ export default async function SocialPlanPage() {
         <h1 className="text-4xl font-[200] text-[#1A1917]">
           Content Strategy
         </h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">Your monthly content strategy: for day-to-day planning, see Content Calendar</p>
+        <p className="mt-1.5 text-sm text-[#7a7268]">Your monthly content strategy, story outlines and day-to-day content calendar</p>
       </div>
 
       <SocialPlanView
@@ -60,6 +61,10 @@ export default async function SocialPlanPage() {
         currentYear={currentYear}
         months={MONTHS}
       />
+
+      <div className="border-t border-[#EDEBE6] pt-10">
+        <ContentCalendarSection clientProfileId={session.clientProfileId} />
+      </div>
     </div>
   );
 }

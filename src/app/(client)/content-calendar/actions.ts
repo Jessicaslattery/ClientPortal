@@ -16,6 +16,7 @@ export async function updatePostStatus(postId: string, status: string) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function updatePostOutcome(postId: string, outcome: string) {
@@ -28,6 +29,7 @@ export async function updatePostOutcome(postId: string, outcome: string) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function logPostMetrics(formData: FormData) {
@@ -57,6 +59,7 @@ export async function logPostMetrics(formData: FormData) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function addClientPost(formData: FormData) {
@@ -99,6 +102,7 @@ export async function addClientPost(formData: FormData) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function addClientStory(formData: FormData) {
@@ -126,6 +130,7 @@ export async function addClientStory(formData: FormData) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function deleteClientPost(postId: string) {
@@ -139,6 +144,7 @@ export async function deleteClientPost(postId: string) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function approvePost(postId: string) {
@@ -151,6 +157,7 @@ export async function approvePost(postId: string) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function requestPostChanges(formData: FormData) {
@@ -167,6 +174,7 @@ export async function requestPostChanges(formData: FormData) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function updatePostDetails(formData: FormData) {
@@ -202,6 +210,7 @@ export async function updatePostDetails(formData: FormData) {
   }
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function reschedulePost(postId: string, newDateISO: string) {
@@ -226,6 +235,7 @@ export async function reschedulePost(postId: string, newDateISO: string) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }
 
 export async function submitAnalytics(formData: FormData) {
@@ -260,4 +270,5 @@ export async function submitAnalytics(formData: FormData) {
   });
 
   revalidatePath("/content-calendar");
+  revalidatePath("/social-plan");
 }

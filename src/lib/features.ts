@@ -18,8 +18,7 @@ export const FEATURE_GROUPS = [
     title: "Socials Strategy",
     note: "Included for every client, consulting or socials-only",
     items: [
-      { key: "content-calendar", label: "Content Calendar", desc: "Content planning calendar" },
-      { key: "social-strategy", label: "Social Strategy", desc: "Post plan, story plan, audit and analytics" },
+      { key: "social-strategy", label: "Social Strategy", desc: "Social plan with content calendar, story outlines, audit and analytics" },
     ],
   },
   {

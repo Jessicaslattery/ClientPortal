@@ -87,10 +87,6 @@ export function SocialPlanView({
           <h2 className="text-xl font-[300] text-[#1A1917]">{planMonth} {planYear}</h2>
           <p className="text-xs text-[#b0a89e] mt-0.5">Your monthly content strategy</p>
         </div>
-        <Link href="/content-calendar"
-          className="px-4 py-2 rounded-2xl bg-[#1A1917] text-[#FAFAF8] text-xs tracking-[0.1em] uppercase hover:bg-[#2C2520] transition-colors">
-          Go to Content Calendar
-        </Link>
       </div>
 
       {!currentPlan && (
@@ -118,7 +114,7 @@ export function SocialPlanView({
           )}
 
           {currentPlan.brandVoiceNotes && <ContentSection title="Brand Voice & Positioning" content={currentPlan.brandVoiceNotes} />}
-          {currentPlan.storyOutlines && <ContentSection title="Daily Story Outlines · Weeks 1 & 2" content={currentPlan.storyOutlines} />}
+          {currentPlan.storyOutlines && <div id="story-outlines"><ContentSection title="Daily Story Outlines · Weeks 1 & 2" content={currentPlan.storyOutlines} /></div>}
           {currentPlan.dailyPostingGuide && <ContentSection title="Daily Posting Guide" content={currentPlan.dailyPostingGuide} />}
           {currentPlan.socialAudit && <ContentSection title="Last Month Audit" content={currentPlan.socialAudit} />}
         </>
