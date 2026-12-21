@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
@@ -8,6 +9,7 @@ import { revalidatePath } from "next/cache";
 
 export async function submitQuestionnaireAction(type: string, formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Saved a questionnaire");
   if (!session.clientProfileId) redirect("/login");
 
   const answers: Record<string, string> = {};

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { logActivity } from "@/lib/activity";
 
 export const CONSULTING_STEP_COUNT = 5;
 export const SOCIAL_STEP_COUNT = 6;
@@ -89,6 +90,7 @@ async function nameOf(clientProfileId: string) {
 export async function afterOnboardingQuestionnaire(clientProfileId: string, which: "onboarding" | "goal") {
   const who = await nameOf(clientProfileId);
   const label = which === "goal" ? "goal setting questionnaire" : "onboarding questionnaire";
+  await logActivity(clientProfileId, `Finished the ${label}`);
   await completeOnboardingStep(clientProfileId, which === "goal" ? 4 : 3).catch(() => {});
   await createFounderTask(clientProfileId, `Read ${who.split(" (")[0]}'s ${label}`, `They just submitted it. Find the answers on their client profile.`).catch(() => {});
   await notifyFounder({
@@ -102,6 +104,7 @@ export async function afterOnboardingQuestionnaire(clientProfileId: string, whic
 export async function notifyIgConnected(smsProfileClientId: string | null | undefined, username?: string) {
   if (!smsProfileClientId) return;
   const who = await nameOf(smsProfileClientId);
+  await logActivity(smsProfileClientId, `Connected Instagram${username ? ` (@${username})` : ""}`);
   await completeOnboardingStep(smsProfileClientId, stepNumber(await pkgOf(smsProfileClientId), "ig")).catch(() => {});
   await notifyFounder({
     kind: "instagram-connected",
@@ -114,6 +117,7 @@ export async function notifyIgConnected(smsProfileClientId: string | null | unde
 // Client says they've booked their first call.
 export async function clientBookedFirstCall(clientProfileId: string) {
   const who = await nameOf(clientProfileId);
+  await logActivity(clientProfileId, "Booked their first call");
   await completeOnboardingStep(clientProfileId, stepNumber(await pkgOf(clientProfileId), "call")).catch(() => {});
   await notifyFounder({
     kind: "call-booked",

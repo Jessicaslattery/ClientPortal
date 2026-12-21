@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { generateOnboardingContext } from "@/lib/agent";
+import { logActivity } from "@/lib/activity";
 import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
 import { ONBOARDING_PARTS, partType } from "@/lib/onboardingParts";
 
@@ -94,6 +95,8 @@ export async function submitConsultingOnboarding(
   if (!ONBOARDING_PARTS.some((p) => p.id === part)) return { error: "Unknown section." };
   formData.delete("part");
   const answers = collectFormData(formData);
+
+  await logActivity(cid, `Saved onboarding section: ${ONBOARDING_PARTS.find((x) => x.id === part)?.title ?? part}`);
 
   // Save this part on its own (replacing any earlier save of the same part)
   await prisma.questionnaireResponse.deleteMany({ where: { clientProfileId: cid, type: partType(part) } });

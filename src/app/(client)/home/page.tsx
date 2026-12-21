@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookCallForm } from "@/components/client/BookCallForm";
+import { nextRecurringCall } from "@/lib/recurringCall";
+import { getOnboardingLinks } from "@/lib/content";
 import { getStartSteps } from "@/lib/gettingStarted";
 import { GettingStarted, type StartStep } from "@/components/client/GettingStarted";
 import { WinLogForm } from "@/components/client/WinLogForm";
@@ -76,6 +77,15 @@ export default async function ClientHomePage() {
     lastCheckIn && new Date(lastCheckIn.createdAt) >= weekStart;
 
   const nextCall = profile.calls[0];
+  const recurringAt = nextRecurringCall(profile);
+  const bookingUrl = profile.callBookingUrl || (await getOnboardingLinks()).bookingUrl;
+  // Show whichever is sooner: a specific booked call, or the next slot in their recurring meeting
+  const upcomingCall =
+    nextCall && (!recurringAt || new Date(nextCall.scheduledAt) <= recurringAt)
+      ? { when: new Date(nextCall.scheduledAt), title: nextCall.title, meetUrl: nextCall.meetUrl ?? profile.callMeetUrl }
+      : recurringAt
+        ? { when: recurringAt, title: null as string | null, meetUrl: profile.callMeetUrl }
+        : null;
   const recentMessages = profile.messages;
 
   return (
@@ -121,35 +131,34 @@ export default async function ClientHomePage() {
       <div className="grid grid-cols-2 gap-6 border-t border-[#EDEBE6] pt-8">
         {/* Next call */}
         <div className="border border-[#EDEBE6] rounded-xl p-6">
-          <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-4">Weekly Call</p>
-          {nextCall ? (
+          <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-4">{profile.callCadence === "monthly" ? "Monthly Call" : "Weekly Call"}</p>
+          {upcomingCall ? (
             <div>
               <p className="text-2xl font-[200] text-[#1A1917]">
-                {new Date(nextCall.scheduledAt).toLocaleDateString("en-AU", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                })}
+                {upcomingCall.when.toLocaleDateString("en-AU", { timeZone: "Australia/Brisbane", weekday: "long", day: "numeric", month: "long" })}
               </p>
-              <p className="text-xs text-[#7B746B] mt-1">{nextCall.title}</p>
-              <p className="text-xs text-[#7B746B] mt-0.5">
-                {new Date(nextCall.scheduledAt).toLocaleTimeString("en-AU", { timeZone: "Australia/Brisbane", hour: "numeric", minute: "2-digit" })} (Brisbane time)
+              <p className="text-sm text-[#1A1917] mt-1">
+                {upcomingCall.when.toLocaleTimeString("en-AU", { timeZone: "Australia/Brisbane", hour: "numeric", minute: "2-digit" })}
+                <span className="text-xs text-[#7B746B]"> Brisbane time</span>
               </p>
-              {nextCall.meetUrl && (
-                <a href={nextCall.meetUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
-                  Join call
+              {upcomingCall.title && <p className="text-xs text-[#7B746B] mt-0.5">{upcomingCall.title}</p>}
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                {upcomingCall.meetUrl && (
+                  <a href={upcomingCall.meetUrl} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+                    Join call
+                  </a>
+                )}
+                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#8C735A] hover:text-[#1A1917] transition-colors">
+                  Need a different time? →
                 </a>
-              )}
-              <div className="mt-4 border-t border-[#EDEBE6] pt-4">
-                <BookCallForm />
               </div>
             </div>
           ) : (
             <div>
               <p className="text-sm text-[#7B746B]">No call scheduled yet.</p>
-              <div className="mt-4">
-                <BookCallForm />
-              </div>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+                Book your call
+              </a>
             </div>
           )}
         </div>

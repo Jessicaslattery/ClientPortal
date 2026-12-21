@@ -78,3 +78,24 @@ export async function saveCallNotesAction(
   revalidatePath("/tasks", "page");
   return { success: true };
 }
+
+export async function saveRecurringCallAction(clientId: string, formData: FormData): Promise<{ error?: string }> {
+  await requireAuth("founder");
+  const weekdayRaw = formData.get("callWeekday") as string;
+  const time = ((formData.get("callTime") as string) ?? "").trim();
+  const cadence = (formData.get("callCadence") as string) === "monthly" ? "monthly" : "weekly";
+  const meet = ((formData.get("callMeetUrl") as string) ?? "").trim();
+  const booking = ((formData.get("callBookingUrl") as string) ?? "").trim();
+  if (!weekdayRaw && !time) {
+    // Clearing the fields removes the recurring call
+    await prisma.clientProfile.update({ where: { id: clientId }, data: { callWeekday: null, callTime: null, callCadence: null, callMeetUrl: meet || null, callBookingUrl: booking || null } });
+  } else {
+    const weekday = Number(weekdayRaw);
+    if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6 || !/^\d{1,2}:\d{2}$/.test(time)) return { error: "Pick a day and a time." };
+    await prisma.clientProfile.update({ where: { id: clientId }, data: { callWeekday: weekday, callTime: time, callCadence: cadence, callMeetUrl: meet || null, callBookingUrl: booking || null } });
+  }
+  revalidatePath(`/clients/${clientId}`);
+  revalidatePath("/home");
+  revalidatePath("/social/overview");
+  return {};
+}

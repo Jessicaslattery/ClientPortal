@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
@@ -9,6 +10,7 @@ export async function requestSocialPlanAction(
   _formData: FormData
 ): Promise<{ error?: string; success?: string }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Requested their social plan");
   const cid = session.clientProfileId;
   if (!cid) return { error: "Client profile not found." };
 

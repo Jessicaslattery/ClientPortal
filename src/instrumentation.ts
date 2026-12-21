@@ -24,6 +24,15 @@ export async function register() {
     );
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "DeviceToken_token_key" ON "DeviceToken"("token")`);
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "DeviceToken_userId_idx" ON "DeviceToken"("userId")`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callWeekday" INTEGER`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callTime" TEXT`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callCadence" TEXT`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callMeetUrl" TEXT`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callBookingUrl" TEXT`);
+    await prisma.$executeRawUnsafe(
+      `CREATE TABLE IF NOT EXISTS "ActivityLog" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "kind" TEXT NOT NULL DEFAULT 'action', "summary" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ActivityLog_pkey" PRIMARY KEY ("id"))`
+    );
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ActivityLog_clientProfileId_createdAt_idx" ON "ActivityLog"("clientProfileId", "createdAt")`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }

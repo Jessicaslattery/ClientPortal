@@ -109,6 +109,11 @@ model ClientProfile {
   hiddenTabs         String[]  @default([])
   package            String    @default("consulting")
   welcomeVideoUrl    String?
+  callWeekday        Int?     // recurring call: 0 = Sunday ... 6 = Saturday
+  callTime           String?  // recurring call time, Brisbane, e.g. "15:53"
+  callCadence        String?  // "weekly" | "monthly"
+  callMeetUrl        String?  // the recurring meeting's Google Meet link
+  callBookingUrl     String?  // this client's own call booking / change-time link
   kickoffCallUrl     String?
   ownedByUserId      String?   // null = founder-owned; set to staff user ID for staff's own clients
 
@@ -1212,4 +1217,15 @@ model DeviceToken {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+}
+
+// What each client has done in the portal (shown to the founder on the client profile)
+model ActivityLog {
+  id              String   @id @default(cuid())
+  clientProfileId String
+  kind            String   @default("action")
+  summary         String
+  createdAt       DateTime @default(now())
+
+  @@index([clientProfileId, createdAt])
 }

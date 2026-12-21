@@ -2,6 +2,8 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { nextRecurringCall } from "@/lib/recurringCall";
+import { getOnboardingLinks } from "@/lib/content";
 import { getStartSteps } from "@/lib/gettingStarted";
 import { GettingStarted } from "@/components/client/GettingStarted";
 
@@ -28,6 +30,13 @@ export default async function SmsOverviewPage() {
     },
   });
 
+  const callProfile = await prisma.clientProfile.findUnique({
+    where: { id: session.clientProfileId },
+    select: { callWeekday: true, callTime: true, callCadence: true, callMeetUrl: true, callBookingUrl: true },
+  });
+  const nextCallAt = callProfile ? nextRecurringCall(callProfile) : null;
+  const bookingUrl = callProfile?.callBookingUrl || (await getOnboardingLinks()).bookingUrl;
+
   const plan = smsProfile?.monthPlans[0] ?? null;
   const report = plan?.monthlyReport ?? null;
   const posts = plan?.postOutlines ?? [];
@@ -47,19 +56,29 @@ export default async function SmsOverviewPage() {
 
       <GettingStarted steps={startSteps} />
 
-      {/* Book a call */}
-      <a
-        href="https://calendar.app.google/dJtAeocXfshGJdNp6"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center justify-between border border-[#C8B89A]/40 bg-[#FDFCF9] rounded-xl px-6 py-4 hover:border-[#C8B89A] transition-colors group"
-      >
+      {/* Monthly call */}
+      <div className="border border-[#C8B89A]/40 bg-[#FDFCF9] rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[9px] tracking-[0.22em] uppercase text-[#8C735A] mb-0.5">Monthly Call</p>
-          <p className="text-sm text-[#1A1917] font-[300]">Book your call with your strategist</p>
+          {nextCallAt ? (
+            <p className="text-sm text-[#1A1917] font-[300]">
+              {nextCallAt.toLocaleDateString("en-AU", { timeZone: "Australia/Brisbane", weekday: "long", day: "numeric", month: "long" })} at{" "}
+              {nextCallAt.toLocaleTimeString("en-AU", { timeZone: "Australia/Brisbane", hour: "numeric", minute: "2-digit" })}
+              <span className="text-xs text-[#7a7268]"> Brisbane time</span>
+            </p>
+          ) : (
+            <p className="text-sm text-[#1A1917] font-[300]">Book your call with your strategist</p>
+          )}
         </div>
-        <span className="text-[#8C735A] text-sm group-hover:translate-x-0.5 transition-transform">→</span>
-      </a>
+        <div className="flex items-center gap-3">
+          {callProfile?.callMeetUrl && nextCallAt && (
+            <a href={callProfile.callMeetUrl} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">Join call</a>
+          )}
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#8C735A] hover:text-[#1A1917]">
+            {nextCallAt ? "Need a different time? →" : "Book your call →"}
+          </a>
+        </div>
+      </div>
 
       {/* Quick links with real counts */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

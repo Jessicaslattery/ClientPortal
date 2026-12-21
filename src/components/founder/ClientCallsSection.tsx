@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { scheduleCallAction } from "@/app/(founder)/clients/[id]/call-actions";
+import { scheduleCallAction, saveRecurringCallAction } from "@/app/(founder)/clients/[id]/call-actions";
 
 type Call = {
   id: string;
@@ -14,12 +14,84 @@ type Call = {
   transcript: string | null;
 };
 
+type Recurring = { weekday: number | null; time: string | null; cadence: string | null; meetUrl: string | null; bookingUrl: string | null; isSocial: boolean };
+
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function RecurringCallForm({ clientId, rec }: { clientId: string; rec: Recurring }) {
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState("");
+  const defWeekday = rec.weekday ?? (rec.isSocial ? 1 : 2);
+  const defCadence = rec.cadence ?? (rec.isSocial ? "monthly" : "weekly");
+  const summary =
+    rec.weekday != null && rec.time
+      ? `${rec.cadence === "monthly" ? "First" : "Every"} ${DAY_NAMES[rec.weekday]}${rec.cadence === "monthly" ? " of the month" : ""} at ${rec.time} (Brisbane)`
+      : "Not set yet. Once the client books, enter their slot here and it shows on their home page.";
+  const label = "block text-[10px] tracking-[0.08em] text-[#b0a89e] mb-1";
+  const input = "w-full text-xs border border-[#EDEBE6] rounded-lg px-2 py-1.5";
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        start(async () => {
+          const r = await saveRecurringCallAction(clientId, fd);
+          setMsg(r.error ?? "Saved. This now shows on the client's home page.");
+        });
+      }}
+      className="mb-5 pb-5 border-b border-[#EDEBE6] space-y-3"
+    >
+      <div>
+        <p className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Recurring call</p>
+        <p className="text-sm text-[#1A1917] mt-1">{summary}</p>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div>
+          <label className={label}>How often</label>
+          <select name="callCadence" defaultValue={defCadence} className={input}>
+            <option value="weekly">Every week</option>
+            <option value="monthly">First of each month</option>
+          </select>
+        </div>
+        <div>
+          <label className={label}>Day</label>
+          <select name="callWeekday" defaultValue={String(defWeekday)} className={input}>
+            {DAY_NAMES.map((d, i) => (
+              <option key={d} value={i}>{d}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className={label}>Time (Brisbane)</label>
+          <input type="time" name="callTime" defaultValue={rec.time ?? ""} className={input} />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label className={label}>Call booking link (client uses it to book or change their time)</label>
+          <input name="callBookingUrl" defaultValue={rec.bookingUrl ?? ""} placeholder="Leave blank to use your main booking link" className={input} />
+        </div>
+        <div>
+          <label className={label}>Google Meet link (the &quot;Join call&quot; button)</label>
+          <input name="callMeetUrl" defaultValue={rec.meetUrl ?? ""} placeholder="https://meet.google.com/..." className={input} />
+        </div>
+      </div>
+      <div className="flex items-center gap-3">
+        <button disabled={pending} className="text-xs px-4 py-2 rounded-lg bg-[#1A1917] text-white disabled:opacity-50">{pending ? "Saving..." : "Save recurring call"}</button>
+        {msg && <span className="text-xs text-[#7a7268]">{msg}</span>}
+      </div>
+    </form>
+  );
+}
+
 export function ClientCallsSection({
   clientId,
   calls,
+  recurring,
 }: {
   clientId: string;
   calls: Call[];
+  recurring?: Recurring;
 }) {
   const [showForm, setShowForm] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -62,6 +134,8 @@ export function ClientCallsSection({
           </button>
         </div>
       </div>
+
+      {recurring && <RecurringCallForm clientId={clientId} rec={recurring} />}
 
       {showForm && (
         <form onSubmit={handleSubmit} className="mb-4 space-y-3 pb-4 border-b border-[#EDEBE6]">

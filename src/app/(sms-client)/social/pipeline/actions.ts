@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -9,6 +10,7 @@ const STAGES = ["scripting", "filming", "editing", "scheduled", "posted"] as con
 
 export async function createContentPiece(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a content piece to the pipeline");
   if (!session.clientProfileId) redirect("/login");
 
   const now = new Date();
@@ -79,6 +81,7 @@ export async function updateContentPiece(id: string, formData: FormData) {
 
 export async function advanceStage(id: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Moved a content piece forward");
   if (!session.clientProfileId) redirect("/login");
 
   const piece = await prisma.contentPost.findFirst({
@@ -106,6 +109,7 @@ export async function deleteContentPiece(id: string) {
 
 export async function saveContentIdea(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Saved a content idea");
   if (!session.clientProfileId) redirect("/login");
 
   const idea = (formData.get("idea") as string)?.trim();

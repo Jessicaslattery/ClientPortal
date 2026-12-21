@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { getWeekStart } from "@/lib/healthScore";
 import { revalidatePath } from "next/cache";
@@ -22,6 +23,7 @@ export async function submitSocialCheckIn(
   formData: FormData
 ): Promise<State> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Submitted their weekly check-in");
   if (session.clientProfileId !== clientProfileId) return { error: "Not authorised." };
 
   const weekStart = getCurrentWeekStart();
@@ -91,6 +93,7 @@ export async function submitConsultingCheckIn(
   formData: FormData
 ): Promise<State> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Submitted their weekly check-in");
   if (session.clientProfileId !== clientProfileId) return { error: "Not authorised." };
 
   const weekStart = getCurrentWeekStart();
@@ -208,6 +211,7 @@ export async function submitCheckIn(
   formData: FormData
 ): Promise<State> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Submitted their weekly check-in");
 
   if (session.clientProfileId !== clientProfileId) {
     return { error: "Not authorised." };

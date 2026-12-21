@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
         </div>
         {unread > 0 && (
           <form action={markAllNotificationsReadAction}>
-            <button className="text-xs text-[#7a7268] hover:text-[#1A1917]">Mark all read</button>
+            <button className="text-xs text-[#7a7268] hover:text-[#1A1917]">Clear all</button>
           </form>
         )}
       </div>
@@ -39,7 +39,7 @@ export default async function NotificationsPage() {
               {n.link && <Link href={n.link} className="text-xs text-[#1A1917] underline">Open</Link>}
               {!n.readAt && (
                 <form action={markNotificationReadAction.bind(null, n.id)}>
-                  <button className="text-[10px] text-[#b0a89e] hover:text-[#1A1917]">Mark read</button>
+                  <button className="text-[10px] text-[#b0a89e] hover:text-[#1A1917]">Done</button>
                 </form>
               )}
             </div>
