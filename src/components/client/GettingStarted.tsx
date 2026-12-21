@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { markStepSeenAction, markCallBookedAction } from "@/app/(client)/getting-started-actions";
 
 export type StartStep = {
@@ -15,8 +15,48 @@ export type StartStep = {
   kind: "link" | "seen1" | "seen2" | "booked";
 };
 
+function embedUrl(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const h = u.hostname.replace(/^www\./, "");
+    if (h === "youtu.be") return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+    if (h.endsWith("youtube.com")) {
+      const id = u.searchParams.get("v") ?? (u.pathname.startsWith("/embed/") || u.pathname.startsWith("/shorts/") ? u.pathname.split("/")[2] : null);
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (h.endsWith("loom.com")) return url.replace("/share/", "/embed/");
+    if (h === "vimeo.com") return `https://player.vimeo.com/video/${u.pathname.split("/").filter(Boolean)[0]}`;
+    if (/\.(mp4|mov|webm)$/i.test(u.pathname)) return url;
+  } catch {}
+  return null;
+}
+
+function VideoPanel({ url, label }: { url?: string; label: string }) {
+  if (!url) {
+    return (
+      <div className="mt-3 aspect-video w-full rounded-xl bg-[#F5F3EF] border border-dashed border-[#DDD5C8] flex flex-col items-center justify-center text-center px-4">
+        <p className="text-sm text-[#7B746B]">{label} coming soon</p>
+        <p className="text-xs text-[#b0a89e] mt-1">Jess will add this here shortly.</p>
+      </div>
+    );
+  }
+  const embed = embedUrl(url);
+  if (embed && /\.(mp4|mov|webm)$/i.test(embed)) {
+    return <video src={embed} controls className="mt-3 w-full rounded-xl bg-black aspect-video" />;
+  }
+  if (embed) {
+    return <iframe src={embed} allowFullScreen className="mt-3 w-full aspect-video rounded-xl border-0" allow="fullscreen; picture-in-picture" />;
+  }
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+      Open {label.toLowerCase()} →
+    </a>
+  );
+}
+
 export function GettingStarted({ steps }: { steps: StartStep[] }) {
   const [pending, start] = useTransition();
+  const [open, setOpen] = useState<number | null>(null);
   const doneCount = steps.filter((s) => s.done).length;
   if (doneCount === steps.length) return null;
   const nextIdx = steps.findIndex((s) => !s.done);
@@ -36,36 +76,51 @@ export function GettingStarted({ steps }: { steps: StartStep[] }) {
         <p className="text-[10px] text-[#b0a89e]">{doneCount} of {steps.length} done</p>
       </div>
       <div className="space-y-1">
-        {steps.map((s, i) => (
-          <div key={s.step} className={`flex items-center gap-3 py-3 border-b border-[#F5F0E8] last:border-0 ${pending ? "opacity-60" : ""}`}>
-            <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] shrink-0 ${s.done ? "bg-[#2D6A4F] text-white" : i === nextIdx ? "bg-[#1A1917] text-white" : "bg-[#EDEBE6] text-[#b0a89e]"}`}>
-              {s.done ? "✓" : s.step}
-            </span>
-            <div className="flex-1 min-w-0">
-              <p className={`text-sm ${s.done ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>{s.title}</p>
-              {!s.done && <p className="text-xs text-[#7B746B] mt-0.5">{s.desc}</p>}
-            </div>
-            {!s.done && (
-              <div className="flex items-center gap-2 shrink-0">
-                {s.href && s.external ? (
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" onClick={() => (s.kind === "seen1" || s.kind === "seen2") && act(s)} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
-                    {s.cta}
-                  </a>
-                ) : s.href ? (
-                  <Link href={s.href} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">{s.cta}</Link>
-                ) : null}
-                {s.kind === "booked" && (
-                  <button onClick={() => act(s)} disabled={pending} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6] text-[#1A1917]">
-                    I&apos;ve booked it
+        {steps.map((s, i) => {
+          const isVideo = s.kind === "seen1" || s.kind === "seen2";
+          const isOpen = open === s.step;
+          return (
+            <div key={s.step} className={`py-3 border-b border-[#F5F0E8] last:border-0 ${pending ? "opacity-60" : ""}`}>
+              <div className="flex items-center gap-3">
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] shrink-0 ${s.done ? "bg-[#2D6A4F] text-white" : i === nextIdx ? "bg-[#1A1917] text-white" : "bg-[#EDEBE6] text-[#b0a89e]"}`}>
+                  {s.done ? "✓" : s.step}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className={`text-sm ${s.done ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>{s.title}</p>
+                  {!s.done && <p className="text-xs text-[#7B746B] mt-0.5">{s.desc}</p>}
+                </div>
+                {isVideo ? (
+                  <button onClick={() => setOpen(isOpen ? null : s.step)} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6] text-[#1A1917] shrink-0">
+                    {isOpen ? "Close ▲" : s.done ? "Watch again ▼" : "Watch ▼"}
                   </button>
-                )}
-                {(s.kind === "seen1" || s.kind === "seen2") && !s.href && (
-                  <button onClick={() => act(s)} disabled={pending} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6]">Mark as done</button>
+                ) : !s.done && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    {s.href && s.external ? (
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">{s.cta}</a>
+                    ) : s.href ? (
+                      <Link href={s.href} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">{s.cta}</Link>
+                    ) : null}
+                    {s.kind === "booked" && (
+                      <button onClick={() => act(s)} disabled={pending} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6] text-[#1A1917]">
+                        I&apos;ve booked it
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        ))}
+              {isVideo && isOpen && (
+                <div className="ml-9">
+                  <VideoPanel url={s.href} label={s.kind === "seen1" ? "Welcome video" : "App walkthrough"} />
+                  {!s.done && (
+                    <button onClick={() => act(s)} disabled={pending} className="mt-3 text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+                      I&apos;ve watched it
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
