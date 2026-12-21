@@ -1,10 +1,12 @@
 import { requireAuth } from "@/lib/auth";
 import { syncInstagramAction } from "@/app/(client)/ig-connect/actions";
 import { prisma } from "@/lib/db";
+import { AnalyticsReportSection } from "@/components/client/AnalyticsReportSection";
+import { requireAuth as requireAuthWrapper } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
-export default async function IgAnalyticsPage() {
+async function IgAnalyticsInner() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
 
@@ -131,6 +133,19 @@ export default async function IgAnalyticsPage() {
           <p className="text-sm text-[#b0a89e]">No insight data yet. Data will appear after your first sync.</p>
         </div>
       )}
+    </div>
+  );
+}
+
+export default async function AnalyticsPage() {
+  const session = await requireAuthWrapper("client");
+  if (!session.clientProfileId) redirect("/login");
+  return (
+    <div className="space-y-14">
+      <IgAnalyticsInner />
+      <div className="border-t border-[#EDEBE6] pt-10">
+        <AnalyticsReportSection clientProfileId={session.clientProfileId} />
+      </div>
     </div>
   );
 }

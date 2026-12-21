@@ -48,23 +48,19 @@ const PRIMARY_NAV = [
 
 const ALL_NAV = [
   { label: "Home", href: "/home" },
+  { label: "Messages", href: "/messages" },
+  { label: "Check-in", href: "/check-in" },
+  { label: "Tasks", href: "/tasks" },
   { label: "Business Health", href: "/health" },
   { label: "Goals", href: "/goals" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "Business Audit", href: "/business-audit" },
   { label: "Session Notes", href: "/session-notes" },
-  { label: "Check-in", href: "/check-in" },
   { label: "Social Plan", href: "/social-plan", feature: "social-strategy" },
   { label: "Story Outlines", href: "/social-plan#story-outlines", feature: "social-strategy" },
-  { label: "Analytics", href: "/analytics-report", feature: "social-strategy" },
+  { label: "Analytics", href: "/ig-analytics", feature: "social-strategy" },
   { label: "Account Audit", href: "/social-audit", feature: "social-strategy" },
-  { label: "Instagram Analytics", href: "/ig-analytics" },
   { label: "Connect Instagram", href: "/ig-connect" },
-  { label: "Tasks", href: "/tasks" },
-  { label: "Messages", href: "/messages" },
-  { label: "Meetings", href: "/meetings" },
-  { label: "Wins", href: "/wins" },
-  { label: "Questionnaires", href: "/questionnaires" },
 ];
 
 export function MobileNav({

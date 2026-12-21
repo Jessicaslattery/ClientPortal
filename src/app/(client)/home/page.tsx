@@ -132,6 +132,14 @@ export default async function ClientHomePage() {
                 })}
               </p>
               <p className="text-xs text-[#7B746B] mt-1">{nextCall.title}</p>
+              <p className="text-xs text-[#7B746B] mt-0.5">
+                {new Date(nextCall.scheduledAt).toLocaleTimeString("en-AU", { timeZone: "Australia/Brisbane", hour: "numeric", minute: "2-digit" })} (Brisbane time)
+              </p>
+              {nextCall.meetUrl && (
+                <a href={nextCall.meetUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+                  Join call
+                </a>
+              )}
               <div className="mt-4 border-t border-[#EDEBE6] pt-4">
                 <BookCallForm />
               </div>

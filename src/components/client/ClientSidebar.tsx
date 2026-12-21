@@ -29,6 +29,22 @@ const NAV_SECTIONS: NavSection[] = [
         href: "/home",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 6.5L7 2l5.5 4.5V12a.5.5 0 01-.5.5H9V9H5v3.5H2a.5.5 0 01-.5-.5V6.5z" /></svg>,
       },
+      {
+        label: "Messages",
+        href: "/messages",
+        hasBadge: true,
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M12.5 2.5h-11a.5.5 0 00-.5.5v7a.5.5 0 00.5.5h2v2l3-2h6a.5.5 0 00.5-.5V3a.5.5 0 00-.5-.5z" /></svg>,
+      },
+      {
+        label: "Check-in",
+        href: "/check-in",
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3 7l3 3 5-5" /><circle cx="7" cy="7" r="5.5" /></svg>,
+      },
+      {
+        label: "Tasks",
+        href: "/tasks",
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2.5 4h9M2.5 7h9M2.5 10h5" /></svg>,
+      },
     ],
   },
   {
@@ -62,11 +78,6 @@ const NAV_SECTIONS: NavSection[] = [
         href: "/session-notes",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3 3.5h8M3 6.5h8M3 9.5h5" /><rect x="1" y="1.5" width="12" height="11" rx="0.5" /></svg>,
       },
-      {
-        label: "Check-in",
-        href: "/check-in",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3 7l3 3 5-5" /><circle cx="7" cy="7" r="5.5" /></svg>,
-      },
     ],
   },
   {
@@ -86,9 +97,9 @@ const NAV_SECTIONS: NavSection[] = [
       },
       {
         label: "Analytics",
-        href: "/analytics-report",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 12.5h11M3 12.5V9M6 12.5V5M9 12.5V7M12 12.5V3" /></svg>,
+        href: "/ig-analytics",
         feature: "social-strategy",
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1.5" y="1.5" width="11" height="11" rx="2.5" /><circle cx="7" cy="7" r="2.5" /><circle cx="10.5" cy="3.5" r="0.75" fill="currentColor" stroke="none" /></svg>,
       },
       {
         label: "Account Audit",
@@ -97,50 +108,9 @@ const NAV_SECTIONS: NavSection[] = [
         feature: "social-strategy",
       },
       {
-        label: "Instagram Analytics",
-        href: "/ig-analytics",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1.5" y="1.5" width="11" height="11" rx="2.5" /><circle cx="7" cy="7" r="2.5" /><circle cx="10.5" cy="3.5" r="0.75" fill="currentColor" stroke="none" /></svg>,
-      },
-      {
         label: "Connect Instagram",
         href: "/ig-connect",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 1v12M1 7h12" /></svg>,
-      },
-    ],
-  },
-  {
-    section: "Work",
-    items: [
-      {
-        label: "Tasks",
-        href: "/tasks",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2.5 4h9M2.5 7h9M2.5 10h5" /></svg>,
-      },
-    ],
-  },
-  {
-    section: "Connect",
-    items: [
-      {
-        label: "Messages",
-        href: "/messages",
-        hasBadge: true,
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M12.5 2.5h-11a.5.5 0 00-.5.5v7a.5.5 0 00.5.5h2v2l3-2h6a.5.5 0 00.5-.5V3a.5.5 0 00-.5-.5z" /></svg>,
-      },
-      {
-        label: "Meetings",
-        href: "/meetings",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1" y="2.5" width="12" height="10" rx="0.5" /><path d="M1 6h12M4.5 1v3M9.5 1v3" /></svg>,
-      },
-      {
-        label: "Wins",
-        href: "/wins",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 1l1.5 3.5L12 5l-2.5 2.5.5 3.5L7 9.5 4 11l.5-3.5L2 5l3.5-.5z" /></svg>,
-      },
-      {
-        label: "Questionnaires",
-        href: "/questionnaires",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="2" y="1.5" width="10" height="11" rx="0.5" /><path d="M4.5 5h5M4.5 7.5h5M4.5 10h3" /></svg>,
       },
     ],
   },

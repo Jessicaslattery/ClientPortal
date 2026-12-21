@@ -1,3 +1,4 @@
+import { WinsSection } from "@/components/client/WinsSection";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -48,6 +49,10 @@ export default async function GoalsPage() {
         ))}
 
         <AddGoalForm />
+      </div>
+
+      <div className="border-t border-[#EDEBE6] pt-10">
+        <WinsSection clientProfileId={session.clientProfileId} />
       </div>
     </div>
   );
