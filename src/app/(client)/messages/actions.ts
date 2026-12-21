@@ -1,12 +1,14 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { isFirstUnread, notifyFounderOfMessage } from "@/lib/notify";
 
 export async function sendMessage(content: string, clientProfileId: string, attachmentUrl?: string, attachmentName?: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Sent a message");
 
   if (session.clientProfileId !== clientProfileId) {
     throw new Error("Not authorised");

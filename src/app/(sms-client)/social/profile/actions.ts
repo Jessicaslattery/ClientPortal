@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
@@ -9,6 +10,7 @@ export async function updateBusinessIntakeAction(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Updated their business details");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const data = {
@@ -43,6 +45,7 @@ export async function updateSocialIntakeAction(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Updated their social media details");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const data = {

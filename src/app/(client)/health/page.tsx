@@ -1,268 +1,213 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
-import {
-  calculateHealthScore,
-  getWeekStart,
-  getPreviousWeekStarts,
-} from "@/lib/healthScore";
-import { HealthScoreHero } from "@/components/client/HealthScoreHero";
-import { RunwayGauge } from "@/components/client/RunwayGauge";
-import { PLSnapshot } from "@/components/client/PLSnapshot";
-import { ContentScoreChart } from "@/components/client/ContentScoreChart";
-import { EnergyDollarChart } from "@/components/client/EnergyDollarChart";
+import Link from "next/link";
+import { getWeekStart, getPreviousWeekStarts } from "@/lib/healthScore";
 
-// Simple AI insight generator: falls back gracefully if no API key
-async function generateInsight(
-  score: number,
-  breakdown: { revenue: number; energy: number; goals: number; pipeline: number },
-  name: string
-): Promise<string> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey || apiKey.length < 10) {
-    // Deterministic fallback
-    const weakest = Object.entries(breakdown).sort((a, b) => a[1] - b[1])[0][0];
-    const map: Record<string, string> = {
-      revenue: "Revenue is your main growth lever this week · prioritise closing and following up.",
-      energy: "Your energy score is pulling the number down · protect your capacity and rest where you can.",
-      goals: "Goal progress is slower than ideal · pick one goal to push forward this week.",
-      pipeline: "Your lead pipeline needs attention · focus on visibility and outreach today.",
-    };
-    return map[weakest] ?? "Log this week's scorecard to get a personalised insight.";
-  }
+export const dynamic = "force-dynamic";
 
-  try {
-    const Anthropic = (await import("@anthropic-ai/sdk")).default;
-    const client = new Anthropic({ apiKey });
-    const msg = await client.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 120,
-      messages: [{
-        role: "user",
-        content: `You are a business strategist advisor. Write one sharp, personalised insight (max 25 words) for ${name} whose Founder Health Score is ${score}/100. Breakdown: Revenue ${breakdown.revenue}/25, Energy ${breakdown.energy}/25, Goals ${breakdown.goals}/25, Pipeline ${breakdown.pipeline}/25. Be direct and actionable. No markdown formatting.`,
-      }],
-    });
-    return (msg.content[0] as { text: string }).text.trim().replace(/\*\*/g, "");
-  } catch {
-    return "Log this week's scorecard to get a personalised insight.";
-  }
+type Card = {
+  key: string;
+  label: string;
+  fmt: (v: number) => string;
+  /** false = more is not automatically better (so never called a win or a dip) */
+  higherIsBetter: boolean;
+};
+
+const CARDS: Card[] = [
+  { key: "revenue", label: "Revenue", fmt: (v) => `$${Math.round(v).toLocaleString("en-AU")}`, higherIsBetter: true },
+  { key: "leads", label: "New leads", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "callsBooked", label: "Sales calls booked", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "callsConverted", label: "Clients won", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "contentPieces", label: "Posts published", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "contentEnquiries", label: "Enquiries from content", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "followerGrowth", label: "New followers", fmt: (v) => String(v), higherIsBetter: true },
+  { key: "energyScore", label: "Energy", fmt: (v) => `${v}/10`, higherIsBetter: true },
+  { key: "hoursWorked", label: "Hours worked", fmt: (v) => `${v}h`, higherIsBetter: false },
+];
+
+function Sparkline({ values }: { values: (number | null)[] }) {
+  const pts = values.map((v, i) => (v == null ? null : { v, i })).filter(Boolean) as { v: number; i: number }[];
+  if (pts.length < 2) return <div className="h-8" />;
+  const min = Math.min(...pts.map((p) => p.v));
+  const max = Math.max(...pts.map((p) => p.v));
+  const span = max - min || 1;
+  const w = 120;
+  const h = 32;
+  const x = (i: number) => (i / (values.length - 1)) * w;
+  const y = (v: number) => h - 4 - ((v - min) / span) * (h - 8);
+  const d = pts.map((p, k) => `${k === 0 ? "M" : "L"}${x(p.i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+  const last = pts[pts.length - 1];
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="overflow-visible">
+      <path d={d} fill="none" stroke="#8C735A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(last.i)} cy={y(last.v)} r="2.5" fill="#8C735A" />
+    </svg>
+  );
 }
 
 export default async function HealthPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
-
   const cid = session.clientProfileId;
+
   const now = new Date();
   const thisWeek = getWeekStart(now);
-  const weekStarts = getPreviousWeekStarts(8, now); // last 8 weeks oldest→newest
+  const weekStarts = getPreviousWeekStarts(8, now); // oldest to newest
+  const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-  // ── Fetch all data in parallel ────────────────────────────────────
-  const [profile, scorecards, targets, goals, expenses] = await Promise.all([
-    prisma.clientProfile.findUnique({ where: { id: cid }, select: { founderName: true } }),
-    prisma.weeklyScorecard.findMany({
-      where: { clientProfileId: cid, weekStart: { gte: weekStarts[0] } },
-      orderBy: { weekStart: "asc" },
-    }),
-    prisma.scorecardTargets.findUnique({ where: { clientProfileId: cid } }),
-    prisma.goal.findMany({ where: { clientProfileId: cid }, select: { progressPercent: true, status: true } }),
-    prisma.monthlyExpense.findMany({ where: { clientProfileId: cid } }),
+  const [profile, cards, wins30, tasksDone30, goals, allWeeks] = await Promise.all([
+    prisma.clientProfile.findUnique({ where: { id: cid }, select: { founderName: true, weeklyFocus: true } }),
+    prisma.weeklyScorecard.findMany({ where: { clientProfileId: cid, weekStart: { gte: weekStarts[0] } }, orderBy: { weekStart: "asc" } }),
+    prisma.clientWin.count({ where: { clientProfileId: cid, celebratedAt: { gte: monthAgo } } }),
+    prisma.task.count({ where: { clientProfileId: cid, assignedTo: "client", completed: true, completedAt: { gte: monthAgo } } }),
+    prisma.goal.findMany({ where: { clientProfileId: cid }, select: { progressPercent: true } }),
+    prisma.weeklyScorecard.findMany({ where: { clientProfileId: cid }, select: { weekStart: true }, orderBy: { weekStart: "desc" }, take: 60 }),
   ]);
 
-  const defaultTargets = {
-    revenueTarget: targets?.revenueTarget ?? 5000,
-    leadsTarget: targets?.leadsTarget ?? 5,
-    callsBookedTarget: targets?.callsBookedTarget ?? 3,
-    callsConvertedTarget: targets?.callsConvertedTarget ?? 1,
-    contentTarget: targets?.contentTarget ?? 5,
-    hoursTarget: targets?.hoursTarget ?? 40,
-    energyTarget: targets?.energyTarget ?? 7,
-    monthlyRevenueTarget: targets?.monthlyRevenueTarget ?? 20000,
-  };
+  const byWeek = new Map(cards.map((s) => [s.weekStart.toISOString(), s]));
+  const series = (key: string) =>
+    weekStarts.map((w) => {
+      const row = byWeek.get(w.toISOString()) as unknown as Record<string, number | null> | undefined;
+      const v = row?.[key];
+      return typeof v === "number" ? v : null;
+    });
 
-  // Map scorecards to week buckets
-  const byWeek = new Map(scorecards.map((s) => [s.weekStart.toISOString(), s]));
-  const thisWeekData = byWeek.get(thisWeek.toISOString()) ?? null;
-  const last4 = weekStarts.slice(-5, -1).map((w) => byWeek.get(w.toISOString()) ?? { revenue: null, leads: null, energyScore: null });
-
-  // ── Health score ─────────────────────────────────────────────────
-  const breakdown = calculateHealthScore(last4, thisWeekData, goals, defaultTargets);
-  const insight = await generateInsight(breakdown.total, breakdown, profile?.founderName ?? "you");
-
-  // ── Monthly P&L ──────────────────────────────────────────────────
-  // Sum revenue per calendar month from scorecards
-  const revenueByMonth = new Map<string, number>();
-  for (const s of scorecards) {
-    if (s.revenue == null) continue;
-    const key = `${s.weekStart.getUTCFullYear()}-${String(s.weekStart.getUTCMonth() + 1).padStart(2, "0")}`;
-    revenueByMonth.set(key, (revenueByMonth.get(key) ?? 0) + s.revenue);
+  // Streak of consecutive weeks with a check-in (this week not yet done does not break it)
+  const have = new Set(allWeeks.map((w) => w.weekStart.toISOString()));
+  let streak = 0;
+  const cursor = new Date(thisWeek);
+  if (!have.has(cursor.toISOString())) cursor.setUTCDate(cursor.getUTCDate() - 7);
+  while (have.has(cursor.toISOString())) {
+    streak++;
+    cursor.setUTCDate(cursor.getUTCDate() - 7);
   }
 
-  const monthLabels = Array.from({ length: 6 }, (_, i) => {
-    const d = new Date(now);
-    d.setUTCDate(1);
-    d.setUTCMonth(d.getUTCMonth() - (5 - i));
-    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
-    return {
-      label: d.toLocaleDateString("en-AU", { month: "short" }),
-      revenue: revenueByMonth.get(key) ?? 0,
-      target: defaultTargets.monthlyRevenueTarget,
-    };
-  });
+  // What the client has chosen to track, with comparison against their own recent average
+  const tracked = CARDS.map((c) => {
+    const vals = series(c.key);
+    const present = vals.map((v, i) => ({ v, i })).filter((p) => p.v != null) as { v: number; i: number }[];
+    if (present.length === 0) return null;
+    const latest = present[present.length - 1];
+    const before = present.slice(0, -1).slice(-4).map((p) => p.v);
+    const avg = before.length ? before.reduce((a, b) => a + b, 0) / before.length : null;
+    const change = avg && avg > 0 ? (latest.v - avg) / avg : null;
+    const max = Math.max(...present.map((p) => p.v));
+    const best = present.length >= 3 && latest.v === max && latest.v > 0 && before.some((b) => b < latest.v);
+    return { ...c, vals, latest: latest.v, avg, change, best, isThisWeek: latest.i === vals.length - 1 };
+  }).filter(Boolean) as NonNullable<ReturnType<typeof Object>>[] as {
+    key: string; label: string; fmt: (v: number) => string; higherIsBetter: boolean;
+    vals: (number | null)[]; latest: number; avg: number | null; change: number | null; best: boolean; isThisWeek: boolean;
+  }[];
 
-  const currentMonthKey = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-  const currentMonthRevenue = revenueByMonth.get(currentMonthKey) ?? 0;
-  const totalMonthlyExpenses = expenses.reduce((s, e) => s + e.amount, 0);
+  // Only good news goes in the highlights
+  const highlights = tracked
+    .filter((t) => t.higherIsBetter)
+    .map((t) => {
+      if (t.best) return { score: 2, text: `Your best week yet for ${t.label.toLowerCase()}: ${t.fmt(t.latest)}.` };
+      if (t.change != null && t.change >= 0.1) return { score: t.change, text: `${t.label} is up ${Math.round(t.change * 100)}% on your recent average.` };
+      return null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b!.score - a!.score))
+    .slice(0, 3) as { score: number; text: string }[];
 
-  // ── Runway ───────────────────────────────────────────────────────
-  // Estimate MRR from last 4 weeks average revenue
-  const recentRevs = last4.map((w) => w.revenue ?? null).filter((r): r is number => r !== null);
-  const weeklyMRR = recentRevs.length > 0 ? recentRevs.reduce((a, b) => a + b, 0) / recentRevs.length : 0;
-  const estimatedMRR = weeklyMRR * 4.33;
-  const runway = totalMonthlyExpenses > 0 ? estimatedMRR / totalMonthlyExpenses : Infinity;
+  const goalsMoving = goals.filter((g) => g.progressPercent > 0).length;
+  const firstName = (profile?.founderName ?? "").split(" ")[0] || "there";
 
-  // ── 8-week chart data ────────────────────────────────────────────
-  const chartWeeks = weekStarts.map((w) => {
-    const s = byWeek.get(w.toISOString());
-    const lbl = w.toLocaleDateString("en-AU", { day: "numeric", month: "short" });
-    return {
-      weekLabel: lbl,
-      posts: s?.contentPieces ?? null,
-      enquiries: s?.contentEnquiries ?? null,
-      ratio: s?.contentPieces && s.contentPieces > 0 ? (s.contentEnquiries ?? 0) / s.contentPieces : null,
-      revenue: s?.revenue ?? null,
-      energy: s?.energyScore ?? null,
-      energyRatio: s?.revenue != null && s.energyScore != null && s.energyScore > 0
-        ? s.revenue / s.energyScore
-        : null,
-    };
-  });
-
-  const energyWeeks = chartWeeks.map((w) => ({
-    weekLabel: w.weekLabel,
-    revenue: w.revenue,
-    energy: w.energy,
-    ratio: w.energyRatio,
-  }));
-
-  const contentWeeks = chartWeeks.map((w) => ({
-    weekLabel: w.weekLabel,
-    posts: w.posts,
-    enquiries: w.enquiries,
-    ratio: w.ratio,
-  }));
-
-  const currentWeekForForm = thisWeekData ? {
-    revenue: thisWeekData.revenue,
-    leads: thisWeekData.leads,
-    callsBooked: thisWeekData.callsBooked,
-    callsConverted: thisWeekData.callsConverted,
-    contentPieces: thisWeekData.contentPieces,
-    energyScore: thisWeekData.energyScore,
-  } : null;
+  const stats = [
+    { label: "Weeks checked in a row", value: streak },
+    { label: "Wins logged this month", value: wins30 },
+    { label: "Tasks done this month", value: tasksDone30 },
+    { label: "Goals moving", value: `${goalsMoving}/${goals.length}` },
+  ];
 
   return (
-    <div className="space-y-8 pb-16">
-      {/* Page header */}
+    <div className="space-y-10 pb-16">
       <div>
-        <h1 className="text-4xl font-[200] text-[#1A1917]">
-          Business Health
-        </h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">
-          {now.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-        </p>
+        <h1 className="text-4xl font-[200] text-[#1A1917]">Business Health</h1>
+        <p className="mt-1.5 text-sm text-[#7a7268]">Your own numbers, your own trends. Nothing to measure up to but your past self.</p>
       </div>
 
-      {/* Hero: Health Score */}
-      <HealthScoreHero breakdown={breakdown} insight={insight} />
-
-      {/* Scorecard status + Runway */}
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2">
-          <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6">
-            <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268] mb-3">This week&apos;s numbers</p>
-            {currentWeekForForm ? (
-              <div className="grid grid-cols-3 gap-4">
-                {[
-                  { label: "Revenue", value: currentWeekForForm.revenue != null ? `$${currentWeekForForm.revenue.toLocaleString("en-AU")}` : "-" },
-                  { label: "Leads", value: currentWeekForForm.leads ?? "-" },
-                  { label: "Calls booked", value: currentWeekForForm.callsBooked ?? "-" },
-                  { label: "Converted", value: currentWeekForForm.callsConverted ?? "-" },
-                  { label: "Content pieces", value: currentWeekForForm.contentPieces ?? "-" },
-                  { label: "Energy", value: currentWeekForForm.energyScore ? `${currentWeekForForm.energyScore}/10` : "-" },
-                ].map((s) => (
-                  <div key={s.label} className="border-t border-[#EDEBE6] pt-3">
-                    <p className="text-[9px] tracking-[0.15em] uppercase text-[#b0a89e] mb-1">{s.label}</p>
-                    <p className="text-xl font-[300] text-[#1A1917]">{String(s.value)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-6">
-                <p className="text-sm text-[#7a7268]">No numbers yet this week.</p>
-                <p className="text-xs text-[#b0a89e] mt-1">Complete your weekly check-in and your scorecard updates automatically.</p>
-                <a
-                  href="/check-in"
-                  className="inline-block mt-4 text-xs tracking-[0.1em] uppercase text-[#8C735A] hover:opacity-70 transition-opacity"
-                >
-                  Complete check-in →
-                </a>
-              </div>
-            )}
+      {/* Highlights */}
+      <div className="rounded-2xl border border-[#EDEBE6] bg-white p-6">
+        <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268] mb-3">What&apos;s going well, {firstName}</p>
+        {highlights.length > 0 ? (
+          <ul className="space-y-2">
+            {highlights.map((h, i) => (
+              <li key={i} className="flex gap-3 text-sm text-[#1A1917]">
+                <span className="text-[#2D6A4F]">●</span>
+                <span>{h.text}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-[#7a7268]">
+            {tracked.length === 0
+              ? "Your trends will appear here after your first weekly check-in."
+              : "Keep checking in. Your trends and wins show up here as the weeks add up."}
+          </p>
+        )}
+        {profile?.weeklyFocus && (
+          <div className="mt-5 pt-5 border-t border-[#EDEBE6]">
+            <p className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-1.5">Your focus right now</p>
+            <p className="text-sm text-[#1A1917] leading-6">{profile.weeklyFocus}</p>
           </div>
-        </div>
-        <div className="space-y-6">
-          <RunwayGauge
-            months={runway}
-            mrr={Math.round(estimatedMRR)}
-            monthlyExpenses={totalMonthlyExpenses}
-          />
-        </div>
+        )}
       </div>
 
-      {/* P&L */}
-      <PLSnapshot
-        months={monthLabels}
-        currentRevenue={currentMonthRevenue}
-        monthlyTarget={defaultTargets.monthlyRevenueTarget}
-        expenses={expenses.map((e) => ({ id: e.id, name: e.name, amount: e.amount }))}
-      />
-
-      {/* Row: Content + Energy */}
-      <div className="grid grid-cols-2 gap-6">
-        <ContentScoreChart weeks={contentWeeks} />
-        <EnergyDollarChart weeks={energyWeeks} />
+      {/* Momentum */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((s) => (
+          <div key={s.label} className="border-t border-[#1A1917] pt-4">
+            <p className="text-[9px] tracking-[0.2em] uppercase text-[#7B746B]">{s.label}</p>
+            <p className="text-4xl font-[200] text-[#1A1917] mt-2">{s.value}</p>
+          </div>
+        ))}
       </div>
 
-      {/* Goal progress pulled automatically */}
-      {goals.length > 0 && (
-        <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6">
-          <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268] mb-4">Goal Progress</p>
-          <div className="space-y-4">
-            {goals.map((g, i) => {
-              const pct = g.progressPercent;
-              const color = pct >= 70 ? "#2D6A4F" : pct >= 40 ? "#B7791F" : "#9B2335";
+      {/* Trends */}
+      <div>
+        <div className="flex items-end justify-between mb-4">
+          <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">Your last 8 weeks</p>
+          <Link href="/check-in" className="text-xs tracking-[0.1em] uppercase text-[#8C735A] hover:opacity-70">
+            Add this week&apos;s check-in →
+          </Link>
+        </div>
+        {tracked.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#EDEBE6] p-10 text-center">
+            <p className="text-sm text-[#7a7268]">No numbers yet.</p>
+            <p className="text-xs text-[#b0a89e] mt-1">Your weekly check-in fills this in. Only what you choose to log appears here, so skip anything you already track elsewhere.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {tracked.map((t) => {
+              const up = t.change != null && t.change >= 0.05;
+              const down = t.change != null && t.change <= -0.05;
               return (
-                <div key={i} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#1A1917]">Goal {i + 1}</span>
-                    <span style={{ color }}>{pct}%</span>
+                <div key={t.key} className="rounded-2xl border border-[#EDEBE6] bg-white p-5">
+                  <p className="text-[9px] tracking-[0.15em] uppercase text-[#b0a89e]">{t.label}</p>
+                  <div className="mt-1 flex items-end justify-between gap-3">
+                    <p className="text-3xl font-[200] text-[#1A1917]">{t.fmt(t.latest)}</p>
+                    <Sparkline values={t.vals} />
                   </div>
-                  <div className="h-1.5 bg-[#F5F3EF] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-700"
-                      style={{ width: `${pct}%`, backgroundColor: color }}
-                    />
-                  </div>
+                  <p className="mt-2 text-xs text-[#7a7268]">
+                    {t.change == null
+                      ? "Building your baseline"
+                      : !t.higherIsBetter
+                        ? `Around ${t.fmt(t.avg ?? t.latest)} on average lately`
+                        : up
+                          ? <span className="text-[#2D6A4F]">Up on your recent average</span>
+                          : down
+                            ? "A quieter week than usual"
+                            : "Steady with your recent average"}
+                  </p>
                 </div>
               );
             })}
           </div>
-          <p className="text-[10px] text-[#b0a89e] mt-4 italic">
-            Update goal percentages in the Goals section to keep this current.
-          </p>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

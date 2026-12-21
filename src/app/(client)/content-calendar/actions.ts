@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { POST_TYPES, STATUSES, STORY_CONTENT_TYPE } from "@/lib/contentPostOptions";
@@ -34,6 +35,7 @@ export async function updatePostOutcome(postId: string, outcome: string) {
 
 export async function logPostMetrics(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Logged post results");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const postId = formData.get("postId") as string;
@@ -64,6 +66,7 @@ export async function logPostMetrics(formData: FormData) {
 
 export async function addClientPost(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a post to the content calendar");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const postDateStr = formData.get("postDate") as string;
@@ -107,6 +110,7 @@ export async function addClientPost(formData: FormData) {
 
 export async function addClientStory(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a story to the content calendar");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const postDateStr = formData.get("postDate") as string;
@@ -135,6 +139,7 @@ export async function addClientStory(formData: FormData) {
 
 export async function deleteClientPost(postId: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Removed a post");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   // Clients can only delete posts they created themselves, a post Jess planned
@@ -149,6 +154,7 @@ export async function deleteClientPost(postId: string) {
 
 export async function approvePost(postId: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Approved a post");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   await prisma.contentPost.updateMany({
@@ -162,6 +168,7 @@ export async function approvePost(postId: string) {
 
 export async function requestPostChanges(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Asked for changes on a post");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const postId = formData.get("postId") as string;
@@ -215,6 +222,7 @@ export async function updatePostDetails(formData: FormData) {
 
 export async function reschedulePost(postId: string, newDateISO: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Rescheduled a post");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const post = await prisma.contentPost.findFirst({
@@ -240,6 +248,7 @@ export async function reschedulePost(postId: string, newDateISO: string) {
 
 export async function submitAnalytics(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Submitted analytics");
   if (!session.clientProfileId) throw new Error("No client profile");
 
   const platform = formData.get("platform") as string;

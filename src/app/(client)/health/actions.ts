@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { getWeekStart } from "@/lib/healthScore";
 import { revalidatePath } from "next/cache";
@@ -10,6 +11,7 @@ type State = { error?: string; success?: string };
 // ── Weekly scorecard ─────────────────────────────────────────────────
 export async function submitScorecardAction(_prev: State, formData: FormData): Promise<State> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Logged this week's numbers");
   if (!session.clientProfileId) return { error: "No profile found." };
 
   const weekStartRaw = formData.get("weekStart") as string | null;
@@ -77,6 +79,7 @@ export async function updateTargetsAction(_prev: State, formData: FormData): Pro
 // ── Expenses ─────────────────────────────────────────────────────────
 export async function addExpenseAction(_prev: State, formData: FormData): Promise<State> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added an expense");
   if (!session.clientProfileId) return { error: "No profile found." };
 
   const name   = (formData.get("name") as string)?.trim();

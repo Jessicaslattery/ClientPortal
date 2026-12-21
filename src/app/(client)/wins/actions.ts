@@ -1,11 +1,13 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
 export async function logWinAction(_prev: unknown, formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Logged a win");
   if (!session.clientProfileId) return { error: "No profile found." };
 
   const title = (formData.get("title") as string)?.trim();

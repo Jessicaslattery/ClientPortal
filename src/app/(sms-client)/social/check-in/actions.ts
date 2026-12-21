@@ -1,11 +1,13 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 
 export async function submitSocialCheckIn(formData: FormData) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Submitted their monthly social check-in");
   if (!session.clientProfileId) redirect("/login");
 
   const answers = {

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import crypto from "crypto";
+import { logActivity } from "@/lib/activity";
 
 const SESSION_COOKIE = "pivot_session";
 const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -80,6 +81,7 @@ export async function login(email: string, password: string): Promise<{ error?: 
     path: "/",
   });
 
+  if (user.role === "client") await logActivity(clientProfileId, "Signed in", 180);
   return { role: user.role, package: pkg };
 }
 

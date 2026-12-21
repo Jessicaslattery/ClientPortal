@@ -43,7 +43,6 @@ const NAV_SECTIONS = [
     section: "Pivot Co",
     items: [
       { label: "CRM", href: "/crm", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 3h11M1.5 7h7M1.5 11h5" /><circle cx="11" cy="10.5" r="2" /><path d="M11 9v1.5l1 1" /></svg> },
-      { label: "Staff", href: "/staff", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="5" cy="4" r="2" /><circle cx="10" cy="4" r="2" /><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4" /><path d="M10 9c1.66 0 3 1.34 3 3" /></svg> },
       { label: "My Tasks", href: "/my-tasks", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2.5 4h9M2.5 7h9M2.5 10h5" /><path d="M11 8.5l1.5 1.5-1.5 1.5" /></svg> },
       { label: "Expenses", href: "/expenses", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="7" r="5.5" /><path d="M7 4v6M5 5.5h3a1 1 0 010 2H6a1 1 0 000 2h3" /></svg> },
       { label: "Forms", href: "/forms", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="2.5" y="1.5" width="9" height="11" rx="1.5" /><path d="M4.5 4.5h5M4.5 7h5M4.5 9.5h3" /></svg> },

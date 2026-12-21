@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
@@ -9,6 +10,7 @@ export async function addGoalProgressNoteAction(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a progress update to a goal");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const goalId = formData.get("goalId") as string;
@@ -37,6 +39,7 @@ export async function addGoalAction(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a goal");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const title = (formData.get("title") as string)?.trim();
@@ -65,6 +68,7 @@ export async function editGoalAction(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Edited a goal");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const goalId = formData.get("goalId") as string;
@@ -94,6 +98,7 @@ export async function editGoalAction(
 
 export async function deleteGoalAction(goalId: string): Promise<void> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Deleted a goal");
   if (!session.clientProfileId) return;
 
   await prisma.goal.deleteMany({

@@ -1,11 +1,13 @@
 "use server";
 
 import { requireAuth } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
 export async function completeTask(taskId: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Completed a task");
 
   const task = await prisma.task.findUnique({ where: { id: taskId } });
   if (!task || task.clientProfileId !== session.clientProfileId || task.assignedTo !== "client") {
@@ -54,6 +56,7 @@ export async function createClientTask(
   formData: FormData
 ): Promise<{ error?: string; success?: boolean }> {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Added a task");
   if (!session.clientProfileId) return { error: "Not authorised." };
 
   const title = (formData.get("title") as string)?.trim();
@@ -110,6 +113,7 @@ export async function updateClientTask(
 
 export async function reopenTask(taskId: string) {
   const session = await requireAuth("client");
+  await logActivity(session.clientProfileId, "Reopened a task");
 
   const task = await prisma.task.findUnique({ where: { id: taskId } });
   if (!task || task.clientProfileId !== session.clientProfileId || task.assignedTo !== "client") {

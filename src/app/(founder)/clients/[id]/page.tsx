@@ -7,6 +7,7 @@ import { OnboardingTab } from "@/components/founder/OnboardingTab";
 import { ClientProfileTabs } from "@/components/founder/ClientProfileTabs";
 import { SendInviteButton } from "@/components/founder/SendInviteButton";
 import { FeatureToggles } from "@/components/founder/FeatureToggles";
+import { ClientActivityTab } from "@/components/founder/ClientActivityTab";
 import { ClientCallsSection } from "@/components/founder/ClientCallsSection";
 import { MonthlySnapshot } from "@/components/founder/MonthlySnapshot";
 import { QuickAddTaskButton } from "@/components/founder/QuickAddTaskButton";
@@ -64,6 +65,7 @@ export default async function ClientProfilePage({
   ]);
 
   if (!client) notFound();
+  const activity = await prisma.activityLog.findMany({ where: { clientProfileId: id }, orderBy: { createdAt: "desc" }, take: 200 }).catch(() => []);
   if (await syncOnboardingSteps(id).catch(() => false)) {
     client.onboardingSteps = await prisma.onboardingStep.findMany({ where: { clientProfileId: id }, orderBy: { step: "asc" } });
   }
@@ -266,6 +268,7 @@ export default async function ClientProfilePage({
         </div>
         <ClientCallsSection
           clientId={client.id}
+          recurring={{ weekday: client.callWeekday, time: client.callTime, cadence: client.callCadence, meetUrl: client.callMeetUrl, bookingUrl: client.callBookingUrl, isSocial: client.package === "sms" || client.package === "social" }}
           calls={client.calls.map((c) => ({
             id: c.id,
             title: c.title,
@@ -613,6 +616,7 @@ export default async function ClientProfilePage({
           { key: "deliverables", label: "Deliverables", content: deliverablesContent },
           { key: "instagram", label: "Instagram", content: igContent },
           { key: "data", label: "Goals & Data", content: <ClientDataTab clientId={client.id} /> },
+          { key: "activity", label: "Activity", content: <ClientActivityTab entries={activity} /> },
         ]}
       />
     </div>

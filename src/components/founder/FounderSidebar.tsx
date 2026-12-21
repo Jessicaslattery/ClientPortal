@@ -162,19 +162,6 @@ const NAV_SECTIONS = [
         ),
       },
       {
-        label: "Staff",
-        href: "/staff",
-        founderOnly: true,
-        icon: (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <circle cx="5" cy="4" r="2" />
-            <circle cx="10" cy="4" r="2" />
-            <path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4" />
-            <path d="M10 9c1.66 0 3 1.34 3 3" />
-          </svg>
-        ),
-      },
-      {
         label: "My Tasks",
         href: "/my-tasks",
         icon: (
