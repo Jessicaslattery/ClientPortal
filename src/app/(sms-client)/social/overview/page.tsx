@@ -105,7 +105,7 @@ export default async function SmsOverviewPage() {
           </p>
         </Link>
         <Link
-          href="/social/analytics"
+          href="/social/ig-analytics"
           className="border border-[#EDEBE6] rounded-xl p-5 hover:border-[#1A1917] transition-colors group"
         >
           <p className="text-sm text-[#1A1917] font-[400] group-hover:underline">Analytics</p>

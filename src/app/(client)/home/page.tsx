@@ -271,7 +271,6 @@ export default async function ClientHomePage() {
           {[
             { label: "Tasks", href: "/tasks" },
             { label: "Goals", href: "/goals" },
-            { label: "Wins", href: "/wins" },
             { label: "Messages", href: "/messages" },
           ].map((link) => (
             <Link
