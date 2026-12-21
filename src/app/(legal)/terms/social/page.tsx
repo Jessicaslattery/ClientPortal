@@ -1,6 +1,12 @@
+import { getContent } from "@/lib/content";
+import { LegalText } from "@/components/LegalText";
 export const metadata = { title: "Terms & Conditions: Social Media Strategy · Pivot Co." };
 
-export default function SocialTermsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SocialTermsPage() {
+  const custom = (await getContent(["legal:terms-social"]))["legal:terms-social"];
+  if (custom) return <LegalText text={custom} />;
   return (
     <article className="prose-legal">
       <p className="text-[10px] tracking-[0.2em] uppercase text-[#b0a89e] mb-3">Legal</p>

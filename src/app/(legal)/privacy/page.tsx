@@ -1,6 +1,12 @@
+import { getContent } from "@/lib/content";
+import { LegalText } from "@/components/LegalText";
 export const metadata = { title: "Privacy Policy · Pivot Co." };
 
-export default function PrivacyPolicyPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PrivacyPolicyPage() {
+  const custom = (await getContent(["legal:privacy"]))["legal:privacy"];
+  if (custom) return <LegalText text={custom} />;
   return (
     <article className="prose-legal">
       <p className="text-[10px] tracking-[0.2em] uppercase text-[#b0a89e] mb-3">Legal</p>

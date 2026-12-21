@@ -45,6 +45,7 @@ const NAV_SECTIONS = [
       { label: "Staff", href: "/staff", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="5" cy="4" r="2" /><circle cx="10" cy="4" r="2" /><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4" /><path d="M10 9c1.66 0 3 1.34 3 3" /></svg> },
       { label: "My Tasks", href: "/my-tasks", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2.5 4h9M2.5 7h9M2.5 10h5" /><path d="M11 8.5l1.5 1.5-1.5 1.5" /></svg> },
       { label: "Expenses", href: "/expenses", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="7" r="5.5" /><path d="M7 4v6M5 5.5h3a1 1 0 010 2H6a1 1 0 000 2h3" /></svg> },
+      { label: "Settings", href: "/settings", founderOnly: true, icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="7" r="2" /><path d="M7 1.5v1.8M7 10.7v1.8M1.5 7h1.8M10.7 7h1.8" /></svg> },
     ],
   },
 ];

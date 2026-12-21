@@ -188,6 +188,17 @@ const NAV_SECTIONS = [
           </svg>
         ),
       },
+      {
+        label: "Settings",
+        href: "/settings",
+        founderOnly: true,
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <circle cx="7" cy="7" r="2" />
+            <path d="M7 1.5v1.8M7 10.7v1.8M1.5 7h1.8M10.7 7h1.8M3.1 3.1l1.3 1.3M9.6 9.6l1.3 1.3M10.9 3.1L9.6 4.4M4.4 9.6l-1.3 1.3" />
+          </svg>
+        ),
+      },
     ],
   },
 ];

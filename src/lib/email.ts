@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { getContent, escapeHtml } from "@/lib/content";
 
 export async function sendReminderEmail({
   to,
@@ -60,20 +61,41 @@ export async function sendInviteEmail({
     return;
   }
 
+  const c = await getContent(["email:invite:subject", "email:invite:body", "email:invite:after", "email:invite:signoff"]);
+  const sub = (t: string) => t.replace(/\{firstName\}/g, firstName);
   await resend.emails.send({
     from: "Jess at Pivot Co. <jess@pivotco.com.au>",
     to,
-    subject: "Welcome to Pivot Co. - let's get you set up",
-    html: buildInviteHtml({ firstName, inviteUrl }),
+    subject: sub(c["email:invite:subject"]),
+    html: buildInviteHtml({
+      firstName,
+      inviteUrl,
+      body: sub(c["email:invite:body"]),
+      after: sub(c["email:invite:after"]),
+      signoff: sub(c["email:invite:signoff"]),
+    }),
   });
 }
+
+const P = (t: string, mb: number) =>
+  t
+    .split(/\n\s*\n/)
+    .filter((x) => x.trim())
+    .map((x) => `<p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:${mb}px;">${escapeHtml(x.trim())}</p>`)
+    .join("\n");
 
 function buildInviteHtml({
   firstName,
   inviteUrl,
+  body,
+  after,
+  signoff,
 }: {
   firstName: string;
   inviteUrl: string;
+  body: string;
+  after: string;
+  signoff: string;
 }): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -122,13 +144,7 @@ function buildInviteHtml({
                 Hi ${firstName},
               </p>
 
-              <p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:16px;">
-                Welcome to Pivot Co. I'm genuinely glad to have you on board.
-              </p>
-
-              <p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:16px;">
-                Your private dashboard is ready. this is where everything for our work together will live. Roadmap, goals, content plans, session notes, and a direct line to me.
-              </p>
+              ${P(body, 16)}
 
               <p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:32px;">
                 To get started, set your password here:
@@ -151,17 +167,9 @@ function buildInviteHtml({
                 </tr>
               </table>
 
-              <p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:16px;">
-                Once you're in, the dashboard will walk you through everything. There's one short questionnaire to complete before our first session. It takes about 15–20 minutes and means our first call gets straight into the work, rather than starting from scratch.
-              </p>
+              ${P(after, 16)}
 
-              <p style="font-size:15px; line-height:1.7; color:#1A1714; margin-bottom:32px;">
-                If anything doesn't make sense or you get stuck, just message me through the portal.
-              </p>
-
-              <p style="font-size:15px; line-height:1.7; color:#1A1714;">
-                Looking forward to getting started.
-              </p>
+              ${P(signoff, 0)}
               <p style="font-size:15px; font-weight:500; color:#1A1714; margin-top:8px;">
                 Jess
               </p>
