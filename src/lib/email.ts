@@ -126,11 +126,7 @@ function buildInviteHtml({
           <!-- Logo / wordmark -->
           <tr>
             <td style="padding-bottom:40px; text-align:center;">
-              <span style="font-family:'Cormorant Garamond',Georgia,serif;
-                font-size:26px; font-weight:300; letter-spacing:0.2em;
-                color:#1A1714; text-transform:uppercase;">
-                Pivot Co.
-              </span>
+              <img src="${(process.env.APP_URL ?? "").replace(/\/$/, "")}/logo-email.png" alt="Pivot Co." width="150" style="display:inline-block;height:auto;border:0;" />
             </td>
           </tr>
 
