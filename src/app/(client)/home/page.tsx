@@ -4,8 +4,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BookCallForm } from "@/components/client/BookCallForm";
-import { syncOnboardingSteps } from "@/lib/onboarding";
-import { getOnboardingLinks } from "@/lib/content";
+import { getStartSteps } from "@/lib/gettingStarted";
 import { GettingStarted, type StartStep } from "@/components/client/GettingStarted";
 import { WinLogForm } from "@/components/client/WinLogForm";
 
@@ -54,23 +53,7 @@ export default async function ClientHomePage() {
     take: 3,
   });
 
-  // Getting-started checklist (replaces the old forced redirect to /onboarding)
-  await syncOnboardingSteps(profile.id).catch(() => false);
-  const [stepRows, links, ig] = await Promise.all([
-    prisma.onboardingStep.findMany({ where: { clientProfileId: profile.id } }),
-    getOnboardingLinks(),
-    prisma.smsClientProfile.findUnique({ where: { clientProfileId: profile.id }, select: { instagramConnection: { select: { connected: true } } } }),
-  ]);
-  const isDone = (n: number) => stepRows.some((r) => r.step === n && r.status === "complete");
-  const videoUrl = profile.welcomeVideoUrl || links.welcomeVideoUrl;
-  const startSteps: StartStep[] = profile.package === "social" ? [] : [
-    { step: 1, title: "Watch your welcome video", desc: "A quick hello from Jess.", done: isDone(1), cta: "Watch", href: videoUrl || undefined, external: true, kind: "seen1" },
-    { step: 2, title: "App walkthrough", desc: "See how to use your portal.", done: isDone(2), cta: "Watch", href: links.walkthroughUrl || undefined, external: true, kind: "seen2" },
-    { step: 3, title: "Onboarding questionnaire", desc: "Tell Jess about your business. Takes about an hour, you can save and come back.", done: isDone(3), cta: "Start", href: "/onboarding", kind: "link" },
-    { step: 4, title: "Goal setting questionnaire", desc: "Define the goals we will work towards together.", done: isDone(4), cta: "Start", href: "/questionnaires/goal_setting", kind: "link" },
-    { step: 5, title: "Connect your Instagram", desc: "So Jess can see your numbers.", done: isDone(5) || !!ig?.instagramConnection?.connected, cta: "Connect", href: "/ig-connect", kind: "link" },
-    { step: 6, title: "Book your first call", desc: "Pick a time that suits you.", done: isDone(6), cta: "Open calendar", href: links.bookingUrl, external: true, kind: "booked" },
-  ];
+  const startSteps: StartStep[] = await getStartSteps(profile.id);
 
   const now = new Date();
   const weekStart = new Date(now);

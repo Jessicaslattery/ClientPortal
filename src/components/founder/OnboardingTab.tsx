@@ -170,7 +170,6 @@ function StepRow({ clientId, stepNum, stepData, label }: {
 }
 
 export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels, intakeToken }: Props) {
-  const intakeUrl = `/onboarding/${clientId}?t=${intakeToken ?? ""}`;
   const total = stepLabels?.length ?? 8;
   const stepNums = Array.from({ length: total }, (_, i) => i + 1);
   const completedCount = stepNums.filter(n => steps.find(s => s.step === n)?.status === "complete").length;
@@ -299,38 +298,10 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
         </div>
       )}
 
-      {/* Intake form link */}
-      <div className="rounded-2xl border border-[#EDEBE6] p-5">
-        <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-3">
-          Old public intake link (optional, no longer part of onboarding)
-        </h3>
-        <div className="flex items-center justify-between">
-          <div>
-            {intake?.submittedAt ? (
-              <p className="text-sm text-[#2D6A4F]">
-                Submitted {new Date(intake.submittedAt).toLocaleDateString("en-AU", {
-                  day: "numeric", month: "long", year: "numeric"
-                })}
-              </p>
-            ) : (
-              <p className="text-sm text-[#b0a89e]">Not yet submitted</p>
-            )}
-          </div>
-          <a
-            href={intakeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[10px] tracking-[0.1em] px-4 py-2 rounded-lg border border-[#EDEBE6] text-[#7a7268] hover:border-[#C8B89A] hover:text-[#1A1917] transition-colors"
-          >
-            Open intake form ↗
-          </a>
-        </div>
-      </div>
-
       {/* Intake answers */}
       {intake?.submittedAt && (
         <div className="rounded-2xl border border-[#EDEBE6] p-5 space-y-6">
-          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Intake answers</h3>
+          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Onboarding questionnaire answers</h3>
 
           {Array.isArray(intake.extraAnswers) && (intake.extraAnswers as { question: string; answer: string }[]).filter((a) => a?.answer).length > 0 && (
             <div className="space-y-2">

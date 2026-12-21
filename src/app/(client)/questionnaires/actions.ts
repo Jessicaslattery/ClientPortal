@@ -23,8 +23,8 @@ export async function submitQuestionnaireAction(type: string, formData: FormData
     },
   });
 
-  if (type === "business_onboarding" || type === "goal_setting") {
-    await afterOnboardingQuestionnaire(session.clientProfileId, type === "goal_setting" ? "goal" : "onboarding");
+  if (["business_onboarding", "social_onboarding", "goal_setting", "social_goal_setting"].includes(type)) {
+    await afterOnboardingQuestionnaire(session.clientProfileId, type.endsWith("goal_setting") ? "goal" : "onboarding");
   }
 
   revalidatePath("/questionnaires");

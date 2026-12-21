@@ -77,6 +77,7 @@ export async function submitSocialOnboarding(
     data: { onboardingComplete: true },
   });
 
+  await afterOnboardingQuestionnaire(cid, "onboarding");
   redirect("/home");
 }
 
