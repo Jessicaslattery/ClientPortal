@@ -17,6 +17,10 @@ export type ClientRow = {
   accountAuditStatus: S;
   competitorAuditStatus: S;
   weeklyCallsStatus: S;
+  weeklyCall1Status: S;
+  weeklyCall2Status: S;
+  weeklyCall3Status: S;
+  weeklyCall4Status: S;
   roadmap90Status: S;
   businessAuditStatus: S;
   healthCheckStatus: S;

@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 type StatusField =
   | "planStatus" | "storiesStatus" | "analyticsStatus" | "strategyCallStatus"
   | "accountAuditStatus" | "competitorAuditStatus"
-  | "weeklyCallsStatus" | "roadmap90Status" | "businessAuditStatus" | "healthCheckStatus";
+  | "weeklyCallsStatus" | "weeklyCall1Status" | "weeklyCall2Status" | "weeklyCall3Status" | "weeklyCall4Status" | "roadmap90Status" | "businessAuditStatus" | "healthCheckStatus";
 
 const QUARTERLY_FIELDS: StatusField[] = [
   "accountAuditStatus", "competitorAuditStatus", "roadmap90Status", "businessAuditStatus",

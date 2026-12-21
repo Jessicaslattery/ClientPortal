@@ -41,6 +41,9 @@ export default async function ContentTrackerPage({
   const allRows = clients.map((c) => {
     const e = c.socialTrackerEntries[0];
     const completedAt = (e?.completedAt ?? {}) as Record<string, string>;
+    // Older entries had one "Weekly Calls" tick. If it was marked done, show all four calls as done.
+    const legacyDone = e?.weeklyCallsStatus === "done";
+    const call = (v: string | undefined): S => (v && v !== "not_started" ? (v as S) : legacyDone ? "done" : "not_started");
     return {
       clientProfileId: c.id,
       name: c.founderName,
@@ -54,6 +57,10 @@ export default async function ContentTrackerPage({
       accountAuditStatus:    (e?.accountAuditStatus    ?? "not_started") as S,
       competitorAuditStatus: (e?.competitorAuditStatus ?? "not_started") as S,
       weeklyCallsStatus:     (e?.weeklyCallsStatus     ?? "not_started") as S,
+      weeklyCall1Status:     call(e?.weeklyCall1Status),
+      weeklyCall2Status:     call(e?.weeklyCall2Status),
+      weeklyCall3Status:     call(e?.weeklyCall3Status),
+      weeklyCall4Status:     call(e?.weeklyCall4Status),
       roadmap90Status:       (e?.roadmap90Status       ?? "not_started") as S,
       businessAuditStatus:   (e?.businessAuditStatus   ?? "not_started") as S,
       healthCheckStatus:     (e?.healthCheckStatus     ?? "not_started") as S,

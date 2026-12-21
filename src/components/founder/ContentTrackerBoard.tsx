@@ -30,11 +30,18 @@ function fmt(d: Date) {
   return d.toLocaleDateString("en-AU", { day: "numeric", month: "short" });
 }
 
-type DueDateKind = "monthly" | "quarterly" | "strategy-call" | "weekly-monday" | "weekly-tuesday";
+type DueDateKind = "monthly" | "quarterly" | "strategy-call" | "weekly-monday" | "weekly-tuesday" | "tuesday-1" | "tuesday-2" | "tuesday-3" | "tuesday-4";
 
 function computeDueDate(year: number, month: number, kind: DueDateKind, startDate?: Date): Date {
   const firstOfMonth = new Date(year, month - 1, 1);
   if (kind === "monthly") return mondayBefore(firstOfMonth);
+  if (kind.startsWith("tuesday-")) {
+    // Weekly call: the nth Tuesday of the month
+    const n = Number(kind.slice(8));
+    const d = firstWeekdayOnOrAfter(firstOfMonth, 2);
+    d.setDate(d.getDate() + 7 * (n - 1));
+    return d;
+  }
   if (kind === "weekly-monday" || kind === "weekly-tuesday") return firstOfMonth; // recurring, not a fixed date
   if (kind === "strategy-call") {
     // If client started this month, first Monday on/after start date; else first Monday of month
@@ -59,6 +66,9 @@ function computeDueDate(year: number, month: number, kind: DueDateKind, startDat
 function getDueLabelText(year: number, month: number, kind: DueDateKind, startDate?: Date): string {
   if (kind === "weekly-monday") return "Every Monday";
   if (kind === "weekly-tuesday") return "Every Tuesday";
+  if (kind.startsWith("tuesday-")) {
+    return computeDueDate(year, month, kind, startDate).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
+  }
   return `Due ${fmt(computeDueDate(year, month, kind, startDate))}`;
 }
 
@@ -85,7 +95,7 @@ const SOCIAL_DELIVERABLES: Deliverable[] = [
   { field: "planStatus",            label: "Social Plan",       dueKind: "monthly" },
   { field: "storiesStatus",         label: "Story Outlines",    dueKind: "monthly" },
   { field: "analyticsStatus",       label: "Analytics Report",  dueKind: "monthly" },
-  { field: "strategyCallStatus",    label: "Strategy Call",     sub: "Monthly",   dueKind: "strategy-call" },
+  { field: "strategyCallStatus",    label: "Monthly Call",      sub: "1 per month", dueKind: "strategy-call" },
   { field: "accountAuditStatus",    label: "Account Audit",     sub: "Quarterly", dueKind: "quarterly" },
   { field: "competitorAuditStatus", label: "Competitor Audit",  sub: "Quarterly", dueKind: "quarterly" },
 ];
@@ -94,7 +104,10 @@ const CONSULTING_DELIVERABLES: Deliverable[] = [
   { field: "planStatus",            label: "Social Plan",          dueKind: "monthly" },
   { field: "storiesStatus",         label: "Story Outlines",       dueKind: "monthly" },
   { field: "analyticsStatus",       label: "Analytics Report",     dueKind: "monthly" },
-  { field: "weeklyCallsStatus",     label: "Weekly Calls",         sub: "Weekly",    dueKind: "weekly-tuesday" },
+  { field: "weeklyCall1Status",     label: "Call 1",               sub: "Week 1",    dueKind: "tuesday-1" },
+  { field: "weeklyCall2Status",     label: "Call 2",               sub: "Week 2",    dueKind: "tuesday-2" },
+  { field: "weeklyCall3Status",     label: "Call 3",               sub: "Week 3",    dueKind: "tuesday-3" },
+  { field: "weeklyCall4Status",     label: "Call 4",               sub: "Week 4",    dueKind: "tuesday-4" },
   { field: "healthCheckStatus",     label: "Health Check",         sub: "Weekly",    dueKind: "weekly-monday" },
   { field: "accountAuditStatus",    label: "Account Audit",        sub: "Quarterly", dueKind: "quarterly" },
   { field: "competitorAuditStatus", label: "Competitor Audit",     sub: "Quarterly", dueKind: "quarterly" },
