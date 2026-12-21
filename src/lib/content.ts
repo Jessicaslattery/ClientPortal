@@ -12,7 +12,31 @@ If anything doesn't make sense or you get stuck, just message me through the por
   "email:invite:signoff": "Looking forward to getting started.",
 } as const;
 
-export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social";
+export const DEFAULT_STEPS = [
+  "Welcome video sent",
+  "App walkthrough sent",
+  "Onboarding questionnaire sent",
+  "Questionnaire received",
+  "Goal setting questionnaire sent",
+  "Goals received",
+  "Instagram connected",
+  "First call booked",
+];
+
+// Wording of the 8 onboarding steps. Order and count are fixed because automations use the step numbers.
+export async function getStepLabels(pkg?: string | null): Promise<string[]> {
+  const key = pkg === "social" || pkg === "sms" ? "onboarding:steps:social" : "onboarding:steps:consulting";
+  try {
+    const row = await prisma.appContent.findUnique({ where: { key } });
+    if (row) {
+      const lines = row.value.split("\n").map((l) => l.trim());
+      return DEFAULT_STEPS.map((d, i) => lines[i] || d);
+    }
+  } catch {}
+  return DEFAULT_STEPS;
+}
+
+export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social";
 
 export async function getContent(keys: ContentKey[]): Promise<Record<string, string>> {
   const out: Record<string, string> = {};

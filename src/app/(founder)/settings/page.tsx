@@ -1,3 +1,4 @@
+import { DEFAULT_STEPS } from "@/lib/content";
 import { requireAuth } from "@/lib/auth";
 import { getContent, getLabelOverrides, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
 import { saveContentAction } from "./actions";
@@ -19,9 +20,14 @@ export default async function SettingsPage() {
     "legal:privacy",
     "legal:terms-consulting",
     "legal:terms-social",
+    "onboarding:steps:consulting",
+    "onboarding:steps:social",
   ];
   const c = await getContent(keys);
   const labels = await getLabelOverrides();
+  for (const k of ["onboarding:steps:consulting", "onboarding:steps:social"] as const) {
+    if (!c[k]) c[k] = DEFAULT_STEPS.join("\n");
+  }
 
   const field = (key: ContentKey, label: string, rows: number, hint?: string) => (
     <div key={key}>
@@ -58,6 +64,16 @@ export default async function SettingsPage() {
           {field("email:invite:after", "After the button", 6)}
           {field("email:invite:signoff", "Sign-off line", 1)}
           <p className="text-xs text-[#7a7268]">Built-in subject: {INVITE_DEFAULTS["email:invite:subject"]}</p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-lg text-[#1A1917]">Onboarding checklist wording</h2>
+          <p className="text-xs text-[#7a7268]">
+            One step per line, in order. The 8 steps stay in this order because automations tick them off by number, so edit the wording only. Blank lines keep the built-in wording.
+          </p>
+          {field("onboarding:steps:consulting", "Consulting clients", 8)}
+          {field("onboarding:steps:social", "Social clients", 8)}
+          <p className="text-xs text-[#7a7268]">Built-in: {DEFAULT_STEPS.join(" / ")}</p>
         </section>
 
         <section className="space-y-4">
