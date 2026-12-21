@@ -2,7 +2,6 @@
 
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { revalidatePath } from "next/cache";
 
 export async function toggleOnboardingStepAction(
   clientProfileId: string,
@@ -34,6 +33,5 @@ export async function toggleOnboardingStepAction(
     });
   }
 
-  revalidatePath(`/clients/${clientProfileId}`);
   return { success: true };
 }
