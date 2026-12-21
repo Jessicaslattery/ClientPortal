@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { syncConnection } from "@/lib/instagramSync";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => {
@@ -121,4 +122,13 @@ export async function disconnectInstagram(clientId: string) {
     where: { smsClientId: sms.id },
     data: { connected: false, accessToken: null, expiresAt: null },
   });
+}
+
+export async function syncInstagramNow(clientId: string) {
+  await guard(clientId);
+  const sms = await prisma.smsClientProfile.findUnique({
+    where: { clientProfileId: clientId },
+    select: { instagramConnection: { select: { id: true } } },
+  });
+  if (sms?.instagramConnection) await syncConnection(sms.instagramConnection.id);
 }

@@ -47,13 +47,28 @@ export default async function MeetingsPage() {
                     <p className="text-sm text-[#1A1917]">{call.title}</p>
                     <p className="text-xs text-[#7a7268] mt-0.5">Recurs weekly — same day and time</p>
                   </div>
-                  <p className="text-xs text-[#C8B89A] tabular-nums shrink-0">
-                    {new Date(call.scheduledAt).toLocaleDateString("en-AU", {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                    })}
-                  </p>
+                  <div className="shrink-0 text-right space-y-2">
+                    <p className="text-xs text-[#C8B89A] tabular-nums">
+                      {new Date(call.scheduledAt).toLocaleDateString("en-AU", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        timeZone: "Australia/Brisbane",
+                      })}
+                      {" · "}
+                      {new Date(call.scheduledAt).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit", timeZone: "Australia/Brisbane" })}
+                    </p>
+                    {call.meetUrl && (
+                      <a
+                        href={call.meetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block px-4 py-1.5 rounded-xl bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase hover:bg-[#2C2520] transition-colors"
+                      >
+                        Join call
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

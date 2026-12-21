@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { notifyClientOfTask } from "@/lib/notify";
 
 export async function createClientTaskAction(
   _prev: { error?: string; success?: boolean },
@@ -34,6 +35,7 @@ export async function createClientTaskAction(
     },
   });
 
+  await notifyClientOfTask(clientProfileId, title);
   revalidatePath("/client-tasks");
   revalidatePath(`/clients/${clientProfileId}`);
   // Revalidate client-side tasks page so the client sees the new task immediately

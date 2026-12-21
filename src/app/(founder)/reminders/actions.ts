@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { notifyClientOfMessage } from "@/lib/notify";
 
 export async function createReminderAction(formData: FormData) {
   await requireAuth("founder");
@@ -63,6 +64,7 @@ export async function sendReminderNowAction(reminderId: string) {
           read: false,
         },
       });
+      await notifyClientOfMessage(client.id, personalised);
       await prisma.reminderSent.create({
         data: {
           reminderTemplateId: reminderId,

@@ -93,7 +93,8 @@ export async function addExpenseAction(_prev: State, formData: FormData): Promis
 }
 
 export async function deleteExpenseAction(id: string): Promise<void> {
-  await requireAuth("client");
-  await prisma.monthlyExpense.delete({ where: { id } });
+  const session = await requireAuth("client");
+  if (!session.clientProfileId) return;
+  await prisma.monthlyExpense.deleteMany({ where: { id, clientProfileId: session.clientProfileId } });
   revalidatePath("/health");
 }

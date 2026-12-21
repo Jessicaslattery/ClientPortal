@@ -97,6 +97,7 @@ type Props = {
   packageType?: string;
   socialMediaIntake?: SocialMediaIntakeSummary;
   stepLabels?: string[];
+  intakeToken?: string;
 };
 
 const defaultStepLabels: Record<number, string> = {
@@ -167,8 +168,8 @@ function StepRow({ clientId, stepNum, stepData, label }: {
   );
 }
 
-export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels }: Props) {
-  const intakeUrl = `/onboarding/${clientId}`;
+export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels, intakeToken }: Props) {
+  const intakeUrl = `/onboarding/${clientId}?t=${intakeToken ?? ""}`;
   const completedCount = [1,2,3,4,5,6,7,8].filter(n => steps.find(s => s.step === n)?.status === "complete").length;
 
   return (

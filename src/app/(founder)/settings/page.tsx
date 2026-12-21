@@ -45,6 +45,28 @@ export default async function SettingsPage() {
         <p className="mt-1.5 text-sm text-[#7a7268]">Edit wording used across the portal. Clear a box and save to go back to the built-in version.</p>
       </div>
 
+      <section className="space-y-3">
+        <h2 className="text-lg text-[#1A1917]">System status</h2>
+        <p className="text-xs text-[#7a7268]">Whether the keys the app needs are set in Vercel. Only yes or no is shown, never the values.</p>
+        <ul className="divide-y divide-[#EDEBE6] border border-[#EDEBE6] rounded-xl">
+          {[
+            ["SESSION_SECRET", "Keeps logins secure. Must be set.", !!process.env.SESSION_SECRET],
+            ["APP_URL", "Your portal web address, used in emails and links.", !!process.env.APP_URL],
+            ["RESEND_API_KEY", "Sends emails (invites, message and task alerts).", !!process.env.RESEND_API_KEY],
+            ["CRON_SECRET", "Lets the daily job run (reminders, scheduled messages, Instagram sync).", !!process.env.CRON_SECRET],
+            ["META_APP_ID and META_APP_SECRET", "Instagram connection.", !!process.env.META_APP_ID && !!process.env.META_APP_SECRET],
+          ].map(([name, why, ok]) => (
+            <li key={name as string} className="flex items-start justify-between gap-4 p-3">
+              <div>
+                <p className="text-sm text-[#1A1917]">{name as string}</p>
+                <p className="text-xs text-[#7a7268]">{why as string}</p>
+              </div>
+              <span className={`text-xs shrink-0 ${ok ? "text-[#2D6A4F]" : "text-[#9B2335]"}`}>{ok ? "Set" : "Missing"}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="space-y-2">
         <h2 className="text-lg text-[#1A1917]">Forms</h2>
         <p className="text-sm text-[#7a7268]">Question wording now lives in its own section. <a href="/forms" className="underline text-[#8C735A]">Open Forms</a></p>

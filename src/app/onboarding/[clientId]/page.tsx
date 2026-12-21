@@ -2,13 +2,18 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { IntakeForm } from "./IntakeForm";
 import { Logo } from "@/components/ui/Logo";
+import { verifyIntakeToken } from "@/lib/intakeToken";
 
 export default async function IntakePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ clientId: string }>;
+  searchParams: Promise<{ t?: string }>;
 }) {
   const { clientId } = await params;
+  const { t } = await searchParams;
+  if (!verifyIntakeToken(clientId, t)) notFound();
 
   const client = await prisma.clientProfile.findUnique({
     where: { id: clientId },
@@ -59,7 +64,7 @@ export default async function IntakePage({
             are, the better your first session will be.
           </p>
         </div>
-        <IntakeForm clientId={clientId} firstName={firstName} />
+        <IntakeForm clientId={clientId} firstName={firstName} token={t ?? ""} />
       </div>
     </div>
   );

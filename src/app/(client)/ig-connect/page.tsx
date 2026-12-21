@@ -22,7 +22,7 @@ export default async function IgConnectPage() {
   const appId = process.env.META_APP_ID;
   const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL ?? process.env.APP_URL}/api/instagram/callback`;
   const oauthUrl = appId
-    ? `https://api.instagram.com/oauth/authorize?client_id=${appId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=instagram_basic,instagram_manage_insights&response_type=code`
+    ? `https://www.instagram.com/oauth/authorize?client_id=${appId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=instagram_business_basic,instagram_business_manage_insights&response_type=code`
     : null;
 
   return (

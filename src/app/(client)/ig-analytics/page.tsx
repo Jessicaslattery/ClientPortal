@@ -1,4 +1,5 @@
 import { requireAuth } from "@/lib/auth";
+import { syncInstagramAction } from "@/app/(client)/ig-connect/actions";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -109,6 +110,9 @@ export default async function IgAnalyticsPage() {
             )}
           </p>
         </div>
+        <form action={syncInstagramAction}>
+          <button className="px-4 py-2 rounded-2xl border border-[#EDEBE6] text-xs text-[#7a7268] hover:border-[#8C735A] transition-colors">Refresh now</button>
+        </form>
       </div>
 
       {/* Stats grid */}

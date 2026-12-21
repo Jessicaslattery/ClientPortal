@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { submitIntakeForm } from "./actions";
 
-type Props = { clientId: string; firstName: string };
+type Props = { clientId: string; firstName: string; token: string };
 
 const TOTAL_SECTIONS = 6;
 
@@ -16,7 +16,7 @@ const sectionTitles = [
   "Content",
 ];
 
-export function IntakeForm({ clientId, firstName }: Props) {
+export function IntakeForm({ clientId, firstName, token }: Props) {
   const [section, setSection] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -54,7 +54,7 @@ export function IntakeForm({ clientId, firstName }: Props) {
 
   async function handleSubmit() {
     setLoading(true);
-    await submitIntakeForm(clientId, {
+    await submitIntakeForm(clientId, token, {
       businessName: form.businessName,
       whatTheyDo: form.whatTheyDo,
       whoTheyServe: form.whoTheyServe,

@@ -85,6 +85,15 @@ export function ClientCallsSection({
               className="w-full rounded-xl border border-[#EDEBE6] text-[#1A1917] px-3 py-2 text-xs focus:outline-none focus:border-[#C8B89A] transition-colors"
             />
           </div>
+          <div>
+            <label className="block text-[10px] tracking-[0.08em] text-[#b0a89e] mb-1">Google Meet link <span className="text-[#b0a89e]">(optional, shown to the client)</span></label>
+            <input
+              name="meetUrl"
+              type="text"
+              placeholder="https://meet.google.com/..."
+              className="w-full rounded-xl border border-[#EDEBE6] text-[#1A1917] px-3 py-2 text-xs placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A] transition-colors"
+            />
+          </div>
           {error && <p className="text-xs text-[#9B2335]">{error}</p>}
           <button
             type="submit"
