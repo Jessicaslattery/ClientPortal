@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { toggleOnboardingStepAction } from "@/app/(founder)/clients/[id]/onboarding-actions";
 
 function getLoomEmbedUrl(url: string): string | null {
@@ -125,13 +125,14 @@ function StepRow({ clientId, stepNum, stepData, label }: {
   stepData?: OnboardingStep;
 }) {
   const [pending, startTransition] = useTransition();
-  const status = stepData?.status ?? "pending";
+  const [override, setOverride] = useState<string | null>(null);
+  const status = override ?? stepData?.status ?? "pending";
   const isComplete = status === "complete";
 
   function toggle() {
-    startTransition(() => {
-      toggleOnboardingStepAction(clientId, stepNum, status);
-    });
+    const next = isComplete ? "pending" : "complete";
+    setOverride(next); // instant tick, saved in the background
+    void toggleOnboardingStepAction(clientId, stepNum, status);
   }
 
   return (

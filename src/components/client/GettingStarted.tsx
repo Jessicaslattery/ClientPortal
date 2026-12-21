@@ -54,19 +54,20 @@ function VideoPanel({ url, label }: { url?: string; label: string }) {
   );
 }
 
-export function GettingStarted({ steps }: { steps: StartStep[] }) {
-  const [pending, start] = useTransition();
+export function GettingStarted({ steps: serverSteps }: { steps: StartStep[] }) {
+  const [pending] = useTransition();
+  const [localDone, setLocalDone] = useState<number[]>([]);
+  const steps = serverSteps.map((s) => (localDone.includes(s.step) ? { ...s, done: true } : s));
   const [open, setOpen] = useState<number | null>(null);
   const doneCount = steps.filter((s) => s.done).length;
   if (doneCount === steps.length) return null;
   const nextIdx = steps.findIndex((s) => !s.done);
 
   function act(s: StartStep) {
-    start(async () => {
-      if (s.kind === "seen1") await markStepSeenAction(1);
-      if (s.kind === "seen2") await markStepSeenAction(2);
-      if (s.kind === "booked") await markCallBookedAction();
-    });
+    setLocalDone((d) => [...d, s.step]); // tick straight away, save in the background
+    if (s.kind === "seen1") void markStepSeenAction(1);
+    if (s.kind === "seen2") void markStepSeenAction(2);
+    if (s.kind === "booked") void markCallBookedAction();
   }
 
   return (
