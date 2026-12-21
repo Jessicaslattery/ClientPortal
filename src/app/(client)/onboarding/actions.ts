@@ -5,6 +5,148 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { generateOnboardingContext } from "@/lib/agent";
 
+// Collect all form fields into a JSON object
+function collectFormData(formData: FormData): Record<string, string | boolean> {
+  const result: Record<string, string | boolean> = {};
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === "string") {
+      if (value === "true") result[key] = true;
+      else if (value.trim()) result[key] = value.trim();
+    }
+  }
+  return result;
+}
+
+export async function submitSocialOnboarding(
+  _prev: { error?: string },
+  formData: FormData
+): Promise<{ error?: string }> {
+  const session = await requireAuth("client");
+  const cid = session.clientProfileId;
+  if (!cid) return { error: "Client profile not found." };
+
+  const answers = collectFormData(formData);
+
+  await prisma.questionnaireResponse.create({
+    data: {
+      clientProfileId: cid,
+      type: "social_onboarding",
+      answersJson: JSON.stringify(answers),
+    },
+  });
+
+  // Map key fields to BusinessContextIntake for AI context generation
+  const str = (key: string) => (answers[key] as string) ?? "";
+  await prisma.businessContextIntake.upsert({
+    where: { clientProfileId: cid },
+    update: {
+      whatTheyDo: str("businessDescription"),
+      whoTheyServe: str("idealClientProfile"),
+      biggestChallenge: str("socialFrustration"),
+      goalOne: str("primarySocialGoal"),
+      goalTwo: str("successMilestones"),
+      successIn6Months: str("successMilestones"),
+      submittedAt: new Date(),
+    },
+    create: {
+      clientProfileId: cid,
+      whatTheyDo: str("businessDescription"),
+      whoTheyServe: str("idealClientProfile"),
+      biggestChallenge: str("socialFrustration"),
+      goalOne: str("primarySocialGoal"),
+      goalTwo: str("successMilestones"),
+      successIn6Months: str("successMilestones"),
+      submittedAt: new Date(),
+    },
+  });
+
+  // Update profile with any direct fields
+  const updates: Record<string, string> = {};
+  if (str("mobile")) updates.phone = str("mobile");
+  if (str("instagram")) updates.instagram = str("instagram");
+  if (str("website")) updates.website = str("website");
+  if (Object.keys(updates).length > 0) {
+    await prisma.clientProfile.update({ where: { id: cid }, data: updates });
+  }
+
+  try { await generateOnboardingContext(cid); } catch { /* don't fail */ }
+
+  await prisma.clientProfile.update({
+    where: { id: cid },
+    data: { onboardingComplete: true },
+  });
+
+  redirect("/home");
+}
+
+export async function submitConsultingOnboarding(
+  _prev: { error?: string },
+  formData: FormData
+): Promise<{ error?: string }> {
+  const session = await requireAuth("client");
+  const cid = session.clientProfileId;
+  if (!cid) return { error: "Client profile not found." };
+
+  const answers = collectFormData(formData);
+
+  await prisma.questionnaireResponse.create({
+    data: {
+      clientProfileId: cid,
+      type: "consulting_onboarding",
+      answersJson: JSON.stringify(answers),
+    },
+  });
+
+  // Map key fields to BusinessContextIntake for AI context generation
+  const str = (key: string) => (answers[key] as string) ?? "";
+  await prisma.businessContextIntake.upsert({
+    where: { clientProfileId: cid },
+    update: {
+      whatTheyDo: str("businessDescription"),
+      whoTheyServe: str("idealClientProfile"),
+      currentRevenue: str("avgMonthlyRevenue"),
+      biggestChallenge: str("biggestBottleneck"),
+      whatTheyTried: str("whatTried"),
+      teamSituation: str("teamList"),
+      goalOne: str("firstPriority"),
+      goalTwo: str("vision12Months"),
+      successIn6Months: str("win6Months"),
+      submittedAt: new Date(),
+    },
+    create: {
+      clientProfileId: cid,
+      whatTheyDo: str("businessDescription"),
+      whoTheyServe: str("idealClientProfile"),
+      currentRevenue: str("avgMonthlyRevenue"),
+      biggestChallenge: str("biggestBottleneck"),
+      whatTheyTried: str("whatTried"),
+      teamSituation: str("teamList"),
+      goalOne: str("firstPriority"),
+      goalTwo: str("vision12Months"),
+      successIn6Months: str("win6Months"),
+      submittedAt: new Date(),
+    },
+  });
+
+  // Update profile with any direct fields
+  const updates: Record<string, string> = {};
+  if (str("mobile")) updates.phone = str("mobile");
+  if (str("instagram")) updates.instagram = str("instagram");
+  if (str("website")) updates.website = str("website");
+  if (Object.keys(updates).length > 0) {
+    await prisma.clientProfile.update({ where: { id: cid }, data: updates });
+  }
+
+  try { await generateOnboardingContext(cid); } catch { /* don't fail */ }
+
+  await prisma.clientProfile.update({
+    where: { id: cid },
+    data: { onboardingComplete: true },
+  });
+
+  redirect("/home");
+}
+
 export async function submitOnboardingAction(
   _prev: { error?: string; success?: string },
   formData: FormData

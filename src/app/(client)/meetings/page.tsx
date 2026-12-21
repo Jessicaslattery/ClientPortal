@@ -43,8 +43,11 @@ export default async function MeetingsPage() {
             {upcoming.map((call) => (
               <div key={call.id} className="px-5 py-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-[#1A1917]">{call.title}</p>
-                  <p className="text-xs text-[#C8B89A] tabular-nums">
+                  <div>
+                    <p className="text-sm text-[#1A1917]">{call.title}</p>
+                    <p className="text-xs text-[#7a7268] mt-0.5">Recurs weekly — same day and time</p>
+                  </div>
+                  <p className="text-xs text-[#C8B89A] tabular-nums shrink-0">
                     {new Date(call.scheduledAt).toLocaleDateString("en-AU", {
                       weekday: "long",
                       day: "numeric",

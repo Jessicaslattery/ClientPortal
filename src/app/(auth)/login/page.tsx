@@ -2,14 +2,6 @@
 
 import { useActionState } from "react";
 import { loginAction } from "./actions";
-import { Plus_Jakarta_Sans } from "next/font/google";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500"],
-  variable: "--font-jakarta",
-});
-
 const initialState = { error: "" };
 
 export default function LoginPage() {
@@ -17,8 +9,8 @@ export default function LoginPage() {
 
   return (
     <div
-      className={`${jakarta.variable} min-h-screen flex items-center justify-center bg-white px-4`}
-      style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
+      className="min-h-screen flex items-center justify-center bg-white px-4"
+      style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
     >
       <div className="w-full max-w-sm">
         {/* Wordmark */}

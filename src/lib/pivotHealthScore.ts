@@ -48,20 +48,12 @@ export function calcRevenueScore(
 
 export function calcClientsScore(
   totalClients: number,
-  activeChurnRisks: number,
   clientsWithRecentCheckin: number // checked in within 14 days
 ): number {
   if (totalClients === 0) return 12;
 
-  // Churn risk penalty (up to 15 pts)
-  const riskRatio = activeChurnRisks / totalClients;
-  const riskScore = Math.max(0, 15 - Math.round(riskRatio * 15 * 3));
-
-  // Check-in engagement (up to 10 pts)
   const checkinRatio = clientsWithRecentCheckin / totalClients;
-  const checkinScore = Math.round(checkinRatio * 10);
-
-  return Math.min(25, Math.round(riskScore + checkinScore));
+  return Math.min(25, Math.round(checkinRatio * 25));
 }
 
 // ── 3. Delivery score ─────────────────────────────────────────────────────────
@@ -114,7 +106,6 @@ export function calculatePivotHealth(params: {
   lastMonthRevenue: number;
   mrrTarget: number;
   totalClients: number;
-  activeChurnRisks: number;
   clientsWithRecentCheckin: number;
   overdueFounderTasks: number;
   totalFounderTasks: number;
@@ -123,7 +114,7 @@ export function calculatePivotHealth(params: {
   clientsWithCompletedOnboarding: number;
 }): PivotHealthBreakdown {
   const revenue = calcRevenueScore(params.thisMonthRevenue, params.lastMonthRevenue, params.mrrTarget);
-  const clients = calcClientsScore(params.totalClients, params.activeChurnRisks, params.clientsWithRecentCheckin);
+  const clients = calcClientsScore(params.totalClients, params.clientsWithRecentCheckin);
   const delivery = calcDeliveryScore(params.overdueFounderTasks, params.totalFounderTasks, params.pendingAgentDrafts);
   const growth = calcGrowthScore(params.newClientsThisMonth, params.clientsWithCompletedOnboarding, params.totalClients);
 

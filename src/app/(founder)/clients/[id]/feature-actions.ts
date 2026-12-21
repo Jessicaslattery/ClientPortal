@@ -34,5 +34,9 @@ export async function toggleFeatureAction(
     data: { hiddenTabs },
   });
 
+  // Revalidate founder view
   revalidatePath(`/clients/${clientProfileId}`);
+  // Revalidate entire client layout tree so hiddenTabs changes reflect immediately
+  // on whatever page the client is currently viewing
+  revalidatePath("/", "layout");
 }

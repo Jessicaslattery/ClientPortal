@@ -25,8 +25,6 @@ const FEATURES = [
   {
     group: "Resources",
     items: [
-      { key: "deliverables", label: "Deliverables", desc: "Files and deliverables from Jess" },
-      { key: "resources",    label: "Resources",    desc: "Library of resources and tools" },
       { key: "check-in",     label: "Check-in",     desc: "Weekly check-in form" },
     ],
   },

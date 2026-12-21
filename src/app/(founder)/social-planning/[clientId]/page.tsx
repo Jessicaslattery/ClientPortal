@@ -3,21 +3,23 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { FounderContentCalendar } from "@/components/founder/FounderContentCalendar";
+import { PostPlannerTable } from "@/components/founder/PostPlannerTable";
 
 export default async function ClientSocialPlanningPage({
   params,
   searchParams,
 }: {
   params: Promise<{ clientId: string }>;
-  searchParams: Promise<{ month?: string }>;
+  searchParams: Promise<{ month?: string; tab?: string }>;
 }) {
   await requireAuth("founder");
   const { clientId } = await params;
-  const { month: monthParam } = await searchParams;
+  const { month: monthParam, tab: tabParam } = await searchParams;
+  const activeTab = tabParam === "planner" ? "planner" : "calendar";
 
   const client = await prisma.clientProfile.findUnique({
     where: { id: clientId },
-    select: { id: true, founderName: true, businessName: true },
+    select: { id: true, founderName: true, businessName: true, brandProfile: true, socialGoals: true },
   });
   if (!client) notFound();
 
@@ -44,6 +46,8 @@ export default async function ClientSocialPlanningPage({
     }),
   ]);
 
+  const tabHref = (t: string) => `/social-planning/${clientId}?month=${month}&tab=${t}`;
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -62,20 +66,44 @@ export default async function ClientSocialPlanningPage({
           </div>
           <div className="flex items-center gap-2">
             <Link
-              href={`/social-planning/${clientId}?month=${prevMonth}`}
+              href={`/social-planning/${clientId}?month=${prevMonth}&tab=${activeTab}`}
               className="px-3 py-1.5 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-xs hover:border-[#8C735A]/40 transition-colors"
             >←</Link>
             <span className="text-sm text-[#1A1917] min-w-[140px] text-center">{monthLabel}</span>
             <Link
-              href={`/social-planning/${clientId}?month=${nextMonth}`}
+              href={`/social-planning/${clientId}?month=${nextMonth}&tab=${activeTab}`}
               className="px-3 py-1.5 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-xs hover:border-[#8C735A]/40 transition-colors"
             >→</Link>
           </div>
         </div>
       </div>
 
-      {/* Month tabs */}
-      {allMonths.length > 1 && (
+      {/* Tab switcher */}
+      <div className="flex gap-1 p-1 bg-[#F5F2ED] rounded-xl w-fit">
+        <Link
+          href={tabHref("calendar")}
+          className={`px-4 py-1.5 rounded-lg text-xs tracking-[0.08em] transition-colors ${
+            activeTab === "calendar"
+              ? "bg-white text-[#1A1917] shadow-sm"
+              : "text-[#7a7268] hover:text-[#1A1917]"
+          }`}
+        >
+          Calendar
+        </Link>
+        <Link
+          href={tabHref("planner")}
+          className={`px-4 py-1.5 rounded-lg text-xs tracking-[0.08em] transition-colors ${
+            activeTab === "planner"
+              ? "bg-white text-[#1A1917] shadow-sm"
+              : "text-[#7a7268] hover:text-[#1A1917]"
+          }`}
+        >
+          Planner
+        </Link>
+      </div>
+
+      {/* Month tabs (calendar only) */}
+      {activeTab === "calendar" && allMonths.length > 1 && (
         <div className="flex gap-2 flex-wrap">
           {allMonths.map(({ month: mo }) => {
             const [y, mn] = mo.split("-").map(Number);
@@ -83,7 +111,7 @@ export default async function ClientSocialPlanningPage({
             return (
               <Link
                 key={mo}
-                href={`/social-planning/${clientId}?month=${mo}`}
+                href={`/social-planning/${clientId}?month=${mo}&tab=calendar`}
                 className={`px-3 py-1 rounded-xl text-xs transition-colors ${
                   mo === month
                     ? "bg-[#1A1917] text-white"
@@ -97,36 +125,55 @@ export default async function ClientSocialPlanningPage({
         </div>
       )}
 
-      <FounderContentCalendar
-        posts={posts.map((p) => ({
-          id: p.id,
-          postDate: p.postDate.toISOString(),
-          contentType: p.contentType,
-          funnel: p.funnel,
-          topic: p.topic,
-          hook: p.hook,
-          hookType: p.hookType,
-          desiredOutcome: p.desiredOutcome,
-          status: p.status,
-          createdBy: p.createdBy,
-          clientApproved: p.clientApproved,
-          clientFeedback: p.clientFeedback,
-          inspirationLink: p.inspirationLink,
-          planDetails: p.planDetails,
-          likes: p.likes,
-          comments: p.comments,
-          reposts: p.reposts,
-          shares: p.shares,
-          saves: p.saves,
-          views: p.views,
-          reach: p.reach,
-          profileVisits: p.profileVisits,
-          follows: p.follows,
-          metricsLoggedAt: p.metricsLoggedAt?.toISOString() ?? null,
-        }))}
-        clientProfileId={clientId}
-        month={month}
-      />
+      {/* Content */}
+      {activeTab === "planner" ? (
+        <PostPlannerTable
+          clientProfileId={clientId}
+          month={month}
+          initialPosts={posts.map((p) => ({
+            id: p.id,
+            postDate: p.postDate.toISOString(),
+            contentType: p.contentType,
+            funnel: p.funnel,
+            topic: p.topic,
+            hook: p.hook,
+            inspirationLink: p.inspirationLink ?? null,
+            pillarTag: p.pillarTag ?? null,
+            status: p.status,
+          }))}
+        />
+      ) : activeTab === "calendar" ? (
+        <FounderContentCalendar
+          posts={posts.map((p) => ({
+            id: p.id,
+            postDate: p.postDate.toISOString(),
+            contentType: p.contentType,
+            funnel: p.funnel,
+            topic: p.topic,
+            hook: p.hook,
+            hookType: p.hookType,
+            desiredOutcome: p.desiredOutcome,
+            status: p.status,
+            createdBy: p.createdBy,
+            clientApproved: p.clientApproved,
+            clientFeedback: p.clientFeedback,
+            inspirationLink: p.inspirationLink,
+            planDetails: p.planDetails,
+            likes: p.likes,
+            comments: p.comments,
+            reposts: p.reposts,
+            shares: p.shares,
+            saves: p.saves,
+            views: p.views,
+            reach: p.reach,
+            profileVisits: p.profileVisits,
+            follows: p.follows,
+            metricsLoggedAt: p.metricsLoggedAt?.toISOString() ?? null,
+          }))}
+          clientProfileId={clientId}
+          month={month}
+        />
+      ) : null}
     </div>
   );
 }

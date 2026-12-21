@@ -21,7 +21,7 @@ export async function sendReminderEmail({
     return;
   }
   await resend.emails.send({
-    from: "Jess at Pivot Co. <hello@pivotco.com>",
+    from: "Jess at Pivot Co. <jess@pivotco.com.au>",
     to,
     subject,
     html: `<!DOCTYPE html><html><head><meta charset="UTF-8"/></head><body style="background:#F2EDE4;font-family:'Inter',sans-serif;padding:40px 16px;">
@@ -61,7 +61,7 @@ export async function sendInviteEmail({
   }
 
   await resend.emails.send({
-    from: "Jess at Pivot Co. <hello@pivotco.com>",
+    from: "Jess at Pivot Co. <jess@pivotco.com.au>",
     to,
     subject: "Welcome to Pivot Co. - let's get you set up",
     html: buildInviteHtml({ firstName, inviteUrl }),

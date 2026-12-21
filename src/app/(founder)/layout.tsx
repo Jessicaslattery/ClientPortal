@@ -1,13 +1,6 @@
 import { requireAuth } from "@/lib/auth";
 import { FounderSidebar } from "@/components/founder/FounderSidebar";
 import { FounderMobileNav } from "@/components/founder/FounderMobileNav";
-import { Plus_Jakarta_Sans } from "next/font/google";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
-  variable: "--font-jakarta",
-});
 
 export default async function FounderLayout({
   children,
@@ -18,7 +11,7 @@ export default async function FounderLayout({
   const role = session.role as "founder" | "staff";
 
   return (
-    <div className={`${jakarta.variable} min-h-screen flex bg-white`} style={{ fontFamily: "var(--font-jakarta), var(--font-inter), sans-serif" }}>
+    <div className="min-h-screen flex bg-white" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
       {/* Desktop sidebar */}
       <div className="hidden md:block">
         <FounderSidebar role={role} />

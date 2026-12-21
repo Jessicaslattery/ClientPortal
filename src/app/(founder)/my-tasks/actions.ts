@@ -67,6 +67,44 @@ export async function updateTaskNotesAction(taskId: string, notes: string) {
   revalidatePath("/my-tasks");
 }
 
+export async function deleteTaskAction(taskId: string) {
+  await requireAuth("founder");
+  await prisma.task.delete({ where: { id: taskId } });
+  revalidatePath("/my-tasks");
+  revalidatePath("/client-tasks");
+}
+
+export async function updateTaskAction(
+  _prev: { error?: string; success?: boolean },
+  formData: FormData
+): Promise<{ error?: string; success?: boolean }> {
+  await requireAuth("founder");
+
+  const taskId = formData.get("taskId") as string;
+  const title = (formData.get("title") as string)?.trim();
+  const category = (formData.get("category") as string)?.trim() || "General";
+  const priority = (formData.get("priority") as string) || "medium";
+  const dueDateRaw = (formData.get("dueDate") as string)?.trim();
+  const notes = (formData.get("notes") as string)?.trim() || null;
+
+  if (!title) return { error: "Title is required." };
+
+  await prisma.task.update({
+    where: { id: taskId },
+    data: {
+      title,
+      category,
+      priority,
+      notes,
+      dueDate: dueDateRaw ? new Date(dueDateRaw) : null,
+    },
+  });
+
+  revalidatePath("/my-tasks");
+  revalidatePath("/client-tasks");
+  return { success: true };
+}
+
 // ─── Recurring tasks ──────────────────────────────────────────────────────────
 
 export async function createRecurringTaskAction(

@@ -52,11 +52,18 @@ const ALL_NAV = [
   { label: "Tasks", href: "/tasks" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "Goals", href: "/goals" },
+  { label: "Social Plan", href: "/social-plan" },
+  { label: "Content Calendar", href: "/content-calendar" },
+  { label: "Analytics", href: "/analytics-report" },
+  { label: "Account Audit", href: "/social-audit" },
+  { label: "Business Audit", href: "/business-audit" },
+  { label: "Instagram", href: "/ig-analytics" },
   { label: "Messages", href: "/messages" },
   { label: "Check-in", href: "/check-in" },
   { label: "Wins", href: "/wins" },
   { label: "Meetings", href: "/meetings" },
   { label: "Questionnaires", href: "/questionnaires" },
+  { label: "Session Notes", href: "/session-notes" },
 ];
 
 export function MobileNav({
@@ -98,7 +105,7 @@ export function MobileNav({
       <div className="h-14" />
 
       {/* Bottom tab bar */}
-      <div className="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-[#EDEBE6] flex items-center justify-around px-2 z-30">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#EDEBE6] flex items-center justify-around px-2 z-30 pt-2 mobile-bottom-nav">
         {visiblePrimaryNav.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
           return (

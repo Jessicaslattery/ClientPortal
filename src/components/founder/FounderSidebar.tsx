@@ -27,7 +27,7 @@ const NAV_SECTIONS = [
     section: "Clients",
     items: [
       {
-        label: "Clients",
+        label: "Client Dashboard",
         href: "/clients",
         icon: (
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -37,18 +37,7 @@ const NAV_SECTIONS = [
         ),
       },
       {
-        label: "CRM",
-        href: "/crm",
-        icon: (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <path d="M1.5 3h11M1.5 7h7M1.5 11h5" />
-            <circle cx="11" cy="10.5" r="2" />
-            <path d="M11 9v1.5l1 1" />
-          </svg>
-        ),
-      },
-      {
-        label: "Messaging",
+        label: "Messages",
         href: "/inbox",
         icon: (
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -57,11 +46,111 @@ const NAV_SECTIONS = [
         ),
       },
       {
-        label: "Client Stats",
+        label: "Deliverable Tracker",
+        href: "/content-tracker",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M2 2.5h10M2 5.5h10M2 8.5h6" />
+            <path d="M9 10l1.5 1.5L13 9" />
+          </svg>
+        ),
+      },
+      {
+        label: "Check-ins",
+        href: "/check-ins",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M2 3.5h10M2 7h10M2 10.5h6" />
+            <circle cx="11.5" cy="10.5" r="2" />
+            <path d="M10.5 10.5l.75.75 1.5-1.5" />
+          </svg>
+        ),
+      },
+      {
+        label: "Client Tasks",
+        href: "/client-tasks",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <circle cx="5" cy="4" r="2" />
+            <path d="M1 11c0-2.21 1.79-4 4-4" />
+            <path d="M8.5 8.5h5M8.5 11h3" />
+            <path d="M10.5 6.5l1.5 1.5-1.5 1.5" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    section: "Socials",
+    items: [
+      {
+        label: "Content Planner",
+        href: "/social-planning",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <rect x="1" y="2.5" width="12" height="10" rx="0.5" />
+            <path d="M1 6h12M4.5 1v3M9.5 1v3M4.5 8.5h2M4.5 10.5h4" />
+          </svg>
+        ),
+      },
+      {
+        label: "Analytics",
+        href: "/analytics",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M1.5 12.5h11M3 12.5V8.5M6 12.5V5.5M9 12.5V7.5M12 12.5V3.5" />
+          </svg>
+        ),
+      },
+      {
+        label: "Audits",
         href: "/client-stats",
         icon: (
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <path d="M1.5 12.5h11M3 12.5V8M6.5 12.5V4M10 12.5V6" />
+            <path d="M1.5 3h11M1.5 6.5h11M1.5 10h11" />
+            <circle cx="4" cy="3" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="4" cy="10" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    section: "Business",
+    items: [
+      {
+        label: "90 Day Roadmap",
+        href: "/roadmaps",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M1.5 7h11M8 3.5l4.5 3.5L8 10.5" />
+          </svg>
+        ),
+      },
+      {
+        label: "Business Health",
+        href: "/business-health",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M1.5 7h2.5l1.5-3 2 6 1.5-4.5 1 1.5H12.5" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    section: "Pivot Co",
+    items: [
+      {
+        label: "CRM",
+        href: "/crm",
+        founderOnly: true,
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M1.5 3h11M1.5 7h7M1.5 11h5" />
+            <circle cx="11" cy="10.5" r="2" />
+            <path d="M11 9v1.5l1 1" />
           </svg>
         ),
       },
@@ -78,11 +167,6 @@ const NAV_SECTIONS = [
           </svg>
         ),
       },
-    ],
-  },
-  {
-    section: "Work",
-    items: [
       {
         label: "My Tasks",
         href: "/my-tasks",
@@ -93,52 +177,14 @@ const NAV_SECTIONS = [
           </svg>
         ),
       },
-    ],
-  },
-  {
-    section: "Social",
-    items: [
-      {
-        label: "Content Planner",
-        href: "/social-planning",
-        icon: (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <rect x="1" y="2.5" width="12" height="10" rx="0.5" />
-            <path d="M1 6h12M4.5 1v3M9.5 1v3M4.5 8.5h2M4.5 10.5h4" />
-          </svg>
-        ),
-      },
-      {
-        label: "Content Tracker",
-        href: "/content-tracker",
-        icon: (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <rect x="1" y="1" width="12" height="12" rx="0.5" />
-            <path d="M1 5h12M1 9h12M5 1v12" />
-          </svg>
-        ),
-      },
-    ],
-  },
-  {
-    section: "Finance",
-    items: [
       {
         label: "Expenses",
         href: "/expenses",
+        founderOnly: true,
         icon: (
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
             <circle cx="7" cy="7" r="5.5" />
             <path d="M7 4v6M5 5.5h3a1 1 0 010 2H6a1 1 0 000 2h3" />
-          </svg>
-        ),
-      },
-      {
-        label: "Analytics",
-        href: "/analytics",
-        icon: (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <circle cx="7" cy="6" r="2" /><path d="M1 13c0-3.314 2.686-6 6-6s6 2.686 6 6" />
           </svg>
         ),
       },
@@ -151,12 +197,11 @@ export function FounderSidebar({ role = "founder" }: { role?: "founder" | "staff
 
   const visibleSections = NAV_SECTIONS
     .map((section) => {
-      if (role === "staff" && section.section === "Finance") return null;
       const items = section.items.filter((item) => {
         if (role === "staff" && (item as { founderOnly?: boolean }).founderOnly) return false;
-        if (role === "staff" && item.href === "/crm") return false;
         return true;
       });
+      if (items.length === 0) return null;
       return { ...section, items };
     })
     .filter(Boolean) as typeof NAV_SECTIONS;

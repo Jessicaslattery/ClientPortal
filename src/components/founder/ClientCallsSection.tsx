@@ -9,6 +9,9 @@ type Call = {
   title: string;
   scheduledAt: string;
   completedAt: string | null;
+  granolaUrl: string | null;
+  notesUrl: string | null;
+  transcript: string | null;
 };
 
 export function ClientCallsSection({
@@ -105,13 +108,33 @@ export function ClientCallsSection({
               </span>
             </div>
           ))}
-          {past.slice(0, 3).map((call) => (
+          {past.map((call) => (
             <div key={call.id} className="flex items-center justify-between py-1.5 border-b border-[#EDEBE6] last:border-0">
               <p className="text-xs text-[#7a7268]">{call.title}</p>
               <div className="flex items-center gap-3">
                 <span className="text-[10px] text-[#b0a89e] tabular-nums">
                   {new Date(call.scheduledAt).toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
                 </span>
+                {call.granolaUrl && (
+                  <a
+                    href={call.granolaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] text-[#8C735A] hover:opacity-70 transition-opacity"
+                  >
+                    Transcript ↗
+                  </a>
+                )}
+                {call.notesUrl && (
+                  <a
+                    href={call.notesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] text-[#b0a89e] hover:opacity-70 transition-opacity"
+                  >
+                    Docs ↗
+                  </a>
+                )}
                 <Link
                   href={`/clients/${clientId}/calls/${call.id}`}
                   className="text-[10px] text-[#8C735A] hover:opacity-70 transition-opacity"

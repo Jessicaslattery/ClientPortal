@@ -1,4 +1,3 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { requireAuth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -6,12 +5,6 @@ import { SmsNav } from "@/components/sms/SmsNav";
 import { ClientSidebar } from "@/components/client/ClientSidebar";
 import { MobileNav } from "@/components/client/MobileNav";
 import { Logo } from "@/components/ui/Logo";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
-});
 
 export default async function SmsClientLayout({
   children,
@@ -47,8 +40,8 @@ export default async function SmsClientLayout({
   if (pkg === "consulting") {
     return (
       <div
-        className={`${jakarta.variable} min-h-screen flex bg-white`}
-        style={{ fontFamily: "var(--font-jakarta), var(--font-inter), sans-serif" }}
+        className="min-h-screen flex bg-white"
+        style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
       >
         <div className="hidden md:block">
           <ClientSidebar
@@ -72,7 +65,7 @@ export default async function SmsClientLayout({
 
   // SMS-only clients: render the full SMS portal shell
   return (
-    <div className={`${jakarta.variable} flex min-h-screen bg-white`} style={{ fontFamily: "var(--font-jakarta), sans-serif" }}>
+    <div className="flex min-h-screen bg-white" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex flex-col w-60 shrink-0 border-r border-[#EDEBE6] bg-white px-4 py-7">
         {/* Logo + client */}
@@ -84,11 +77,13 @@ export default async function SmsClientLayout({
           </div>
         </div>
 
-        <SmsNav />
+        <SmsNav hiddenTabs={hiddenTabs} />
 
         {/* Footer */}
-        <div className="mt-auto pt-6 px-3 border-t border-[#EDEBE6]">
-          <p className="text-[11px] text-[#b0a89e]">{founderName}</p>
+        <div className="mt-auto pt-4 px-3 border-t border-[#EDEBE6] space-y-1">
+          <p className="text-[11px] text-[#b0a89e] px-3">{founderName}</p>
+          <a href="/terms/social" target="_blank" className="block px-3 py-1 text-[10px] text-[#b0a89e] hover:text-[#7a7268] transition-all">Terms & Conditions</a>
+          <a href="/privacy" target="_blank" className="block px-3 py-1 text-[10px] text-[#b0a89e] hover:text-[#7a7268] transition-all">Privacy Policy</a>
         </div>
       </aside>
 
@@ -107,8 +102,8 @@ export default async function SmsClientLayout({
         </main>
 
         {/* Mobile bottom tab bar */}
-        <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#EDEBE6] flex">
-          <SmsNav mobile />
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#EDEBE6] flex mobile-bottom-nav">
+          <SmsNav mobile hiddenTabs={hiddenTabs} />
         </nav>
       </div>
     </div>

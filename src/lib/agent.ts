@@ -129,15 +129,10 @@ export type SessionSummaryJSON = {
     category: "Brand" | "Content" | "Operations" | "Sales" | "Retention" | "Client Experience";
     owner: "Client" | "Jess" | "VA";
   }>;
-  goalUpdates: Array<{
-    goalName: string;
-    newProgress: number;
-    note: string;
-  }>;
   nextSessionFocus: string;
 };
 
-export async function generateSessionSummary(
+async function generateSessionSummary(
   clientProfileId: string,
   callId: string,
   transcript: string
@@ -212,9 +207,7 @@ ${transcript}`;
   return raw;
 }
 
-// ─── Social Plan ─────────────────────────────────────────────────────────────
-
-export async function generateSocialPlan(clientProfileId: string): Promise<string> {
+async function generateSocialPlan(clientProfileId: string): Promise<string> {
   const profile = await prisma.clientProfile.findUniqueOrThrow({
     where: { id: clientProfileId },
     include: {
@@ -277,9 +270,7 @@ ${contextParts.join("\n")}`;
   return content;
 }
 
-// ─── Progress Report ─────────────────────────────────────────────────────────
-
-export async function generateProgressReport(clientProfileId: string): Promise<string> {
+async function generateProgressReport(clientProfileId: string): Promise<string> {
   const profile = await prisma.clientProfile.findUniqueOrThrow({
     where: { id: clientProfileId },
     include: {

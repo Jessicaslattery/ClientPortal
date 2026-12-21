@@ -5,7 +5,7 @@ import crypto from "crypto";
 
 // Creates a short-lived token so the founder can preview what a client sees
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ clientId: string }> }
 ) {
   const session = await requireAuth("founder");
@@ -13,7 +13,7 @@ export async function GET(
 
   const client = await prisma.clientProfile.findUnique({
     where: { id: clientId },
-    select: { id: true, userId: true, email: true, package: true, founderName: true },
+    select: { id: true, userId: true, package: true, founderName: true },
   });
 
   if (!client) {
@@ -29,6 +29,8 @@ export async function GET(
     update: { expires },
   });
 
-  const appUrl = process.env.APP_URL ?? "http://localhost:3000";
-  return NextResponse.redirect(`${appUrl}/preview-login/${token}`);
+  const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host;
+  const origin = `${proto}://${host}`;
+  return NextResponse.redirect(`${origin}/preview-login/${token}`);
 }

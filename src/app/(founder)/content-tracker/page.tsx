@@ -11,9 +11,14 @@ export default async function ContentTrackerPage({
 
   const { month: monthParam } = await searchParams;
 
-  // Default to current month
   const now = new Date();
   const month = monthParam ?? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+  // Previous month string for carry-forward
+  const [y, m] = month.split("-").map(Number);
+  const prevYear = m === 1 ? y - 1 : y;
+  const prevMonthNum = m === 1 ? 12 : m - 1;
+  const prevMonth = `${prevYear}-${String(prevMonthNum).padStart(2, "0")}`;
 
   const clients = await prisma.clientProfile.findMany({
     where: { package: { in: ["sms", "consulting"] }, isActive: true },
@@ -21,25 +26,44 @@ export default async function ContentTrackerPage({
       id: true,
       founderName: true,
       businessName: true,
-      socialTrackerEntries: {
-        where: { month },
-      },
+      package: true,
+      startDate: true,
+      socialTrackerEntries: { where: { month } },
     },
     orderBy: { founderName: "asc" },
   });
 
-  const rows = clients.map((c) => {
-    const entry = c.socialTrackerEntries[0];
+  // Check if previous month has any entries (for carry-forward prompt)
+  const prevMonthCount = await prisma.socialPlanTracker.count({ where: { month: prevMonth } });
+  const hasPrevData = prevMonthCount > 0;
+
+  type S = "not_started" | "in_progress" | "done";
+  const allRows = clients.map((c) => {
+    const e = c.socialTrackerEntries[0];
+    const completedAt = (e?.completedAt ?? {}) as Record<string, string>;
     return {
       clientProfileId: c.id,
       name: c.founderName,
       business: c.businessName,
-      planStatus: (entry?.planStatus ?? "not_started") as "not_started" | "in_progress" | "done",
-      storiesStatus: (entry?.storiesStatus ?? "not_started") as "not_started" | "in_progress" | "done",
-      reelsStatus: (entry?.reelsStatus ?? "not_started") as "not_started" | "in_progress" | "done",
-      notes: entry?.notes ?? "",
+      package: c.package ?? "sms",
+      startDate: c.startDate,
+      planStatus:            (e?.planStatus            ?? "not_started") as S,
+      storiesStatus:         (e?.storiesStatus         ?? "not_started") as S,
+      analyticsStatus:       (e?.analyticsStatus       ?? "not_started") as S,
+      strategyCallStatus:    (e?.strategyCallStatus    ?? "not_started") as S,
+      accountAuditStatus:    (e?.accountAuditStatus    ?? "not_started") as S,
+      competitorAuditStatus: (e?.competitorAuditStatus ?? "not_started") as S,
+      weeklyCallsStatus:     (e?.weeklyCallsStatus     ?? "not_started") as S,
+      roadmap90Status:       (e?.roadmap90Status       ?? "not_started") as S,
+      businessAuditStatus:   (e?.businessAuditStatus   ?? "not_started") as S,
+      healthCheckStatus:     (e?.healthCheckStatus     ?? "not_started") as S,
+      notes: e?.notes ?? "",
+      completedAt,
     };
   });
+
+  const socialRows = allRows.filter((r) => r.package === "sms");
+  const consultingRows = allRows.filter((r) => r.package === "consulting");
 
   const [year, monthNum] = month.split("-");
   const monthLabel = new Date(Number(year), Number(monthNum) - 1).toLocaleDateString("en-AU", {
@@ -48,14 +72,20 @@ export default async function ContentTrackerPage({
   });
 
   return (
-    <div className="space-y-8 max-w-5xl">
+    <div className="space-y-10 max-w-5xl">
       <div className="border-b border-[#EDEBE6] pb-6">
-        <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-1">Social</p>
-        <h1 className="text-5xl font-[300] tracking-tight text-[#1A1917]">Content Tracker</h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">{monthLabel}: track social plans, stories and reels per client</p>
+        <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-1">Clients</p>
+        <h1 className="text-5xl font-[300] tracking-tight text-[#1A1917]">Deliverables Tracker</h1>
+        <p className="mt-1.5 text-sm text-[#7a7268]">{monthLabel}: track all deliverables per client</p>
       </div>
 
-      <ContentTrackerWrapper initialRows={rows} month={month} />
+      <ContentTrackerWrapper
+        socialRows={socialRows}
+        consultingRows={consultingRows}
+        month={month}
+        prevMonth={prevMonth}
+        hasPrevData={hasPrevData}
+      />
     </div>
   );
 }

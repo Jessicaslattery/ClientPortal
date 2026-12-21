@@ -91,6 +91,12 @@ export async function logout() {
 
 export async function getSession(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
+  // Check preview cookie first (set when founder uses "View portal" link)
+  const previewToken = cookieStore.get("pivot_preview")?.value;
+  if (previewToken) {
+    const session = await verifySession(previewToken);
+    if (session) return session;
+  }
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   return verifySession(token);

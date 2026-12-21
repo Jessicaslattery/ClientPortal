@@ -3,13 +3,6 @@ import { ClientSidebar } from "@/components/client/ClientSidebar";
 import { MobileNav } from "@/components/client/MobileNav";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
-import { Plus_Jakarta_Sans } from "next/font/google";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
-  variable: "--font-jakarta",
-});
 
 export default async function ClientLayout({
   children,
@@ -44,7 +37,7 @@ export default async function ClientLayout({
   const pkg = (session.package ?? "consulting") as "sms" | "consulting";
 
   return (
-    <div className={`${jakarta.variable} min-h-screen flex bg-white`} style={{ fontFamily: "var(--font-jakarta), var(--font-inter), sans-serif" }}>
+    <div className="min-h-screen flex bg-white" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
       {/* Desktop sidebar · hidden on mobile */}
       <div className="hidden md:block">
         <ClientSidebar name={name} unreadMessages={unreadCount} hiddenTabs={hiddenTabs} pkg={pkg} />

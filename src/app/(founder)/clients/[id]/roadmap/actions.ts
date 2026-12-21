@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-type RoadmapWeek = { week: number; focus: string; priority: string; milestone: string };
+type RoadmapWeek = { week: number; acquireFocus: string; retainFocus: string; scaleFocus: string; priority: string; milestone: string };
 type State = { error?: string; success?: boolean };
 
 export async function saveRoadmapAction(_prev: State, formData: FormData): Promise<State> {
@@ -24,10 +24,12 @@ export async function saveRoadmapAction(_prev: State, formData: FormData): Promi
 
   const weeks: RoadmapWeek[] = [];
   for (let w = 1; w <= 12; w++) {
-    const focus = (formData.get(`week_${w}_focus`) as string)?.trim() || "";
+    const acquireFocus = (formData.get(`week_${w}_acquire`) as string)?.trim() || "";
+    const retainFocus = (formData.get(`week_${w}_retain`) as string)?.trim() || "";
+    const scaleFocus = (formData.get(`week_${w}_scale`) as string)?.trim() || "";
     const priority = (formData.get(`week_${w}_priority`) as string)?.trim() || "";
     const milestone = (formData.get(`week_${w}_milestone`) as string)?.trim() || "";
-    weeks.push({ week: w, focus, priority, milestone });
+    weeks.push({ week: w, acquireFocus, retainFocus, scaleFocus, priority, milestone });
   }
 
   const data = {
@@ -47,6 +49,7 @@ export async function saveRoadmapAction(_prev: State, formData: FormData): Promi
   }
 
   revalidatePath(`/clients/${clientProfileId}/roadmap`);
+
   revalidatePath(`/roadmap`);
   return { success: true };
 }

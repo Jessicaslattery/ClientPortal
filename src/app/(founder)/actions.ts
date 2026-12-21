@@ -3,8 +3,6 @@
 import { logout, requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
-import { runPulseAgent } from "@/lib/pulseAgent";
-
 export async function logoutAction() {
   await logout();
 }
@@ -35,19 +33,3 @@ export async function broadcastMessageAction(
   return { success: `Sent to ${clients.length} client${clients.length === 1 ? "" : "s"}.` };
 }
 
-export async function runPulseAgentAction() {
-  await requireAuth("founder");
-  const results = await runPulseAgent();
-  revalidatePath("/dashboard");
-  revalidatePath("/clients");
-  return results;
-}
-
-export async function resolveChurnRiskAction(riskId: string) {
-  await requireAuth("founder");
-  await prisma.churnRisk.update({
-    where: { id: riskId },
-    data: { resolved: true, resolvedAt: new Date() },
-  });
-  revalidatePath("/dashboard");
-}

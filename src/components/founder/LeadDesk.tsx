@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useActionState, useEffect, useRef } from "react";
+import { createLeadAction, updateLeadStatusAction, deleteLeadAction, updateLeadNotesAction } from "@/app/(founder)/crm/actions";
 
 export type LeadStatus =
   | "not_contacted"
@@ -46,7 +47,7 @@ const TABS = ["Tracker", "Generator", "Find Businesses", "Add a Business", "Your
 type Tab = typeof TABS[number];
 
 function StatusPill({ status }: { status: LeadStatus }) {
-  const c = STATUS_CONFIG[status];
+  const c = STATUS_CONFIG[status] ?? STATUS_CONFIG["not_contacted"];
   return (
     <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.1em] px-2 py-1 rounded" style={{ color: c.color, background: c.bg }}>
       <span className="w-1 h-1 rounded-full" style={{ background: c.dot }} />
@@ -55,8 +56,23 @@ function StatusPill({ status }: { status: LeadStatus }) {
   );
 }
 
-function LeadDetail({ lead, onStatusChange, onDelete }: { lead: Lead; onStatusChange: (id: string, status: LeadStatus) => void; onDelete: (id: string) => void }) {
-  const c = STATUS_CONFIG[lead.status];
+function LeadDetail({ lead, onStatusChange, onDelete, onNotesChange }: { lead: Lead; onStatusChange: (id: string, status: LeadStatus) => void; onDelete: (id: string) => void; onNotesChange: (id: string, notes: string) => void }) {
+  const c = STATUS_CONFIG[lead.status] ?? STATUS_CONFIG["not_contacted"];
+  const [notes, setNotes] = useState(lead.notes ?? "");
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => { setNotes(lead.notes ?? ""); setSaved(false); }, [lead.id, lead.notes]);
+
+  async function handleSaveNotes() {
+    setSaving(true);
+    await updateLeadNotesAction(lead.id, notes);
+    onNotesChange(lead.id, notes);
+    setSaving(false);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  }
+
   return (
     <div className="h-full overflow-y-auto">
       <div className="border-b border-[#EDEBE6] pb-5 mb-5">
@@ -128,8 +144,23 @@ function LeadDetail({ lead, onStatusChange, onDelete }: { lead: Lead; onStatusCh
 
       {/* Notes */}
       <div className="border-t border-[#EDEBE6] pt-5">
-        <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-3">Notes</p>
-        <p className="text-sm text-[#1A1917] leading-6">{lead.notes}</p>
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-[9px] tracking-[0.22em] text-[#7a7268]">Notes</p>
+          <button
+            onClick={handleSaveNotes}
+            disabled={saving}
+            className="text-[9px] tracking-[0.1em] text-[#8C735A] hover:text-[#1A1917] transition-colors disabled:opacity-40"
+          >
+            {saved ? "Saved ✓" : saving ? "Saving..." : "Save"}
+          </button>
+        </div>
+        <textarea
+          value={notes}
+          onChange={(e) => { setNotes(e.target.value); setSaved(false); }}
+          rows={6}
+          className="w-full text-sm text-[#1A1917] leading-6 bg-transparent border border-[#EDEBE6] rounded-lg p-3 resize-none focus:outline-none focus:border-[#8C735A]/50 transition-colors"
+          placeholder="Add notes about this lead..."
+        />
       </div>
 
       {/* Remove */}
@@ -153,6 +184,17 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
   const [selectedId, setSelectedId] = useState<string | null>(initialLeads[0]?.id ?? null);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState<LeadStatus | "all">("all");
+  const [addState, addAction, addPending] = useActionState(createLeadAction, {});
+  const addFormRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (addState.success) {
+      addFormRef.current?.reset();
+      setTab("Tracker");
+      // Reload to show new lead (server revalidates)
+      window.location.reload();
+    }
+  }, [addState.success]);
 
   const selectedLead = leads.find((l) => l.id === selectedId) ?? null;
 
@@ -177,6 +219,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
 
   function handleStatusChange(id: string, status: LeadStatus) {
     setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
+    updateLeadStatusAction(id, status);
   }
 
   function handleDelete(id: string) {
@@ -186,6 +229,11 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
       const remaining = leads.filter((l) => l.id !== id);
       return remaining[0]?.id ?? null;
     });
+    deleteLeadAction(id);
+  }
+
+  function handleNotesChange(id: string, notes: string) {
+    setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, notes } : l)));
   }
 
   return (
@@ -196,7 +244,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
           <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-1">Pivot Co</p>
           <h1 className="text-5xl font-[300] tracking-tight text-[#1A1917]">CRM</h1>
         </div>
-        <button className="text-xs tracking-[0.1em] text-[#8C735A] border border-[#8C735A]/30 px-4 py-2 rounded hover:bg-[#8C735A]/5 transition-colors">
+        <button onClick={() => setTab("Add a Business")} className="text-xs tracking-[0.1em] text-[#8C735A] border border-[#8C735A]/30 px-4 py-2 rounded hover:bg-[#8C735A]/5 transition-colors">
           + Add Lead
         </button>
       </div>
@@ -265,7 +313,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
               ) : (
                 filtered.map((lead, i) => {
                   const active = lead.id === selectedId;
-                  const c = STATUS_CONFIG[lead.status];
+                  const c = STATUS_CONFIG[lead.status] ?? STATUS_CONFIG["not_contacted"];
                   return (
                     <button
                       key={lead.id}
@@ -296,7 +344,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
             {/* Detail panel */}
             <div className="flex-1 p-6 overflow-y-auto">
               {selectedLead ? (
-                <LeadDetail lead={selectedLead} onStatusChange={handleStatusChange} onDelete={handleDelete} />
+                <LeadDetail lead={selectedLead} onStatusChange={handleStatusChange} onDelete={handleDelete} onNotesChange={handleNotesChange} />
               ) : (
                 <div className="h-full flex items-center justify-center text-sm text-[#7a7268]">
                   Select a lead to view details
@@ -324,20 +372,23 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
       )}
 
       {tab === "Add a Business" && (
-        <div className="max-w-lg border border-[#EDEBE6] rounded p-8 space-y-5">
+        <form ref={addFormRef} action={addAction} className="max-w-lg border border-[#EDEBE6] rounded p-8 space-y-5">
           <p className="text-[9px] tracking-[0.22em] text-[#7a7268]">New Lead</p>
           {[
-            { label: "Full name", placeholder: "Jane Smith" },
-            { label: "Business name", placeholder: "Smith & Co." },
-            { label: "Industry", placeholder: "e.g. Wellness, Retail, Fitness" },
-            { label: "Email", placeholder: "jane@example.com" },
-            { label: "Instagram handle", placeholder: "@handle" },
+            { label: "Full name", name: "name", placeholder: "Jane Smith", required: true },
+            { label: "Business name", name: "businessName", placeholder: "Smith & Co." },
+            { label: "Industry", name: "industry", placeholder: "e.g. Wellness, Retail, Fitness" },
+            { label: "Email", name: "email", placeholder: "jane@example.com" },
+            { label: "Instagram handle", name: "instagram", placeholder: "@handle" },
+            { label: "Phone", name: "phone", placeholder: "+61 400 000 000" },
           ].map((f) => (
-            <div key={f.label}>
+            <div key={f.name}>
               <label className="block text-[9px] tracking-[0.18em] text-[#7a7268] mb-1.5">{f.label}</label>
               <input
+                name={f.name}
                 type="text"
                 placeholder={f.placeholder}
+                required={f.required}
                 className="w-full px-3 py-2.5 text-sm border border-[#EDEBE6] rounded bg-transparent text-[#1A1917] placeholder:text-[#7a7268]/50 focus:outline-none focus:border-[#8C735A] transition-colors"
               />
             </div>
@@ -345,17 +396,21 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
           <div>
             <label className="block text-[9px] tracking-[0.18em] text-[#7a7268] mb-1.5">Assign to</label>
             <div className="flex gap-3">
-              {["Jess", "Lovisa"].map((name) => (
-                <button key={name} className="flex-1 py-2.5 text-sm border border-[#EDEBE6] rounded text-[#7a7268] hover:border-[#8C735A] hover:text-[#1A1917] transition-colors">
-                  {name}
-                </button>
+              {["Jess", "Lovisa"].map((n) => (
+                <label key={n} className="flex-1 cursor-pointer">
+                  <input type="radio" name="assignedTo" value={n} defaultChecked={n === "Jess"} className="sr-only peer" />
+                  <span className="block py-2.5 text-sm border border-[#EDEBE6] rounded text-[#7a7268] text-center peer-checked:border-[#8C735A] peer-checked:text-[#1A1917] hover:border-[#8C735A] transition-colors">
+                    {n}
+                  </span>
+                </label>
               ))}
             </div>
           </div>
-          <button className="w-full py-2.5 text-xs tracking-[0.1em] bg-[#1A1917] text-[white] rounded hover:bg-[#2a2520] transition-colors mt-2">
-            Add Lead
+          {addState.error && <p className="text-xs text-red-600">{addState.error}</p>}
+          <button type="submit" disabled={addPending} className="w-full py-2.5 text-xs tracking-[0.1em] bg-[#1A1917] text-white rounded hover:bg-[#2a2520] transition-colors mt-2 disabled:opacity-40">
+            {addPending ? "Adding…" : "Add Lead"}
           </button>
-        </div>
+        </form>
       )}
 
       {tab === "Your Agency" && (

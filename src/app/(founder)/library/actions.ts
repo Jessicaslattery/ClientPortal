@@ -37,6 +37,7 @@ export async function addResourceAction(_prev: State, formData: FormData): Promi
   });
 
   revalidatePath("/library");
+  revalidatePath("/resources", "page");
   return { success: "Resource added." };
 }
 
@@ -44,4 +45,5 @@ export async function deleteResourceAction(id: string): Promise<void> {
   await requireAuth("founder");
   await prisma.resource.delete({ where: { id } });
   revalidatePath("/library");
+  revalidatePath("/resources", "page");
 }

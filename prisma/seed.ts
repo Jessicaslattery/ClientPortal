@@ -350,6 +350,100 @@ Check-in suggests forward momentum with one persistent block. Call should feel a
     });
   }
 
+  // ── Test client: Social (SMS) ───────────────────────────────────────────────
+  const socialPassword = await bcrypt.hash("social123", 12);
+  const socialUser = await prisma.user.upsert({
+    where: { email: "test.social@pivotco.test" },
+    update: { password: socialPassword },
+    create: {
+      email: "test.social@pivotco.test",
+      name: "Maya Chen",
+      password: socialPassword,
+      role: "client",
+    },
+  });
+
+  const socialClient = await prisma.clientProfile.upsert({
+    where: { userId: socialUser.id },
+    update: {},
+    create: {
+      userId: socialUser.id,
+      founderName: "Maya Chen",
+      businessName: "Bloom Wellness Co.",
+      email: "test.social@pivotco.test",
+      package: "sms",
+      tier: "Socials Strategy",
+      onboardingComplete: true,
+      currentMonth: 2,
+      currentWeek: 1,
+      isActive: true,
+      startDate: new Date(Date.now() - 35 * 24 * 60 * 60 * 1000),
+      businessContext: "Maya runs a wellness coaching business focused on burnout recovery. Strong personal brand, growing audience, needs consistent content strategy.",
+    },
+  });
+
+  await prisma.businessContextIntake.upsert({
+    where: { clientProfileId: socialClient.id },
+    update: {},
+    create: { clientProfileId: socialClient.id },
+  });
+
+  const socialStepsExist = await prisma.onboardingStep.count({ where: { clientProfileId: socialClient.id } });
+  if (socialStepsExist === 0) {
+    await prisma.onboardingStep.createMany({
+      data: [1, 2, 3, 4].map((step) => ({ clientProfileId: socialClient.id, step, status: step <= 2 ? "complete" : "pending" })),
+    });
+  }
+
+  console.log("✓ Social test client: test.social@pivotco.test / social123");
+
+  // ── Test client: Consulting ──────────────────────────────────────────────────
+  const consultPassword = await bcrypt.hash("consult123", 12);
+  const consultUser = await prisma.user.upsert({
+    where: { email: "test.consult@pivotco.test" },
+    update: { password: consultPassword },
+    create: {
+      email: "test.consult@pivotco.test",
+      name: "James Okafor",
+      password: consultPassword,
+      role: "client",
+    },
+  });
+
+  const consultClient = await prisma.clientProfile.upsert({
+    where: { userId: consultUser.id },
+    update: {},
+    create: {
+      userId: consultUser.id,
+      founderName: "James Okafor",
+      businessName: "Okafor Advisory",
+      email: "test.consult@pivotco.test",
+      package: "consulting",
+      tier: "Growth Partnership",
+      onboardingComplete: true,
+      currentMonth: 1,
+      currentWeek: 3,
+      isActive: true,
+      startDate: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
+      businessContext: "James is a strategy consultant transitioning from corporate to solo practice. Needs help with positioning, pricing, and building a client pipeline.",
+    },
+  });
+
+  await prisma.businessContextIntake.upsert({
+    where: { clientProfileId: consultClient.id },
+    update: {},
+    create: { clientProfileId: consultClient.id },
+  });
+
+  const consultStepsExist = await prisma.onboardingStep.count({ where: { clientProfileId: consultClient.id } });
+  if (consultStepsExist === 0) {
+    await prisma.onboardingStep.createMany({
+      data: [1, 2, 3, 4].map((step) => ({ clientProfileId: consultClient.id, step, status: step === 1 ? "complete" : "pending" })),
+    });
+  }
+
+  console.log("✓ Consulting test client: test.consult@pivotco.test / consult123");
+
   console.log("✓ Seed complete");
   console.log("  Founder login: hello@pivotco.com / pivot2024");
   console.log("  Client login:  sarah@example.com / client123");

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { TaskList } from "@/components/client/TaskList";
 import { AddTaskForm } from "@/components/client/AddTaskForm";
+import { CompletedTasksSection } from "@/components/client/CompletedTasksSection";
 
 const CATEGORIES = ["Operations", "Client Experience", "Retention", "Content", "Brand"] as const;
 
@@ -65,31 +66,7 @@ export default async function TasksPage() {
 
       {/* Completed tasks */}
       {completedTasks.length > 0 && (
-        <div>
-          <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-3">
-            Completed
-          </h2>
-          <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6] opacity-60">
-            {completedTasks.slice(0, 10).map((task) => (
-              <div key={task.id} className="flex items-center gap-3 px-5 py-3.5">
-                <div className="w-3.5 h-3.5 border border-[#2D6A4F] bg-[#2D6A4F]/20 flex items-center justify-center flex-shrink-0">
-                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#2D6A4F" strokeWidth="1.5">
-                    <path d="M1.5 4l2 2 3-3" />
-                  </svg>
-                </div>
-                <span className="text-xs text-[#7a7268] line-through">{task.title}</span>
-                {task.completedAt && (
-                  <span className="ml-auto text-[10px] text-[#b0a89e]">
-                    {new Date(task.completedAt).toLocaleDateString("en-AU", {
-                      day: "numeric",
-                      month: "short",
-                    })}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <CompletedTasksSection tasks={completedTasks} />
       )}
     </div>
   );

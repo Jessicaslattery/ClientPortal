@@ -88,6 +88,8 @@ model ClientProfile {
   businessContext    String?
   personalityNotes   String?
   communicationStyle String?
+  brandProfile       String?
+  socialGoals        String?
 
   monthlyInvestment  Float?
   billingNotes       String?
@@ -135,6 +137,7 @@ model ClientProfile {
   wins              ClientWin[]
   scheduledMessages ScheduledMessage[]
   contentPosts      ContentPost[]
+  contentIdeas      ContentIdea[]
   contentAnalytics  ContentAnalytics[]
   roadmaps          ClientRoadmap[]
   sessionSummaries  SessionSummary[]
@@ -142,6 +145,7 @@ model ClientProfile {
   smsClientProfile      SmsClientProfile?
   questionnaireResponses QuestionnaireResponse[]
   socialTrackerEntries  SocialPlanTracker[]
+  credentials           ClientCredential[]
 }
 
 model Task {
@@ -208,6 +212,7 @@ model Message {
   attachmentUrl  String?
   attachmentName String?
   read           Boolean @default(false)
+  reactions      Json    @default("{}")
 
   createdAt DateTime @default(now())
 
@@ -304,10 +309,15 @@ model SocialPlan {
   dailyPostingGuide String?
   socialAudit       String?
   brandVoiceNotes   String?
+  analyticReport    String?
+  businessAudit     String?
+  competitorAudit   String?
 
   publishedAt DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+
+  @@unique([clientProfileId, monthNumber, year])
 }
 
 model Resource {
@@ -526,6 +536,20 @@ model ClientWin {
   @@index([clientProfileId])
 }
 
+// ─── Content Ideas (client idea bank) ────────────────────────────────────────
+
+model ContentIdea {
+  id              String        @id @default(cuid())
+  clientProfileId String
+  clientProfile   ClientProfile @relation(fields: [clientProfileId], references: [id], onDelete: Cascade)
+
+  idea            String
+  format          String?       // reel | carousel | story_sequence | talking_head
+  createdAt       DateTime      @default(now())
+
+  @@index([clientProfileId])
+}
+
 // ─── Announcements ───────────────────────────────────────────────────────────
 
 model Announcement {
@@ -558,9 +582,10 @@ model ScheduledMessage {
   clientProfileId String
   clientProfile   ClientProfile @relation(fields: [clientProfileId], references: [id], onDelete: Cascade)
 
-  type            String        // checkin_nudge | friday_progress
+  type            String        // checkin_nudge | friday_progress | direct_message
   scheduledFor    DateTime
   agentDraftId    String?
+  content         String        @default("") // used for direct_message type
   sent            Boolean       @default(false)
   sentAt          DateTime?
 
@@ -595,10 +620,18 @@ model ContentPost {
 
   inspirationLink String?
   planDetails     String?       // free-text paragraph: post plan/structure, or story outline
+  pillarTag       String?       // content pillar label for this post
   contentIdea     String?
   notes           String?
   mediaUrl        String?
   mediaName       String?
+
+  // Production pipeline fields
+  productionStage String        @default("scripting") // scripting | filming | editing | scheduled | posted
+  shotList        String?       // numbered shot list for video
+  publishedLink   String?       // live URL once posted
+  nextActionsJson String?       // JSON: [{id,text,dueDate?,done}]
+  account         String?       // Instagram handle (overrides profile.instagram)
 
   // Deprecated — kept for historical rows, no longer surfaced in the UI
   platform        String?
@@ -1085,12 +1118,59 @@ model SocialPlanTracker {
   clientProfileId String
   clientProfile   ClientProfile @relation(fields: [clientProfileId], references: [id], onDelete: Cascade)
   month           String        // "2026-12"
-  planStatus      String        @default("not_started") // not_started | in_progress | done
-  storiesStatus   String        @default("not_started")
-  reelsStatus     String        @default("not_started")
-  notes           String        @default("")
+  planStatus            String  @default("not_started") // not_started | in_progress | done
+  storiesStatus         String  @default("not_started")
+  analyticsStatus       String  @default("not_started")
+  strategyCallStatus    String  @default("not_started") // socials: monthly call
+  accountAuditStatus    String  @default("not_started") // quarterly
+  competitorAuditStatus String  @default("not_started") // quarterly
+  // consulting-specific
+  weeklyCallsStatus     String  @default("not_started") // consulting: weekly calls (tracked monthly)
+  roadmap90Status       String  @default("not_started") // quarterly
+  businessAuditStatus   String  @default("not_started") // quarterly
+  healthCheckStatus     String  @default("not_started") // weekly check-in (tracked monthly)
+  notes                 String  @default("")
+  completedAt           Json    @default("{}") // Record<StatusField, ISO string> stamped when set to done
   updatedAt       DateTime      @updatedAt
 
   @@unique([clientProfileId, month])
   @@index([month])
+}
+
+// ─── CRM Leads ───────────────────────────────────────────────────────────────
+
+model ClientCredential {
+  id              String        @id @default(cuid())
+  clientProfileId String
+  clientProfile   ClientProfile @relation(fields: [clientProfileId], references: [id], onDelete: Cascade)
+  platform        String
+  username        String
+  password        String
+  url             String?
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([clientProfileId])
+}
+
+model Lead {
+  id              String    @id @default(cuid())
+  name            String
+  businessName    String    @default("")
+  email           String    @default("")
+  phone           String?
+  instagram       String?
+  industry        String    @default("")
+  source          String    @default("")
+  status          String    @default("not_contacted")
+  assignedTo      String    @default("Jess")
+  notes           String    @default("")
+  lastContactedAt DateTime?
+  nextFollowUp    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status])
+  @@index([assignedTo])
 }

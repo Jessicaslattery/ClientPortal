@@ -3,22 +3,39 @@
 import { useRouter } from "next/navigation";
 import { ContentTrackerBoard } from "./ContentTrackerBoard";
 
-type ClientRow = {
+type S = "not_started" | "in_progress" | "done";
+export type ClientRow = {
   clientProfileId: string;
   name: string;
   business: string;
-  planStatus: "not_started" | "in_progress" | "done";
-  storiesStatus: "not_started" | "in_progress" | "done";
-  reelsStatus: "not_started" | "in_progress" | "done";
+  package: string;
+  startDate: Date;
+  planStatus: S;
+  storiesStatus: S;
+  analyticsStatus: S;
+  strategyCallStatus: S;
+  accountAuditStatus: S;
+  competitorAuditStatus: S;
+  weeklyCallsStatus: S;
+  roadmap90Status: S;
+  businessAuditStatus: S;
+  healthCheckStatus: S;
   notes: string;
+  completedAt: Record<string, string>;
 };
 
 export function ContentTrackerWrapper({
-  initialRows,
+  socialRows,
+  consultingRows,
   month,
+  prevMonth,
+  hasPrevData,
 }: {
-  initialRows: ClientRow[];
+  socialRows: ClientRow[];
+  consultingRows: ClientRow[];
   month: string;
+  prevMonth: string;
+  hasPrevData: boolean;
 }) {
   const router = useRouter();
 
@@ -28,8 +45,11 @@ export function ContentTrackerWrapper({
 
   return (
     <ContentTrackerBoard
-      initialRows={initialRows}
+      socialRows={socialRows}
+      consultingRows={consultingRows}
       month={month}
+      prevMonth={prevMonth}
+      hasPrevData={hasPrevData}
       onMonthChange={handleMonthChange}
     />
   );

@@ -18,6 +18,7 @@ export async function createAnnouncementAction(_prev: unknown, formData: FormDat
   });
 
   revalidatePath("/announcements");
+  revalidatePath("/home", "page");
   return { success: true };
 }
 
@@ -25,4 +26,5 @@ export async function deleteAnnouncementAction(id: string) {
   await requireAuth("founder");
   await prisma.announcement.delete({ where: { id } });
   revalidatePath("/announcements");
+  revalidatePath("/home", "page");
 }

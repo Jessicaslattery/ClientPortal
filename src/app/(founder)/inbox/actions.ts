@@ -12,18 +12,68 @@ export async function sendFounderMessageAction(
 
   const clientProfileId = formData.get("clientProfileId") as string;
   const content = (formData.get("content") as string)?.trim();
+  const attachmentUrl = (formData.get("attachmentUrl") as string) || null;
+  const attachmentName = (formData.get("attachmentName") as string) || null;
 
-  if (!clientProfileId || !content) return { error: "Message cannot be empty." };
+  if (!clientProfileId || (!content && !attachmentUrl)) return { error: "Message cannot be empty." };
 
   await prisma.message.create({
     data: {
       clientProfileId,
       senderId: session.id,
       senderRole: "founder",
+      content: content || "🎤 Voice message",
+      attachmentUrl,
+      attachmentName,
+    },
+  });
+
+  revalidatePath("/inbox");
+  revalidatePath("/messages");
+  return { success: true };
+}
+
+export async function scheduleMessageAction(
+  clientProfileId: string,
+  content: string,
+  scheduledFor: string
+): Promise<{ success: boolean }> {
+  await requireAuth("founder");
+
+  await prisma.scheduledMessage.create({
+    data: {
+      clientProfileId,
+      type: "direct_message",
       content,
+      scheduledFor: new Date(scheduledFor),
     },
   });
 
   revalidatePath("/inbox");
   return { success: true };
+}
+
+export async function deleteMessageForEveryoneAction(messageId: string): Promise<void> {
+  await requireAuth("founder");
+  await prisma.message.delete({ where: { id: messageId } });
+  revalidatePath("/inbox");
+}
+
+export async function markConversationUnreadAction(clientProfileId: string): Promise<void> {
+  await requireAuth("founder");
+
+  // Set the most recent client message back to unread so the conversation gets the unread badge
+  const lastClientMsg = await prisma.message.findFirst({
+    where: { clientProfileId, senderRole: "client" },
+    orderBy: { createdAt: "desc" },
+  });
+
+  if (lastClientMsg) {
+    await prisma.message.update({
+      where: { id: lastClientMsg.id },
+      data: { read: false },
+    });
+  }
+
+  revalidatePath("/inbox");
 }

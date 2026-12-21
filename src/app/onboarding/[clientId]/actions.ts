@@ -1,7 +1,6 @@
 "use server";
 
 import { prisma } from "@/lib/db";
-import { runOnboardingAgent } from "@/lib/agents/onboarding-agent";
 import { redirect } from "next/navigation";
 
 type IntakeData = {
@@ -48,17 +47,6 @@ export async function submitIntakeForm(clientId: string, data: IntakeData) {
     },
   });
 
-  // Create 3 Goal records from intake goals
-  const goals = [data.goalOne, data.goalTwo, data.goalThree].filter(Boolean);
-  await prisma.goal.createMany({
-    data: goals.map((title) => ({
-      clientProfileId: clientId,
-      title,
-      progressPercent: 0,
-      status: "active",
-    })),
-  });
-
   // Create starter tasks based on tier
   type TaskEntry = { title: string; category: string };
   const foundationsTasks: TaskEntry[] = [
@@ -103,17 +91,6 @@ export async function submitIntakeForm(clientId: string, data: IntakeData) {
     where: { clientProfileId: clientId, step: 2 },
     data: { status: "complete", completedAt: new Date() },
   });
-
-  // Run step 3 — intake received acknowledgement (queued as pending draft)
-  try {
-    const { agentDraftId } = await runOnboardingAgent(clientId, 3);
-    await prisma.onboardingStep.updateMany({
-      where: { clientProfileId: clientId, step: 3 },
-      data: { agentDraftId },
-    });
-  } catch (err) {
-    console.error("Onboarding step 3 agent failed:", err);
-  }
 
   // Notify founder: create a system message flagging the intake submission
   const founder = await prisma.user.findFirst({ where: { role: "founder" } });

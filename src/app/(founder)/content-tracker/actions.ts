@@ -4,7 +4,14 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-type StatusField = "planStatus" | "storiesStatus" | "reelsStatus";
+type StatusField =
+  | "planStatus" | "storiesStatus" | "analyticsStatus" | "strategyCallStatus"
+  | "accountAuditStatus" | "competitorAuditStatus"
+  | "weeklyCallsStatus" | "roadmap90Status" | "businessAuditStatus" | "healthCheckStatus";
+
+const QUARTERLY_FIELDS: StatusField[] = [
+  "accountAuditStatus", "competitorAuditStatus", "roadmap90Status", "businessAuditStatus",
+];
 
 export async function updateTrackerStatusAction(
   clientProfileId: string,
@@ -14,10 +21,22 @@ export async function updateTrackerStatusAction(
 ) {
   await requireAuth("founder");
 
+  const existing = await prisma.socialPlanTracker.findUnique({
+    where: { clientProfileId_month: { clientProfileId, month } },
+    select: { completedAt: true },
+  });
+
+  const stamps = (existing?.completedAt ?? {}) as Record<string, string>;
+  if (status === "done") {
+    stamps[field] = new Date().toISOString();
+  } else {
+    delete stamps[field];
+  }
+
   await prisma.socialPlanTracker.upsert({
     where: { clientProfileId_month: { clientProfileId, month } },
-    update: { [field]: status },
-    create: { clientProfileId, month, [field]: status },
+    update: { [field]: status, completedAt: stamps },
+    create: { clientProfileId, month, [field]: status, completedAt: stamps },
   });
 
   revalidatePath("/content-tracker");
@@ -35,6 +54,39 @@ export async function updateTrackerNotesAction(
     update: { notes },
     create: { clientProfileId, month, notes },
   });
+
+  revalidatePath("/content-tracker");
+}
+
+/** Copies quarterly statuses from the previous month to the current month for all clients. Monthly items reset. */
+export async function carryForwardAction(fromMonth: string, toMonth: string) {
+  await requireAuth("founder");
+
+  const prevEntries = await prisma.socialPlanTracker.findMany({
+    where: { month: fromMonth },
+  });
+
+  for (const prev of prevEntries) {
+    const quarterlyData = Object.fromEntries(
+      QUARTERLY_FIELDS.map((f) => [f, prev[f]])
+    );
+    // carry quarterly stamps too
+    const prevStamps = (prev.completedAt ?? {}) as Record<string, string>;
+    const carriedStamps = Object.fromEntries(
+      QUARTERLY_FIELDS.filter((f) => prevStamps[f]).map((f) => [f, prevStamps[f]])
+    );
+
+    await prisma.socialPlanTracker.upsert({
+      where: { clientProfileId_month: { clientProfileId: prev.clientProfileId, month: toMonth } },
+      update: quarterlyData,
+      create: {
+        clientProfileId: prev.clientProfileId,
+        month: toMonth,
+        ...quarterlyData,
+        completedAt: carriedStamps,
+      },
+    });
+  }
 
   revalidatePath("/content-tracker");
 }

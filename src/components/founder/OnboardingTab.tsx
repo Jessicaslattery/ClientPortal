@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useTransition } from "react";
+import { toggleOnboardingStepAction } from "@/app/(founder)/clients/[id]/onboarding-actions";
 
 function getLoomEmbedUrl(url: string): string | null {
   const match = url.match(/loom\.com\/share\/([a-zA-Z0-9]+)/);
@@ -34,8 +35,6 @@ function WelcomeVideoEmbed({ url }: { url: string }) {
     </div>
   );
 }
-import { triggerOnboardingStep } from "@/app/(founder)/clients/[id]/onboarding-actions";
-
 type OnboardingStep = {
   id: string;
   step: number;
@@ -100,10 +99,14 @@ type Props = {
 };
 
 const stepLabels: Record<number, string> = {
-  1: "Welcome message",
-  2: "Intake form introduction",
-  3: "Intake received",
-  4: "First call confirmation",
+  1: "Welcome video sent",
+  2: "App walkthrough sent",
+  3: "Onboarding questionnaire sent",
+  4: "Questionnaire received",
+  5: "Goal setting questionnaire sent",
+  6: "Goals received",
+  7: "Instagram connected",
+  8: "First call booked",
 };
 
 function stepStatusColour(status: string) {
@@ -112,72 +115,83 @@ function stepStatusColour(status: string) {
   return "text-[#C8B89A] bg-[#C8B89A]/10";
 }
 
-export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake }: Props) {
-  const [loading, setLoading] = useState<number | null>(null);
-  const [triggered, setTriggered] = useState<Set<number>>(new Set());
+function StepRow({ clientId, stepNum, stepData }: {
+  clientId: string;
+  stepNum: number;
+  stepData?: OnboardingStep;
+}) {
+  const [pending, startTransition] = useTransition();
+  const status = stepData?.status ?? "pending";
+  const isComplete = status === "complete";
 
-  async function handleTrigger(step: 2 | 3 | 4) {
-    setLoading(step);
-    try {
-      await triggerOnboardingStep(clientId, step);
-      setTriggered((prev) => new Set([...prev, step]));
-    } finally {
-      setLoading(null);
-    }
+  function toggle() {
+    startTransition(() => {
+      toggleOnboardingStepAction(clientId, stepNum, status);
+    });
   }
 
+  return (
+    <div className={`flex items-center gap-3 py-2.5 border-b border-[#F5F0E8] last:border-0 ${pending ? "opacity-50" : ""}`}>
+      <button
+        onClick={toggle}
+        disabled={pending}
+        className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-medium shrink-0 transition-all ${
+          isComplete
+            ? "bg-[#2D6A4F] text-white hover:bg-[#9B2335]"
+            : "bg-[#EDEBE6] text-[#b0a89e] hover:bg-[#C8B89A]/30"
+        }`}
+        title={isComplete ? "Mark as pending" : "Mark as complete"}
+      >
+        {isComplete ? "✓" : stepNum}
+      </button>
+      <div className="flex-1 min-w-0">
+        <p className={`text-sm ${isComplete ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>
+          {stepLabels[stepNum]}
+        </p>
+        {stepData?.completedAt && isComplete && (
+          <p className="text-xs text-[#b0a89e] mt-0.5">
+            {new Date(stepData.completedAt).toLocaleDateString("en-AU", {
+              day: "numeric", month: "short", year: "numeric",
+            })}
+          </p>
+        )}
+      </div>
+      {isComplete && (
+        <span className="text-[10px] px-2 py-1 rounded-full tracking-wide text-[#2D6A4F] bg-[#2D6A4F]/10 shrink-0">
+          done
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake }: Props) {
   const intakeUrl = `/onboarding/${clientId}`;
+  const completedCount = [1,2,3,4,5,6,7,8].filter(n => steps.find(s => s.step === n)?.status === "complete").length;
 
   return (
     <div className="space-y-6">
       {/* Step progress */}
       <div className="rounded-2xl border border-[#EDEBE6] p-5">
-        <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-5">
-          Onboarding progress
-        </h3>
-        <div className="space-y-3">
-          {[1, 2, 3, 4].map((stepNum) => {
-            const stepData = steps.find((s) => s.step === stepNum);
-            const status = stepData?.status ?? "pending";
-            return (
-              <div key={stepNum} className="flex items-start justify-between gap-4 py-2 border-b border-[#F5F0E8] last:border-0">
-                <div className="flex items-start gap-3 flex-1 min-w-0">
-                  <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-medium shrink-0 mt-0.5 ${
-                    status === "complete" ? "bg-[#2D6A4F] text-white" : "bg-[#EDEBE6] text-[#b0a89e]"
-                  }`}>
-                    {status === "complete" ? "✓" : stepNum}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm text-[#1A1917]">{stepLabels[stepNum]}</p>
-                    {stepData?.completedAt && (
-                      <p className="text-xs text-[#b0a89e] mt-0.5">
-                        Sent {new Date(stepData.completedAt).toLocaleDateString("en-AU", {
-                          day: "numeric", month: "short", year: "numeric"
-                        })}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className={`text-[10px] px-2 py-1 rounded-full tracking-wide ${stepStatusColour(status)}`}>
-                    {status}
-                  </span>
-                  {stepNum > 1 && status !== "complete" && !triggered.has(stepNum) && (
-                    <button
-                      onClick={() => handleTrigger(stepNum as 2 | 3 | 4)}
-                      disabled={loading !== null}
-                      className="text-[10px] tracking-[0.1em] px-3 py-1 rounded-lg border border-[#EDEBE6] text-[#7a7268] hover:border-[#C8B89A] hover:text-[#1A1917] transition-colors disabled:opacity-50"
-                    >
-                      {loading === stepNum ? "…" : "Trigger"}
-                    </button>
-                  )}
-                  {triggered.has(stepNum) && (
-                    <span className="text-[10px] text-[#2D6A4F]">Queued</span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+        <div className="flex items-center justify-between mb-5">
+          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Onboarding progress</h3>
+          <span className="text-[10px] text-[#b0a89e]">{completedCount}/8 steps</span>
+        </div>
+        <div className="w-full h-1 bg-[#EDEBE6] rounded-full mb-5 overflow-hidden">
+          <div
+            className="h-full bg-[#2D6A4F] rounded-full transition-all"
+            style={{ width: `${(completedCount / 8) * 100}%` }}
+          />
+        </div>
+        <div>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((stepNum) => (
+            <StepRow
+              key={stepNum}
+              clientId={clientId}
+              stepNum={stepNum}
+              stepData={steps.find((s) => s.step === stepNum)}
+            />
+          ))}
         </div>
       </div>
 
@@ -207,21 +221,37 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
         </div>
       )}
 
-      {/* T&Cs */}
-      <div className="rounded-2xl border border-[#EDEBE6] p-5">
-        <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-3">Terms & Conditions</h3>
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-[#1A1917]">
-            {packageType === "social" ? "Social Media Strategy T&Cs" : "Consulting Partnership T&Cs"}
-          </p>
-          <a
-            href={packageType === "social" ? "/terms/social" : "/terms/consulting"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[10px] tracking-[0.1em] px-4 py-2 rounded-lg border border-[#EDEBE6] text-[#7a7268] hover:border-[#C8B89A] hover:text-[#1A1917] transition-colors"
-          >
-            View T&Cs ↗
-          </a>
+      {/* Legal docs */}
+      <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
+        <div className="p-5">
+          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-3">Terms & Conditions</h3>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-[#1A1917]">
+              {packageType === "social" ? "Social Media Strategy T&Cs" : "Consulting Partnership T&Cs"}
+            </p>
+            <a
+              href={packageType === "social" ? "/terms/social" : "/terms/consulting"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] tracking-[0.1em] px-4 py-2 rounded-lg border border-[#EDEBE6] text-[#7a7268] hover:border-[#C8B89A] hover:text-[#1A1917] transition-colors"
+            >
+              View T&Cs ↗
+            </a>
+          </div>
+        </div>
+        <div className="p-5">
+          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-3">Privacy Policy</h3>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-[#1A1917]">Privacy Policy</p>
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] tracking-[0.1em] px-4 py-2 rounded-lg border border-[#EDEBE6] text-[#7a7268] hover:border-[#C8B89A] hover:text-[#1A1917] transition-colors"
+            >
+              View Policy ↗
+            </a>
+          </div>
         </div>
       </div>
 

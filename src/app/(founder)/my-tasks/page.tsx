@@ -41,13 +41,12 @@ export default async function FounderTasksPage({
       where: {
         completed: true,
         OR: [{ assignedTo: "founder" }, { owner: "Jess" }],
-        completedAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
       },
       include: {
         clientProfile: { select: { id: true, founderName: true, businessName: true } },
       },
       orderBy: { completedAt: "desc" },
-      take: 20,
+      take: 50,
     }),
     prisma.recurringTask.findMany({
       include: {

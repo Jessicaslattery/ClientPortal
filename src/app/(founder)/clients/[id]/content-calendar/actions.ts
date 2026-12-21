@@ -7,6 +7,12 @@ import { POST_TYPES, STATUSES, STORY_CONTENT_TYPE } from "@/lib/contentPostOptio
 
 type State = { error?: string; success?: boolean };
 
+function revalidateCalendar(clientProfileId: string) {
+  revalidatePath(`/clients/${clientProfileId}/content-calendar`, "page");
+  revalidatePath(`/social-planning/${clientProfileId}`, "page");
+  revalidatePath("/social-planning", "page");
+}
+
 function isValidDateKey(v: unknown): v is string {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
   const d = new Date(v);
@@ -22,6 +28,7 @@ export type BulkRow = {
   hookType: string;
   inspirationLink: string;
   planDetails: string;
+  pillarTag?: string;
 };
 
 export type BulkResult = { created?: number; error?: string; rowErrors?: Record<number, string> };
@@ -55,6 +62,7 @@ export async function founderBulkAddPostsAction(clientProfileId: string, rows: B
       hookType: r.hookType === "audio" ? "audio" : "visual",
       inspirationLink: isStory ? null : (r.inspirationLink ?? "").trim() || null,
       planDetails: (r.planDetails ?? "").trim() || null,
+      pillarTag: (r.pillarTag ?? "").trim() || null,
       status: "todo",
       createdBy: "founder",
       clientApproved: false,
@@ -64,7 +72,7 @@ export async function founderBulkAddPostsAction(clientProfileId: string, rows: B
   if (Object.keys(rowErrors).length > 0) return { error: "Fix the highlighted rows — nothing was saved.", rowErrors };
 
   await prisma.contentPost.createMany({ data });
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
   return { created: data.length };
 }
 
@@ -100,7 +108,7 @@ export async function founderUpdatePostAction(_prev: State, formData: FormData):
     },
   });
 
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
   return { success: true };
 }
 
@@ -136,7 +144,7 @@ export async function founderAddPostAction(_prev: State, formData: FormData): Pr
     },
   });
 
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
   return { success: true };
 }
 
@@ -163,14 +171,14 @@ export async function founderAddStoryAction(_prev: State, formData: FormData): P
     },
   });
 
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
   return { success: true };
 }
 
 export async function founderDeletePostAction(postId: string, clientProfileId: string): Promise<void> {
   await requireAuth("founder");
   await prisma.contentPost.deleteMany({ where: { id: postId, clientProfileId } });
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
 }
 
 export async function founderUpdatePostStatusAction(
@@ -181,7 +189,7 @@ export async function founderUpdatePostStatusAction(
   await requireAuth("founder");
   if (!(STATUSES as readonly string[]).includes(status)) return;
   await prisma.contentPost.update({ where: { id: postId }, data: { status } });
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
 }
 
 export async function founderReschedulePostAction(
@@ -200,7 +208,7 @@ export async function founderReschedulePostAction(
     data: { postDate, month },
   });
 
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
 }
 
 export async function founderAcknowledgeFeedbackAction(
@@ -212,5 +220,5 @@ export async function founderAcknowledgeFeedbackAction(
     where: { id: postId, clientProfileId },
     data: { clientFeedback: null },
   });
-  revalidatePath(`/clients/${clientProfileId}/content-calendar`);
+  revalidateCalendar(clientProfileId);
 }

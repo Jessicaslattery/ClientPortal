@@ -3,7 +3,6 @@ import { prisma } from "@/lib/db";
 import { FounderMessagesView } from "@/components/founder/FounderMessagesView";
 import { AnnouncementForm } from "@/components/founder/AnnouncementForm";
 import { DeleteAnnouncementButton } from "@/components/founder/DeleteAnnouncementButton";
-import { RemindersList } from "@/components/founder/RemindersList";
 import Link from "next/link";
 
 const AUDIENCE_LABELS: Record<string, string> = {
@@ -14,24 +13,26 @@ const AUDIENCE_LABELS: Record<string, string> = {
   active: "Active",
 };
 
-type Tab = "inbox" | "announcements" | "reminders";
+type Tab = "inbox" | "announcements";
 
 export default async function FounderMessagesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ client?: string; tab?: string }>;
+  searchParams: Promise<{ client?: string; tab?: string; filter?: string }>;
 }) {
   await requireAuth("founder");
 
-  const { client: activeClientId, tab: tabParam } = await searchParams;
-  const tab: Tab = (tabParam === "announcements" || tabParam === "reminders") ? tabParam : "inbox";
+  const { client: activeClientId, tab: tabParam, filter: filterParam } = await searchParams;
+  const tab: Tab = tabParam === "announcements" ? "announcements" : "inbox";
+  const filter = filterParam === "consulting" ? "consulting" : filterParam === "social" ? "social" : "all";
 
-  // ── Inbox data ──────────────────────────────────────────────────────────────
   const clients = await prisma.clientProfile.findMany({
+    where: filter === "all" ? undefined : { package: filter },
     select: {
       id: true,
       founderName: true,
       businessName: true,
+      package: true,
       messages: {
         orderBy: { createdAt: "desc" },
         take: 1,
@@ -48,10 +49,21 @@ export default async function FounderMessagesPage({
   });
   const unreadMap = Object.fromEntries(unreadGroups.map((g) => [g.clientProfileId, g._count.id]));
 
+  // Last active: when did each client last send a message
+  const lastClientMessages = await prisma.message.groupBy({
+    by: ["clientProfileId"],
+    where: { senderRole: "client" },
+    _max: { createdAt: true },
+  });
+  const lastActiveMap = Object.fromEntries(
+    lastClientMessages.map((g) => [g.clientProfileId, g._max.createdAt?.toISOString() ?? null])
+  );
+
   const conversations = clients.map((c) => ({
     clientId: c.id,
     founderName: c.founderName,
     businessName: c.businessName,
+    package: c.package,
     lastMessage: c.messages[0]
       ? {
           content: c.messages[0].content,
@@ -60,9 +72,13 @@ export default async function FounderMessagesPage({
         }
       : null,
     unreadCount: unreadMap[c.id] ?? 0,
+    lastClientActiveAt: lastActiveMap[c.id] ?? null,
   }));
 
-  let activeMessages: { id: string; content: string; senderRole: string; createdAt: string }[] = [];
+  let activeMessages: {
+    id: string; content: string; senderRole: string; createdAt: string;
+    attachmentUrl?: string | null; attachmentName?: string | null; read: boolean;
+  }[] = [];
   let activeClientName: string | null = null;
 
   if (activeClientId) {
@@ -70,7 +86,7 @@ export default async function FounderMessagesPage({
       prisma.message.findMany({
         where: { clientProfileId: activeClientId },
         orderBy: { createdAt: "asc" },
-        select: { id: true, content: true, senderRole: true, createdAt: true },
+        select: { id: true, content: true, senderRole: true, createdAt: true, attachmentUrl: true, attachmentName: true, read: true },
       }),
       prisma.clientProfile.findUnique({
         where: { id: activeClientId },
@@ -85,61 +101,68 @@ export default async function FounderMessagesPage({
     });
   }
 
-  // ── Announcements data ──────────────────────────────────────────────────────
   const announcements = tab === "announcements"
     ? await prisma.announcement.findMany({ orderBy: { publishedAt: "desc" } })
     : [];
-
-  // ── Reminders data ──────────────────────────────────────────────────────────
-  const [reminderTemplates, activeClientCount] = tab === "reminders"
-    ? await Promise.all([
-        prisma.reminderTemplate.findMany({
-          orderBy: { createdAt: "asc" },
-          include: { sentHistory: { orderBy: { sentAt: "desc" }, take: 1 } },
-        }),
-        prisma.clientProfile.count({ where: { isActive: true } }),
-      ])
-    : [[], 0];
 
   const totalUnread = Object.values(unreadMap).reduce((a, b) => a + b, 0);
 
   const TABS: { key: Tab; label: string; count?: number }[] = [
     { key: "inbox", label: "Inbox", count: totalUnread || undefined },
     { key: "announcements", label: "Announcements" },
-    { key: "reminders", label: "Scheduled Messages" },
   ];
 
   return (
     <div className="space-y-6 max-w-5xl">
-      {/* Header */}
       <div>
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">Messaging</h1>
-        <p className="mt-1 text-sm text-[#b0a89e]">Client conversations, announcements and reminders</p>
+        <p className="mt-1 text-sm text-[#b0a89e]">Client conversations and announcements</p>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-0 border-b border-[#EDEBE6]">
-        {TABS.map((t) => (
-          <Link
-            key={t.key}
-            href={`/inbox${t.key === "inbox" ? "" : `?tab=${t.key}`}`}
-            className={`flex items-center gap-1.5 px-5 py-2.5 text-xs tracking-[0.08em] transition-colors -mb-px ${
-              tab === t.key
-                ? "text-[#1A1917] border-b-2 border-[#1A1917]"
-                : "text-[#7a7268] hover:text-[#1A1917]"
-            }`}
-          >
-            {t.label}
-            {t.count ? (
-              <span className="w-4 h-4 rounded-full bg-[#8C735A] text-white text-[8px] flex items-center justify-center">
-                {t.count}
-              </span>
-            ) : null}
-          </Link>
-        ))}
+      <div className="flex items-center justify-between border-b border-[#EDEBE6]">
+        <div className="flex gap-0">
+          {TABS.map((t) => (
+            <Link
+              key={t.key}
+              href={`/inbox${t.key === "inbox" ? (filter !== "all" ? `?filter=${filter}` : "") : `?tab=${t.key}`}`}
+              className={`flex items-center gap-1.5 px-5 py-2.5 text-xs tracking-[0.08em] transition-colors -mb-px ${
+                tab === t.key
+                  ? "text-[#1A1917] border-b-2 border-[#1A1917]"
+                  : "text-[#7a7268] hover:text-[#1A1917]"
+              }`}
+            >
+              {t.label}
+              {t.count ? (
+                <span className="w-4 h-4 rounded-full bg-[#8C735A] text-white text-[8px] flex items-center justify-center">
+                  {t.count}
+                </span>
+              ) : null}
+            </Link>
+          ))}
+        </div>
+        {tab === "inbox" && (
+          <div className="flex gap-1 pb-1">
+            {[
+              { value: "all", label: "All" },
+              { value: "consulting", label: "Consulting" },
+              { value: "social", label: "Socials" },
+            ].map((f) => (
+              <Link
+                key={f.value}
+                href={`/inbox${f.value === "all" ? "" : `?filter=${f.value}`}`}
+                className={`px-3 py-1 rounded-xl text-[10px] tracking-[0.08em] transition-colors ${
+                  filter === f.value
+                    ? "bg-[#1A1917] text-white"
+                    : "bg-[#F5F2ED] text-[#7a7268] hover:bg-[#EDEBE6]"
+                }`}
+              >
+                {f.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Inbox */}
       {tab === "inbox" && (
         <FounderMessagesView
           conversations={conversations}
@@ -149,7 +172,6 @@ export default async function FounderMessagesPage({
         />
       )}
 
-      {/* Announcements */}
       {tab === "announcements" && (
         <div className="space-y-6 max-w-2xl">
           <p className="text-sm text-[#7a7268]">Write an update: clients see it pinned to their home page.</p>
@@ -182,22 +204,6 @@ export default async function FounderMessagesPage({
             </div>
           )}
         </div>
-      )}
-
-      {/* Reminders */}
-      {tab === "reminders" && (
-        <RemindersList
-          templates={reminderTemplates.map((t) => ({
-            id: t.id,
-            title: t.title,
-            message: t.message,
-            dayOfWeek: t.dayOfWeek,
-            audience: t.audience,
-            active: t.active,
-            lastSentAt: t.sentHistory[0]?.sentAt?.toISOString() ?? null,
-          }))}
-          activeClientCount={activeClientCount}
-        />
       )}
     </div>
   );

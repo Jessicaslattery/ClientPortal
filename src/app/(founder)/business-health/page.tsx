@@ -63,7 +63,6 @@ export default async function BusinessHealthPage() {
   const [
     clients,
     allScorecards,
-    churnRisks,
     recentCheckins,
     founderTasks,
   ] = await Promise.all([
@@ -86,12 +85,6 @@ export default async function BusinessHealthPage() {
     prisma.weeklyScorecard.findMany({
       where: { weekStart: { gte: lastMonthStart } },
       select: { clientProfileId: true, weekStart: true, revenue: true },
-    }),
-
-    // Active churn risks
-    prisma.churnRisk.findMany({
-      where: { resolved: false },
-      select: { clientProfileId: true },
     }),
 
     // Clients with a check-in in the last 14 days
@@ -133,7 +126,6 @@ export default async function BusinessHealthPage() {
   const totalMRR = clients.reduce((sum, c) => sum + (c.monthlyInvestment ?? 0), 0);
 
   // ── Client metrics ────────────────────────────────────────────────────────
-  const activeChurnRiskClientIds = new Set(churnRisks.map((r) => r.clientProfileId));
   const recentCheckinClientIds = new Set(recentCheckins.map((c) => c.clientProfileId));
 
   const clientsWithCompletedOnboarding = clients.filter((c) => c.onboardingComplete).length;
@@ -152,9 +144,8 @@ export default async function BusinessHealthPage() {
   const breakdown = calculatePivotHealth({
     thisMonthRevenue,
     lastMonthRevenue,
-    mrrTarget: totalMRR, // use contracted MRR as target
+    mrrTarget: totalMRR,
     totalClients: clients.length,
-    activeChurnRisks: activeChurnRiskClientIds.size,
     clientsWithRecentCheckin: recentCheckinClientIds.size,
     overdueFounderTasks: overdueTasks.length,
     totalFounderTasks: founderTasks.length,
@@ -216,13 +207,10 @@ export default async function BusinessHealthPage() {
             <p className="px-6 py-8 text-sm text-[#b0a89e]">No clients yet.</p>
           )}
           {clients.map((client) => {
-            const hasChurnRisk = activeChurnRiskClientIds.has(client.id);
             const hasRecentCheckin = recentCheckinClientIds.has(client.id);
             const monthRevenue = revenueByClient.get(client.id) ?? 0;
 
-            const status = hasChurnRisk
-              ? { dot: "bg-[#9B2335]", label: "At risk", text: "text-[#9B2335]" }
-              : !hasRecentCheckin
+            const status = !hasRecentCheckin
               ? { dot: "bg-[#B7791F]", label: "No recent check-in", text: "text-[#B7791F]" }
               : { dot: "bg-[#2D6A4F]", label: "On track", text: "text-[#2D6A4F]" };
 
@@ -329,25 +317,6 @@ export default async function BusinessHealthPage() {
         </div>
       </div>
 
-      {/* Churn risk signals */}
-      {churnRisks.length > 0 && (
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">
-              Active Churn Signals ({churnRisks.length})
-            </h2>
-            <Link href="/dashboard" className="text-[10px] tracking-[0.08em] text-[#C8B89A] hover:opacity-70 transition-opacity">
-              View in dashboard
-            </Link>
-          </div>
-          <div className="rounded-3xl border border-[#FBEAF0] bg-[#FBEAF0]/40 px-6 py-4">
-            <p className="text-xs text-[#9B2335]">
-              {churnRisks.length} client{churnRisks.length !== 1 ? "s" : ""} with unresolved risk signals.
-              Run Pulse from the dashboard to review and resolve.
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

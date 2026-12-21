@@ -1,7 +1,8 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
-import { CheckInForm } from "@/components/client/CheckInForm";
+import { SocialCheckInForm } from "@/components/client/SocialCheckInForm";
+import { ConsultingCheckInForm } from "@/components/client/ConsultingCheckInForm";
 
 export default async function CheckInPage() {
   const session = await requireAuth("client");
@@ -9,7 +10,7 @@ export default async function CheckInPage() {
 
   const profile = await prisma.clientProfile.findUnique({
     where: { id: session.clientProfileId },
-    select: { currentMonth: true, currentWeek: true },
+    select: { currentMonth: true, currentWeek: true, package: true },
   });
 
   if (!profile) redirect("/login");
@@ -55,7 +56,9 @@ export default async function CheckInPage() {
           Weekly Check-in
         </h1>
         <p className="mt-1.5 text-sm text-[#7a7268]">
-          Growth Partnership
+          {profile.package === "social"
+            ? "Due Sunday by 8pm · takes 3–5 minutes"
+            : "Due Monday by 5pm · takes 5–10 minutes"}
         </p>
       </div>
 
@@ -79,12 +82,10 @@ export default async function CheckInPage() {
             ))}
           </div>
         </div>
+      ) : profile.package === "social" ? (
+        <SocialCheckInForm clientProfileId={session.clientProfileId} />
       ) : (
-        <CheckInForm
-          clientProfileId={session.clientProfileId}
-          currentMonth={profile.currentMonth}
-          currentWeek={profile.currentWeek}
-        />
+        <ConsultingCheckInForm clientProfileId={session.clientProfileId} />
       )}
 
       {/* Previous submissions log */}

@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { SessionUser } from "@/lib/auth";
 import crypto from "crypto";
 
-const SESSION_COOKIE = "pivot_session";
+// Use a separate cookie so the founder's own session is not overwritten
+const SESSION_COOKIE = "pivot_preview";
 const SECRET = process.env.SESSION_SECRET ?? "pivot-dev-secret-CHANGE-IN-PRODUCTION";
 
 function hmac(data: string): string {
@@ -17,15 +18,17 @@ async function signSession(payload: SessionUser): Promise<string> {
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ token: string }> }
 ) {
   const { token } = await params;
-  const appUrl = process.env.APP_URL ?? "http://localhost:3000";
+  const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host;
+  const origin = `${proto}://${host}`;
 
   const record = await prisma.verificationToken.findUnique({ where: { token } });
   if (!record || record.expires < new Date() || !record.identifier.startsWith("preview:")) {
-    return NextResponse.redirect(`${appUrl}/login`);
+    return NextResponse.redirect(`${origin}/login`);
   }
 
   const [, userId] = record.identifier.split(":");
@@ -35,7 +38,7 @@ export async function GET(
   });
 
   if (!user || user.role !== "client" || !user.clientProfile) {
-    return NextResponse.redirect(`${appUrl}/login`);
+    return NextResponse.redirect(`${origin}/login`);
   }
 
   await prisma.verificationToken.delete({ where: { token } });
@@ -51,10 +54,10 @@ export async function GET(
   };
 
   const sessionToken = await signSession(sessionUser);
-  const isSecure = process.env.NODE_ENV === "production" && (appUrl ?? "").startsWith("https://");
+  const isSecure = process.env.NODE_ENV === "production";
 
   const destination = pkg === "sms" ? "/social/home" : "/home";
-  const response = NextResponse.redirect(`${appUrl}${destination}`);
+  const response = NextResponse.redirect(`${origin}${destination}`);
   response.cookies.set(SESSION_COOKIE, sessionToken, {
     httpOnly: true,
     secure: isSecure,

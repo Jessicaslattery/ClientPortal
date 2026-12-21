@@ -6,10 +6,11 @@ import {
   completeTaskAction,
   reopenTaskAction,
   createFounderTaskAction,
-  updateTaskNotesAction,
   createRecurringTaskAction,
   deleteRecurringTaskAction,
   toggleRecurringCompletionAction,
+  deleteTaskAction,
+  updateTaskAction,
 } from "@/app/(founder)/my-tasks/actions";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -36,7 +37,7 @@ type RecurringTask = {
 };
 
 type Client = { id: string; founderName: string; businessName: string };
-type GroupMode = "dueDate" | "client" | "week";
+type GroupMode = "all" | "week" | "client";
 
 const STORAGE_KEY = "pivot-founder-task-group";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
@@ -148,14 +149,18 @@ function TaskRow({
   completed?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [notesDraft, setNotesDraft] = useState(task.notes ?? "");
-  const [notesPending, startNotesTrans] = useTransition();
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [checkPending, startCheckTrans] = useTransition();
+  const [deletePending, startDeleteTrans] = useTransition();
+  const [editState, editAction, editPending] = useActionState(updateTaskAction, {});
 
-  function saveNotes() {
-    if (notesDraft === (task.notes ?? "")) return;
-    startNotesTrans(() => updateTaskNotesAction(task.id, notesDraft));
-  }
+  useEffect(() => {
+    if (editState.success) setExpanded(false);
+  }, [editState.success]);
+
+  const dueDateIso = task.dueDate
+    ? new Date(task.dueDate).toISOString().slice(0, 10)
+    : "";
 
   return (
     <div className={`transition-colors ${completed ? "opacity-50" : ""}`}>
@@ -200,41 +205,121 @@ function TaskRow({
                 {formatDueDate(task.dueDate)}
               </span>
             )}
-            {task.notes && !expanded && (
-              <span className="text-[10px] text-[#b0a89e] italic truncate max-w-[160px]">{task.notes}</span>
-            )}
           </div>
         </div>
 
-        {!completed && (
-          <button
-            onClick={() => setExpanded((v) => !v)}
-            className={`shrink-0 mt-0.5 text-[10px] tracking-[0.06em] transition-colors ${expanded ? "text-[#C8B89A]" : "text-[#b0a89e] hover:text-[#1A1917]"}`}
-            title="Notes"
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2">
-              <path d="M2 2h8M2 5h8M2 8h5" />
-            </svg>
-          </button>
-        )}
+        <button
+          onClick={() => { setExpanded((v) => !v); setConfirmDelete(false); }}
+          className={`shrink-0 mt-0.5 transition-colors ${expanded ? "text-[#C8B89A]" : "text-[#b0a89e] hover:text-[#1A1917]"}`}
+          title="Edit"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M8.5 1.5l2 2L4 10H2v-2l6.5-6.5z" />
+          </svg>
+        </button>
       </div>
 
       {expanded && (
-        <div className="px-4 pb-3 pl-11">
-          <textarea
-            value={notesDraft}
-            onChange={(e) => setNotesDraft(e.target.value)}
-            onBlur={saveNotes}
-            rows={3}
-            placeholder="Add notes…"
-            className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-3 py-2 text-xs text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A] transition-colors resize-none"
-          />
-          <div className="flex items-center justify-between mt-1.5">
-            <p className="text-[10px] text-[#b0a89e]">{notesPending ? "Saving…" : "Click away to save"}</p>
-            <button onClick={() => { saveNotes(); setExpanded(false); }} className="text-[10px] tracking-[0.06em] text-[#b0a89e] hover:text-[#1A1917] transition-colors">
-              Done
-            </button>
-          </div>
+        <div className="px-4 pb-4 pl-11 border-t border-[#F5F3EF]">
+          <form action={editAction} className="pt-3 space-y-3">
+            <input type="hidden" name="taskId" value={task.id} />
+
+            <input
+              name="title"
+              required
+              defaultValue={task.title}
+              placeholder="Task title"
+              className="w-full bg-[#FAFAF8] border border-[#EDEBE6] rounded-xl px-3 py-2 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A] transition-colors"
+            />
+
+            <div className="grid grid-cols-3 gap-2">
+              <div>
+                <label className="block text-[9px] tracking-[0.1em] text-[#b0a89e] mb-1">Category</label>
+                <input
+                  name="category"
+                  defaultValue={task.category}
+                  placeholder="Category"
+                  className="w-full bg-[#FAFAF8] border border-[#EDEBE6] rounded-xl px-3 py-1.5 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A] transition-colors"
+                />
+              </div>
+              <div>
+                <label className="block text-[9px] tracking-[0.1em] text-[#b0a89e] mb-1">Priority</label>
+                <select
+                  name="priority"
+                  defaultValue={task.priority}
+                  className="w-full bg-[#FAFAF8] border border-[#EDEBE6] rounded-xl px-3 py-1.5 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A] transition-colors"
+                >
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[9px] tracking-[0.1em] text-[#b0a89e] mb-1">Due date</label>
+                <input
+                  name="dueDate"
+                  type="date"
+                  defaultValue={dueDateIso}
+                  className="w-full bg-[#FAFAF8] border border-[#EDEBE6] rounded-xl px-3 py-1.5 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A] transition-colors"
+                />
+              </div>
+            </div>
+
+            <textarea
+              name="notes"
+              defaultValue={task.notes ?? ""}
+              rows={2}
+              placeholder="Notes…"
+              className="w-full bg-[#FAFAF8] border border-[#EDEBE6] rounded-xl px-3 py-2 text-xs text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A] transition-colors resize-none"
+            />
+
+            {editState.error && <p className="text-xs text-[#9B2335]">{editState.error}</p>}
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={editPending}
+                  className="px-4 py-1.5 rounded-xl bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.08em] hover:bg-[#2C2520] transition-colors disabled:opacity-40"
+                >
+                  {editPending ? "Saving…" : "Save"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExpanded(false)}
+                  className="text-[10px] tracking-[0.06em] text-[#b0a89e] hover:text-[#1A1917] transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              {/* Delete */}
+              {confirmDelete ? (
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] text-[#9B2335]">Delete permanently?</span>
+                  <button
+                    type="button"
+                    disabled={deletePending}
+                    onClick={() => startDeleteTrans(() => deleteTaskAction(task.id))}
+                    className="text-[10px] tracking-[0.06em] text-[#9B2335] hover:opacity-70 disabled:opacity-40"
+                  >
+                    {deletePending ? "Deleting…" : "Yes, delete"}
+                  </button>
+                  <button type="button" onClick={() => setConfirmDelete(false)} className="text-[10px] text-[#b0a89e] hover:text-[#1A1917]">
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="text-[10px] tracking-[0.06em] text-[#b0a89e] hover:text-[#9B2335] transition-colors"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
+          </form>
         </div>
       )}
     </div>
@@ -542,14 +627,14 @@ export function FounderTaskList({
   weekStart: string;
   defaultClientId?: string;
 }) {
-  const [groupMode, setGroupMode] = useState<GroupMode>("week");
+  const [groupMode, setGroupMode] = useState<GroupMode>("all");
   const [showCompleted, setShowCompleted] = useState(false);
   const [showAddForm, setShowAddForm] = useState(() => !!defaultClientId);
   const [showRecurringForm, setShowRecurringForm] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as GroupMode | null;
-    if (stored === "dueDate" || stored === "client" || stored === "week") setGroupMode(stored);
+    if (stored === "all" || stored === "client" || stored === "week") setGroupMode(stored);
   }, []);
 
   function handleGroupChange(mode: GroupMode) {
@@ -588,7 +673,7 @@ export function FounderTaskList({
       {/* Toggle bar */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-1 bg-[#EDE5D8] rounded-2xl p-1">
-          {(["week", "dueDate", "client"] as GroupMode[]).map((mode) => (
+          {(["all", "week", "client"] as GroupMode[]).map((mode) => (
             <button
               key={mode}
               onClick={() => handleGroupChange(mode)}
@@ -596,15 +681,12 @@ export function FounderTaskList({
                 groupMode === mode ? "bg-[#FFFFFF] text-[#1A1917] shadow-sm" : "text-[#7a7268] hover:text-[#1A1917]"
               }`}
             >
-              {mode === "week" ? "Week" : mode === "dueDate" ? "Due Date" : "Client"}
+              {mode === "all" ? "All" : mode === "week" ? "Week" : "Client"}
             </button>
           ))}
         </div>
 
         <div className="flex items-center gap-3">
-          <button onClick={() => setShowCompleted((v) => !v)} className="text-[10px] tracking-[0.08em] text-[#b0a89e] hover:text-[#1A1917] transition-colors">
-            {showCompleted ? "Hide completed" : `Completed (${recentlyCompleted.length})`}
-          </button>
           {groupMode === "week" && (
             <button
               onClick={() => { setShowRecurringForm((v) => !v); setShowAddForm(false); }}
@@ -637,21 +719,21 @@ export function FounderTaskList({
         </div>
       )}
 
+      {/* All view (grouped by due date buckets) */}
+      {groupMode === "all" && tasks.length > 0 && (
+        <div className="space-y-3">
+          {byDueDate.map(({ title, tasks: st }) => (
+            <TaskSection key={title} title={title} count={st.length} tasks={st} showClient accent={title === "Overdue"} />
+          ))}
+        </div>
+      )}
+
       {/* Week view */}
       {groupMode === "week" && (
         <>
           <WeekView tasks={tasks} recurringTasks={recurringTasks} weekStart={weekStart} />
           <RecurringTaskManager recurringTasks={recurringTasks} />
         </>
-      )}
-
-      {/* Due date view */}
-      {groupMode === "dueDate" && tasks.length > 0 && (
-        <div className="space-y-3">
-          {byDueDate.map(({ title, tasks: st }) => (
-            <TaskSection key={title} title={title} count={st.length} tasks={st} showClient accent={title === "Overdue"} />
-          ))}
-        </div>
       )}
 
       {/* Client view */}
@@ -663,13 +745,29 @@ export function FounderTaskList({
         </div>
       )}
 
-      {/* Recently completed */}
-      {showCompleted && recentlyCompleted.length > 0 && (
-        <div className="space-y-1">
-          <p className="text-[10px] tracking-[0.12em] text-[#b0a89e] px-1">Completed this week</p>
-          <div className="rounded-3xl border border-[#DDD5C8] bg-[#FFFFFF] overflow-hidden divide-y divide-[#EDEBE6]" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
-            {recentlyCompleted.map((t) => <TaskRow key={t.id} task={t} showClient completed />)}
-          </div>
+      {/* Completed tasks — always visible, collapsed by default */}
+      {recentlyCompleted.length > 0 && (
+        <div className="rounded-3xl border border-[#DDD5C8] bg-[#FFFFFF] overflow-hidden" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
+          <button
+            onClick={() => setShowCompleted((v) => !v)}
+            className="w-full flex items-center justify-between px-5 py-3.5 hover:bg-[#F5F3EF] transition-colors"
+          >
+            <div className="flex items-center gap-2.5">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2D6A4F" strokeWidth="1.5">
+                <path d="M1.5 6l3 3 6-6" />
+              </svg>
+              <span className="text-[10px] tracking-[0.12em] font-medium text-[#b0a89e]">Completed</span>
+              <span className="text-[10px] text-[#b0a89e] bg-[#F5F3EF] px-1.5 py-0.5 rounded-full">{recentlyCompleted.length}</span>
+            </div>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2" className={`text-[#b0a89e] transition-transform ${showCompleted ? "rotate-180" : ""}`}>
+              <path d="M2 4l4 4 4-4" />
+            </svg>
+          </button>
+          {showCompleted && (
+            <div className="divide-y divide-[#EDEBE6] border-t border-[#EDEBE6]">
+              {recentlyCompleted.map((t) => <TaskRow key={t.id} task={t} showClient completed />)}
+            </div>
+          )}
         </div>
       )}
     </div>

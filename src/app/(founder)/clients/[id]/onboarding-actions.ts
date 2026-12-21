@@ -2,18 +2,38 @@
 
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { runOnboardingAgent } from "@/lib/agents/onboarding-agent";
 import { revalidatePath } from "next/cache";
 
-export async function triggerOnboardingStep(clientId: string, step: 2 | 3 | 4) {
+export async function toggleOnboardingStepAction(
+  clientProfileId: string,
+  stepNumber: number,
+  currentStatus: string
+): Promise<{ success: boolean }> {
   await requireAuth("founder");
 
-  const { agentDraftId } = await runOnboardingAgent(clientId, step);
+  const newStatus = currentStatus === "complete" ? "pending" : "complete";
+  const completedAt = newStatus === "complete" ? new Date() : null;
 
-  await prisma.onboardingStep.updateMany({
-    where: { clientProfileId: clientId, step },
-    data: { agentDraftId },
+  const existing = await prisma.onboardingStep.findFirst({
+    where: { clientProfileId, step: stepNumber },
   });
 
-  revalidatePath(`/clients/${clientId}`);
+  if (existing) {
+    await prisma.onboardingStep.update({
+      where: { id: existing.id },
+      data: { status: newStatus, completedAt },
+    });
+  } else {
+    await prisma.onboardingStep.create({
+      data: {
+        clientProfileId,
+        step: stepNumber,
+        status: newStatus,
+        completedAt,
+      },
+    });
+  }
+
+  revalidatePath(`/clients/${clientProfileId}`);
+  return { success: true };
 }

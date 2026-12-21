@@ -21,6 +21,7 @@ export async function scheduleCallAction(clientId: string, formData: FormData) {
   });
 
   revalidatePath(`/clients/${clientId}`);
+  revalidatePath("/meetings", "page");
   return { success: true };
 }
 
@@ -70,5 +71,7 @@ export async function saveCallNotesAction(
   }
 
   revalidatePath(`/clients/${clientId}`);
+  revalidatePath("/session-notes", "page");
+  revalidatePath("/tasks", "page");
   return { success: true };
 }
