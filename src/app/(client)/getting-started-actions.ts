@@ -9,6 +9,7 @@ export async function markStepSeenAction(step: 1 | 2) {
   if (!session.clientProfileId) return;
   await completeOnboardingStep(session.clientProfileId, step);
   revalidatePath("/home");
+  revalidatePath("/social/overview");
 }
 
 export async function markCallBookedAction() {
@@ -16,4 +17,5 @@ export async function markCallBookedAction() {
   if (!session.clientProfileId) return;
   await clientBookedFirstCall(session.clientProfileId);
   revalidatePath("/home");
+  revalidatePath("/social/overview");
 }

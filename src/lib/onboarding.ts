@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 
 export const CONSULTING_STEP_COUNT = 6;
-export const SOCIAL_STEP_COUNT = 8;
+export const SOCIAL_STEP_COUNT = 6;
 
 export function stepCountFor(pkg?: string | null) {
   return pkg === "social" || pkg === "sms" ? SOCIAL_STEP_COUNT : CONSULTING_STEP_COUNT;
@@ -38,12 +38,11 @@ export async function createFounderTask(clientProfileId: string, title: string, 
 
 // Ticks every step that can be worked out from real data.
 export async function syncOnboardingSteps(clientProfileId: string): Promise<boolean> {
-  const [profile, goalCount, calls, sms, qrs] = await Promise.all([
+  const [profile, calls, sms, qrs] = await Promise.all([
     prisma.clientProfile.findUnique({
       where: { id: clientProfileId },
       select: { package: true, businessContext_: { select: { submittedAt: true } }, socialMediaIntake: { select: { submittedAt: true } } },
     }),
-    prisma.goal.count({ where: { clientProfileId } }),
     prisma.call.count({ where: { clientProfileId } }),
     prisma.smsClientProfile.findUnique({
       where: { clientProfileId },
@@ -55,17 +54,11 @@ export async function syncOnboardingSteps(clientProfileId: string): Promise<bool
   const types = new Set(qrs.map((q) => q.type));
   const igOk = !!sms?.instagramConnection?.connected;
   const todo: number[] = [];
-  if (stepCountFor(profile.package) === CONSULTING_STEP_COUNT) {
-    if (profile.businessContext_?.submittedAt || types.has("business_onboarding")) todo.push(3);
-    if (types.has("goal_setting")) todo.push(4);
-    if (igOk) todo.push(5);
-    if (calls > 0) todo.push(6);
-  } else {
-    if (profile.businessContext_?.submittedAt || profile.socialMediaIntake?.submittedAt) todo.push(3, 4);
-    if (goalCount > 0) todo.push(6);
-    if (igOk) todo.push(7);
-    if (calls > 0) todo.push(8);
-  }
+  const social = profile.package === "social" || profile.package === "sms";
+  if (profile.businessContext_?.submittedAt || (social && profile.socialMediaIntake?.submittedAt) || types.has("business_onboarding") || types.has("social_onboarding")) todo.push(3);
+  if (types.has("goal_setting") || types.has("social_goal_setting")) todo.push(4);
+  if (igOk) todo.push(5);
+  if (calls > 0) todo.push(6);
   for (const s of todo) await completeOnboardingStep(clientProfileId, s);
   return todo.length > 0;
 }

@@ -1,2611 +1,2378 @@
 [
- {
-  "slug": "first-intake",
-  "name": "Intake form (first questionnaire)",
-  "desc": "The business questionnaire clients complete before their first call",
-  "groups": [
-   {
-    "title": "Your business",
-    "items": [
-     {
-      "text": "Business name",
-      "kind": "label"
-     },
-     {
-      "text": "Your business name",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What does your business do?",
-      "kind": "label"
-     },
-     {
-      "text": "Describe what you do and how you deliver value",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who do you serve?",
-      "kind": "label"
-     },
-     {
-      "text": "Your ideal client · who they are, what they need",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How long have you been trading?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 2 years, 6 months",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Current revenue (monthly or annual)",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $5k/month, $80k/year",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Revenue goal",
-      "kind": "label"
-     },
-     {
-      "text": "What revenue do you want to reach and by when?",
-      "kind": "placeholder"
-     }
+  {
+    "slug": "weekly-consulting",
+    "name": "Weekly check-in (Consulting)",
+    "desc": "Sent to Consulting clients every week",
+    "groups": [
+      {
+        "title": "Revenue and sales",
+        "items": [
+          {
+            "text": "Total revenue last week ($)",
+            "kind": "label"
+          },
+          {
+            "text": "New enquiries or leads",
+            "kind": "label"
+          },
+          {
+            "text": "Sales calls booked",
+            "kind": "label"
+          },
+          {
+            "text": "Sales calls that converted",
+            "kind": "label"
+          },
+          {
+            "text": "Current active clients",
+            "kind": "label"
+          },
+          {
+            "text": "New clients signed, and the value of each",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 1 client · $1,500/month · 3-month minimum",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Cancellations or pauses, and the reason for each",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 1 pause — client had a family emergency",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Content and visibility",
+        "items": [
+          {
+            "text": "Feed posts published this week",
+            "kind": "label"
+          },
+          {
+            "text": "Days you posted Stories (0–7)",
+            "kind": "label"
+          },
+          {
+            "text": "DMs or enquiries from social",
+            "kind": "label"
+          },
+          {
+            "text": "Follower change this week",
+            "kind": "label"
+          },
+          {
+            "text": "Best performing post this week",
+            "kind": "label"
+          },
+          {
+            "text": "Link it, and say whether it was reach, saves, or enquiries",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Operations and energy",
+        "items": [
+          {
+            "text": "Hours on client delivery",
+            "kind": "label"
+          },
+          {
+            "text": "Hours on admin, content and sales",
+            "kind": "label"
+          },
+          {
+            "text": "Biggest win last week",
+            "kind": "label"
+          },
+          {
+            "text": "Something you're proud of, big or small",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Biggest block or friction point last week",
+            "kind": "label"
+          },
+          {
+            "text": "What created the most friction?",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Roadmap and call",
+        "items": [
+          {
+            "text": "Which tasks from last week's call did you finish?",
+            "kind": "label"
+          },
+          {
+            "text": "Done, partly done, not started — be honest",
+            "kind": "placeholder"
+          },
+          {
+            "text": "If something didn't get done, what got in the way?",
+            "kind": "label"
+          },
+          {
+            "text": "Time, clarity, priority, something came up…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What's the one thing you most want to cover on Tuesday's call?",
+            "kind": "label"
+          },
+          {
+            "text": "The thing you'd be disappointed not to discuss",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Anything coming up this week we should know about?",
+            "kind": "label"
+          },
+          {
+            "text": "Launch, hire, holiday, big client, deadline…",
+            "kind": "placeholder"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "Where you are now",
-    "items": [
-     {
-      "text": "What is your biggest challenge right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Be as specific and honest as you can",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What have you tried to address it?",
-      "kind": "label"
-     },
-     {
-      "text": "What approaches, strategies or tools have you already tested?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What is currently working in your business?",
-      "kind": "label"
-     },
-     {
-      "text": "What's generating results or momentum?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What is not working?",
-      "kind": "label"
-     },
-     {
-      "text": "Where are you stuck, leaking energy or getting poor results?",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "weekly-social",
+    "name": "Weekly check-in (Social)",
+    "desc": "Sent to Social clients every week",
+    "groups": [
+      {
+        "title": "Content this week",
+        "items": [
+          {
+            "text": "Feed posts from your plan posted this week",
+            "kind": "label"
+          },
+          {
+            "text": "Days you posted Stories this week (0–7)",
+            "kind": "label"
+          },
+          {
+            "text": "If you skipped or changed anything from the plan, what and why?",
+            "kind": "label"
+          },
+          {
+            "text": "No time, didn't feel right, filming was hard…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which post or Story did best this week?",
+            "kind": "label"
+          },
+          {
+            "text": "Link it, screenshot it, or describe it — and what made it work",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which post or Story flopped, or felt hard to make?",
+            "kind": "label"
+          },
+          {
+            "text": "What made it difficult?",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Results from social",
+        "items": [
+          {
+            "text": "Follower change this week (use negative for loss)",
+            "kind": "label"
+          },
+          {
+            "text": "DMs or enquiries from social",
+            "kind": "label"
+          },
+          {
+            "text": "Sales calls or bookings from social",
+            "kind": "label"
+          },
+          {
+            "text": "New clients or sales from social",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Next week",
+        "items": [
+          {
+            "text": "Anything happening next week we should know about?",
+            "kind": "label"
+          },
+          {
+            "text": "Launch, event, promo, client win, time away…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Any wins, client results or behind-the-scenes moments from this week we can turn into content?",
+            "kind": "label"
+          },
+          {
+            "text": "Anything good that happened this week — big or small",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Any questions to save for your monthly call?",
+            "kind": "label"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "Systems and team",
-    "items": [
-     {
-      "text": "What tools do you currently use?",
-      "kind": "label"
-     },
-     {
-      "text": "CRM, project management, email, scheduling · list everything",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Your team situation",
-      "kind": "label"
-     },
-     {
-      "text": "Solo? VA? Team? Who helps you and what do they do?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Content platforms",
-      "kind": "label"
-     },
-     {
-      "text": "Where do you create and publish content? How often?",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "monthly",
+    "name": "Monthly check-in",
+    "desc": "Monthly check-in form",
+    "groups": [
+      {
+        "title": "Progress",
+        "items": [
+          {
+            "text": "What did you complete from your task list this week?",
+            "kind": "label"
+          },
+          {
+            "text": "Walk me through what you actually finished and shipped…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What did you not complete · and what got in the way?",
+            "kind": "label"
+          },
+          {
+            "text": "Be honest. No judgment here…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Momentum",
+        "items": [
+          {
+            "text": "What has shifted or improved in your business this week?",
+            "kind": "label"
+          },
+          {
+            "text": "Even small wins count. What feels different?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What feels stuck, unclear, or heavy right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Anything creating friction or weighing on you…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Energy",
+        "items": [
+          {
+            "text": "What is that number telling you?",
+            "kind": "label"
+          },
+          {
+            "text": "What's behind that score…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Operations",
+        "items": [
+          {
+            "text": "Where did you feel most like the bottleneck in your business this week?",
+            "kind": "label"
+          },
+          {
+            "text": "Where were you the blocker · for yourself or your team…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Did anything in your client experience feel inconsistent or off?",
+            "kind": "label"
+          },
+          {
+            "text": "Delivery, communication, expectations, onboarding…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Call Prep",
+        "items": [
+          {
+            "text": "What is the one thing you most want to cover on your next call?",
+            "kind": "label"
+          },
+          {
+            "text": "The thing you'd be disappointed not to discuss…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Is there anything I should know before we speak?",
+            "kind": "label"
+          },
+          {
+            "text": "Context, news, or something on your mind…",
+            "kind": "placeholder"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "You as a founder",
-    "items": [
-     {
-      "text": "How many hours per week do you work?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 40",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Energy level",
-      "kind": "label"
-     },
-     {
-      "text": "What is your biggest personal block as a founder?",
-      "kind": "label"
-     },
-     {
-      "text": "Fear, perfectionism, visibility, delegation · be honest",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "onboarding-social",
+    "name": "Onboarding (Social)",
+    "desc": "Social clients fill this in when they start",
+    "groups": [
+      {
+        "title": "Contact details",
+        "items": [
+          {
+            "text": "This is your admin profile. It feeds the client dashboard and call scheduling.",
+            "kind": "description"
+          },
+          {
+            "text": "Full name",
+            "kind": "label"
+          },
+          {
+            "text": "As on your ID",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Preferred name",
+            "kind": "label"
+          },
+          {
+            "text": "What should we call you?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Business name (trading name)",
+            "kind": "label"
+          },
+          {
+            "text": "Legal entity name and ABN",
+            "kind": "label"
+          },
+          {
+            "text": "If outside Australia, your company registration number",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Your role in the business",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Owner, Co-founder, Director",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Mobile number",
+            "kind": "label"
+          },
+          {
+            "text": "Include country code",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Timezone and city",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. AEST · Brisbane",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Website URL",
+            "kind": "label"
+          },
+          {
+            "text": "Instagram handle",
+            "kind": "label"
+          },
+          {
+            "text": "@yourhandle",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Business address",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Postal address",
+            "kind": "label"
+          },
+          {
+            "text": "Birthday",
+            "kind": "label"
+          },
+          {
+            "text": "DD/MM/YYYY",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Favourite coffee or drink order",
+            "kind": "label"
+          },
+          {
+            "text": "A few things you love outside of work",
+            "kind": "label"
+          },
+          {
+            "text": "Hobbies, books, places, brands…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Team and decision making",
+        "items": [
+          {
+            "text": "Is anyone else involved in decisions about your business or marketing?",
+            "kind": "label"
+          },
+          {
+            "text": "Name, role and email for each person",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "Working style",
+        "items": [
+          {
+            "text": "What hours and days do you usually work?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Mon–Fri 9am–3pm",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Are there any dates coming up when you'll be unavailable?",
+            "kind": "label"
+          },
+          {
+            "text": "Holidays, launches, events…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "How do you prefer feedback?",
+            "kind": "label"
+          },
+          {
+            "text": "How do you like to receive information?",
+            "kind": "label"
+          },
+          {
+            "text": "What's worked well, or badly, when you've worked with a coach, consultant or agency before?",
+            "kind": "label"
+          },
+          {
+            "text": "Be honest — it helps us show up the right way",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Anything else you'd like us to know about how you work best?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Your business at a glance",
+        "items": [
+          {
+            "text": "Feeds market research and content pillars.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe what your business does in one or two sentences, as you'd say it to a stranger",
+            "kind": "label"
+          },
+          {
+            "text": "What do you do, who for, and how?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How long have you been in business?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 3 years",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What industry and niche are you in?",
+            "kind": "label"
+          },
+          {
+            "text": "Where are your clients located?",
+            "kind": "label"
+          },
+          {
+            "text": "Is your business online, in person, or both?",
+            "kind": "label"
+          },
+          {
+            "text": "What makes you different from others who do what you do?",
+            "kind": "label"
+          },
+          {
+            "text": "Your real point of difference",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Why did you start this business? What's the story behind it?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Offers and sales",
+        "items": [
+          {
+            "text": "Feeds content pillars, post schedule, and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "List every offer you sell, with the price and format",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person&#10;Monthly membership — $97/month",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which offer do you most want social media to sell?",
+            "kind": "label"
+          },
+          {
+            "text": "What does a client get as a result of working with you? Be as specific as you can.",
+            "kind": "label"
+          },
+          {
+            "text": "How do people currently buy from you?",
+            "kind": "label"
+          },
+          {
+            "text": "Roughly what percentage of your new clients come from social media?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. About 60%",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Do you have a free resource, lead magnet or waitlist? Link it.",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "What's your link in bio right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have any launches, promotions, events or price changes planned in the next 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "Include dates where you have them",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Your ideal client",
+        "items": [
+          {
+            "text": "Feeds market research, content pillars, hooks and captions.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe your ideal client: age range, gender, location, job or life stage",
+            "kind": "label"
+          },
+          {
+            "text": "What problem are they trying to solve when they find you?",
+            "kind": "label"
+          },
+          {
+            "text": "What have they already tried that didn't work?",
+            "kind": "label"
+          },
+          {
+            "text": "What do they want their life or business to look like after working with you?",
+            "kind": "label"
+          },
+          {
+            "text": "What are the top 3 objections or hesitations they have before buying?",
+            "kind": "label"
+          },
+          {
+            "text": "What questions do people ask you most often? (DMs, sales calls, comments)",
+            "kind": "label"
+          },
+          {
+            "text": "What words or phrases do your clients use to describe their problem? Quote them if you can.",
+            "kind": "label"
+          },
+          {
+            "text": "Exact words they use, in their voice",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Where else do they spend time online?",
+            "kind": "label"
+          },
+          {
+            "text": "Accounts they follow, podcasts, groups…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who is NOT a good fit for your business?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Results and social proof",
+        "items": [
+          {
+            "text": "Feeds content pillars, story outlines, and social proof content.",
+            "kind": "description"
+          },
+          {
+            "text": "Share your best 3–5 client results or testimonials",
+            "kind": "label"
+          },
+          {
+            "text": "Screenshots, before and afters, reviews, exact words they used…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Do you have permission to share client results publicly?",
+            "kind": "label"
+          },
+          {
+            "text": "Any clients who must stay anonymous?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Where do you keep reviews?",
+            "kind": "label"
+          },
+          {
+            "text": "Google, Facebook, saved DMs…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Any awards, qualifications, media features or milestones worth mentioning?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Current social media",
+        "items": [
+          {
+            "text": "Feeds the social media audit and analytics reports.",
+            "kind": "description"
+          },
+          {
+            "text": "List every account you have and its handle",
+            "kind": "label"
+          },
+          {
+            "text": "Instagram: @handle&#10;TikTok: @handle&#10;Facebook: Page name&#10;LinkedIn: URL",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which platform is your main focus, and which would you like to grow?",
+            "kind": "label"
+          },
+          {
+            "text": "Roughly how often do you post now?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 3 feed posts/week, rarely stories",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who creates and posts your content now?",
+            "kind": "label"
+          },
+          {
+            "text": "Which posts or videos have performed best for you? Link 3 if you can.",
+            "kind": "label"
+          },
+          {
+            "text": "Links or descriptions of your best content",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which content do you enjoy making most? Which do you dislike?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your biggest frustration with social media right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Have you ever run paid ads? If so, on what platform and with what results?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Have you worked with a social media manager or agency before? What worked and what didn't?",
+            "kind": "label"
+          },
+          {
+            "text": "Have you ever bought followers or likes, or used engagement pods?",
+            "kind": "label"
+          },
+          {
+            "text": "If yes, please explain",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Goals",
+        "items": [
+          {
+            "text": "Feeds strategy and analytics reports.",
+            "kind": "description"
+          },
+          {
+            "text": "What's the number one thing you want social media to do for your business in the next 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. more enquiries, sales, brand awareness, community, authority",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What would success look like at 3 months and at 6 months? Give numbers if you have them.",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 500 new followers, 5 enquiries/week, 2 new clients/month…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How many new clients or sales per month would make this a win for you?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Brand and voice",
+        "items": [
+          {
+            "text": "Feeds content pillars, captions, and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe your brand personality in 3–5 words",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Warm, direct, real, premium, fun",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How do you want people to feel after watching your content?",
+            "kind": "label"
+          },
+          {
+            "text": "Are there words, phrases or slang you always use? Any you never want used?",
+            "kind": "label"
+          },
+          {
+            "text": "Topics you're happy to talk about on camera",
+            "kind": "label"
+          },
+          {
+            "text": "Personal life, family, behind the scenes, opinions…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Topics that are off limits",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Do you have brand colours, fonts and a logo?",
+            "kind": "label"
+          },
+          {
+            "text": "If yes, we'll ask for files in the asset checklist",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Are there any industry rules on what you can say?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. health claims, financial advice, AHPRA advertising rules",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Competitors and inspiration",
+        "items": [
+          {
+            "text": "Feeds market research and competitor analysis.",
+            "kind": "description"
+          },
+          {
+            "text": "List 3–5 competitors and their social handles",
+            "kind": "label"
+          },
+          {
+            "text": "Name: @handle",
+            "kind": "placeholder"
+          },
+          {
+            "text": "List 3–5 accounts you admire (in or outside your industry) and what you like about each",
+            "kind": "label"
+          },
+          {
+            "text": "@handle — what you love about them",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Is there any content style or trend you never want to do?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "Content capacity",
+        "items": [
+          {
+            "text": "Feeds the post schedule and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "How much time per week can you realistically spend filming and posting?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. About 3 hours, mostly Sunday afternoons",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Are you comfortable on camera?",
+            "kind": "label"
+          },
+          {
+            "text": "What equipment do you have?",
+            "kind": "label"
+          },
+          {
+            "text": "Phone, tripod, mic, lighting, ring light…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Where can you film?",
+            "kind": "label"
+          },
+          {
+            "text": "Home, studio, office, clinic, outdoors…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Do you edit your own videos?",
+            "kind": "label"
+          },
+          {
+            "text": "Which editing app do you use?",
+            "kind": "label"
+          },
+          {
+            "text": "CapCut, Edits, Instagram, other…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Do you have a bank of existing photos or videos we can plan around? Link it.",
+            "kind": "label"
+          },
+          {
+            "text": "Your plan will have around 5 feed posts and 5 Stories a week. How realistic does that feel right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Would you like the captions add-on ($99/week), or will you write your own?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you prefer to batch film on one day, or film as you go during the week?",
+            "kind": "label"
+          },
+          {
+            "text": "Which formats are you happy to make?",
+            "kind": "label"
+          },
+          {
+            "text": "Talking to camera, voiceover with b-roll, text on screen over a clip, carousels, photos…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Your stories",
+        "items": [
+          {
+            "text": "Feeds story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "What does a normal day or week in your business look like? What could you show on Stories?",
+            "kind": "label"
+          },
+          {
+            "text": "How do you like showing up on Stories?",
+            "kind": "label"
+          },
+          {
+            "text": "Are you happy to use polls, question boxes and quizzes?",
+            "kind": "label"
+          },
+          {
+            "text": "When someone is ready to buy, what do you want them to do?",
+            "kind": "label"
+          },
+          {
+            "text": "DM you a keyword, book a call, click a link…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Anything else we should know before we start?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "Access checklist",
+        "items": [
+          {
+            "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
+            "kind": "description"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "Your goals",
-    "items": [
-     {
-      "text": "Goal 1",
-      "kind": "label"
-     },
-     {
-      "text": "Your first key goal for this programme",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Goal 2",
-      "kind": "label"
-     },
-     {
-      "text": "Your second goal",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Goal 3",
-      "kind": "label"
-     },
-     {
-      "text": "Your third goal",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What does success look like in 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "Paint the picture · what has changed in your business and your life?",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "onboarding-consulting",
+    "name": "Onboarding (Consulting)",
+    "desc": "Consulting clients fill this in when they start",
+    "groups": [
+      {
+        "title": "Contact details",
+        "items": [
+          {
+            "text": "Your admin profile. Feeds the client dashboard and call scheduling.",
+            "kind": "description"
+          },
+          {
+            "text": "Full name",
+            "kind": "label"
+          },
+          {
+            "text": "As on your ID",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Preferred name",
+            "kind": "label"
+          },
+          {
+            "text": "What should we call you?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Business name (trading name)",
+            "kind": "label"
+          },
+          {
+            "text": "Legal entity name and ABN",
+            "kind": "label"
+          },
+          {
+            "text": "If outside Australia, your company registration number",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Your role in the business",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Owner, Co-founder, Director",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Mobile number",
+            "kind": "label"
+          },
+          {
+            "text": "Include country code",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Timezone and city",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. AEST · Brisbane",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Website URL",
+            "kind": "label"
+          },
+          {
+            "text": "Instagram handle",
+            "kind": "label"
+          },
+          {
+            "text": "@yourhandle",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Business address",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Postal address",
+            "kind": "label"
+          },
+          {
+            "text": "Birthday",
+            "kind": "label"
+          },
+          {
+            "text": "DD/MM/YYYY",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Favourite coffee or drink order",
+            "kind": "label"
+          },
+          {
+            "text": "A few things you love outside of work",
+            "kind": "label"
+          },
+          {
+            "text": "Hobbies, books, places, brands…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Team and decision making",
+        "items": [
+          {
+            "text": "Is anyone else involved in decisions about your business or marketing?",
+            "kind": "label"
+          },
+          {
+            "text": "Name, role and email for each person",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "Working style",
+        "items": [
+          {
+            "text": "What hours and days do you usually work?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Mon–Fri 9am–3pm",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Are there any dates coming up when you'll be unavailable?",
+            "kind": "label"
+          },
+          {
+            "text": "Holidays, launches, events…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "How do you prefer feedback?",
+            "kind": "label"
+          },
+          {
+            "text": "How do you like to receive information?",
+            "kind": "label"
+          },
+          {
+            "text": "What's worked well, or badly, when you've worked with a coach, consultant or agency before?",
+            "kind": "label"
+          },
+          {
+            "text": "Be honest — it helps us show up the right way",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Anything else you'd like us to know about how you work best?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Your business at a glance",
+        "items": [
+          {
+            "text": "Feeds market research and content pillars.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe what your business does in one or two sentences",
+            "kind": "label"
+          },
+          {
+            "text": "What do you do, who for, and how?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How long have you been in business?",
+            "kind": "label"
+          },
+          {
+            "text": "What industry and niche are you in?",
+            "kind": "label"
+          },
+          {
+            "text": "Where are your clients located?",
+            "kind": "label"
+          },
+          {
+            "text": "Is your business online, in person, or both?",
+            "kind": "label"
+          },
+          {
+            "text": "What makes you different from others who do what you do?",
+            "kind": "label"
+          },
+          {
+            "text": "Why did you start this business? What's the story behind it?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Offers and sales",
+        "items": [
+          {
+            "text": "Feeds content pillars, post schedule, and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "List every offer you sell, with the price and format",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which offer do you most want social media to sell?",
+            "kind": "label"
+          },
+          {
+            "text": "What does a client get as a result of working with you? Be as specific as you can.",
+            "kind": "label"
+          },
+          {
+            "text": "How do people currently buy from you?",
+            "kind": "label"
+          },
+          {
+            "text": "Roughly what percentage of your new clients come from social media?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have a free resource, lead magnet or waitlist? Link it.",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "What's your link in bio right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have any launches, promotions, events or price changes planned in the next 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "Include dates where you have them",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Ideal client",
+        "items": [
+          {
+            "text": "Feeds market research, content pillars, hooks and captions.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe your ideal client: age range, gender, location, job or life stage",
+            "kind": "label"
+          },
+          {
+            "text": "What problem are they trying to solve when they find you?",
+            "kind": "label"
+          },
+          {
+            "text": "What have they already tried that didn't work?",
+            "kind": "label"
+          },
+          {
+            "text": "What do they want their life or business to look like after working with you?",
+            "kind": "label"
+          },
+          {
+            "text": "What are the top 3 objections or hesitations they have before buying?",
+            "kind": "label"
+          },
+          {
+            "text": "What questions do people ask you most often? (DMs, sales calls, comments)",
+            "kind": "label"
+          },
+          {
+            "text": "What words or phrases do your clients use to describe their problem?",
+            "kind": "label"
+          },
+          {
+            "text": "Exact words they use, in their voice",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Where else does your audience spend time online?",
+            "kind": "label"
+          },
+          {
+            "text": "Accounts they follow, podcasts, groups…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who is NOT a good fit for your business?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Results and social proof",
+        "items": [
+          {
+            "text": "Feeds content pillars, story outlines, and social proof content.",
+            "kind": "description"
+          },
+          {
+            "text": "Share your best 3–5 client results or testimonials",
+            "kind": "label"
+          },
+          {
+            "text": "Screenshots, before and afters, reviews, exact words they used…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Do you have permission to share client results publicly?",
+            "kind": "label"
+          },
+          {
+            "text": "Any clients who must stay anonymous?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Where do you keep reviews?",
+            "kind": "label"
+          },
+          {
+            "text": "Google, Facebook, saved DMs…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Any awards, qualifications, media features or milestones worth mentioning?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Current social media",
+        "items": [
+          {
+            "text": "Feeds the social media audit and analytics reports.",
+            "kind": "description"
+          },
+          {
+            "text": "List every account you have and its handle",
+            "kind": "label"
+          },
+          {
+            "text": "Instagram: @handle&#10;TikTok: @handle&#10;Facebook: Page name",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which platform is your main focus, and which would you like to grow?",
+            "kind": "label"
+          },
+          {
+            "text": "Roughly how often do you post now?",
+            "kind": "label"
+          },
+          {
+            "text": "Who creates and posts your content now?",
+            "kind": "label"
+          },
+          {
+            "text": "Which posts or videos have performed best for you? Link 3 if you can.",
+            "kind": "label"
+          },
+          {
+            "text": "Which content do you enjoy making most? Which do you dislike?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your biggest frustration with social media right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Have you ever run paid ads? If so, on what and with what results?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Have you worked with a social media manager or agency before? What worked and what didn't?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Social media goals",
+        "items": [
+          {
+            "text": "Feeds strategy and analytics reports.",
+            "kind": "description"
+          },
+          {
+            "text": "What's the number one thing you want social media to do for your business in the next 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "What would success look like at 3 months and at 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "Give numbers if you have them",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How many new clients or sales per month would make this a win?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Brand and voice",
+        "items": [
+          {
+            "text": "Feeds content pillars, captions, and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "Describe your brand personality in 3–5 words",
+            "kind": "label"
+          },
+          {
+            "text": "How do you want people to feel after watching your content?",
+            "kind": "label"
+          },
+          {
+            "text": "Words, phrases or slang you always use — and any you never want used",
+            "kind": "label"
+          },
+          {
+            "text": "Topics you're happy to talk about on camera",
+            "kind": "label"
+          },
+          {
+            "text": "Personal life, family, behind the scenes, opinions…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Topics that are off limits",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Any industry rules on what you can say?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. health claims, AHPRA, financial advice",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Competitors and inspiration",
+        "items": [
+          {
+            "text": "Feeds market research and competitor analysis.",
+            "kind": "description"
+          },
+          {
+            "text": "List 3–5 competitors and their social handles",
+            "kind": "label"
+          },
+          {
+            "text": "Name: @handle",
+            "kind": "placeholder"
+          },
+          {
+            "text": "List 3–5 accounts you admire and what you like about each",
+            "kind": "label"
+          },
+          {
+            "text": "@handle — what you love about them",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Any content style or trend you never want to do?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "Content capacity",
+        "items": [
+          {
+            "text": "Feeds the post schedule and story outlines.",
+            "kind": "description"
+          },
+          {
+            "text": "How much time per week can you realistically spend filming and posting?",
+            "kind": "label"
+          },
+          {
+            "text": "Are you comfortable on camera?",
+            "kind": "label"
+          },
+          {
+            "text": "What equipment do you have?",
+            "kind": "label"
+          },
+          {
+            "text": "Phone, tripod, mic, lighting…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Where can you film?",
+            "kind": "label"
+          },
+          {
+            "text": "Home, studio, office, outdoors…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Do you edit your own videos?",
+            "kind": "label"
+          },
+          {
+            "text": "Existing photos or videos bank? Link it.",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "5 feed posts and 5 Stories a week — how realistic is that right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Captions add-on ($99/week) — or will you write your own?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you prefer to batch film, or film as you go?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Vision and goals",
+        "items": [
+          {
+            "text": "Feeds the 90-day roadmap.",
+            "kind": "description"
+          },
+          {
+            "text": "Where do you want the business to be in 12 months?",
+            "kind": "label"
+          },
+          {
+            "text": "Revenue, clients, team, hours you work",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What does success look like by the end of our first 90 days together?",
+            "kind": "label"
+          },
+          {
+            "text": "What would make this partnership a clear win for you at 6 months?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your personal goal behind the business?",
+            "kind": "label"
+          },
+          {
+            "text": "Time freedom, income, impact, an exit…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How many hours a week do you work now, and how many would you like to work?",
+            "kind": "label"
+          },
+          {
+            "text": "What's the one thing that, if fixed, would change everything?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Where you are now",
+        "items": [
+          {
+            "text": "Feeds the business audit.",
+            "kind": "description"
+          },
+          {
+            "text": "What's your biggest bottleneck right now?",
+            "kind": "label"
+          },
+          {
+            "text": "What feels messy, manual or stressful every week?",
+            "kind": "label"
+          },
+          {
+            "text": "What have you already tried to fix this? What happened?",
+            "kind": "label"
+          },
+          {
+            "text": "Courses, hiring, coaches, software — what worked and what didn't",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What parts of the business only work because you personally do them?",
+            "kind": "label"
+          },
+          {
+            "text": "If you stepped away for 2 weeks, what would break first?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Numbers",
+        "items": [
+          {
+            "text": "Feeds the business audit and Business Health Check scorecard. Ballpark is completely fine.",
+            "kind": "description"
+          },
+          {
+            "text": "Average monthly revenue over the last 6 months",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. $12,000/month",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Revenue over the last 12 months",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. $130,000",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Revenue split by offer (roughly, as percentages)",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 60% coaching, 30% courses, 10% products",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Monthly business expenses, roughly (team, software, ads)",
+            "kind": "label"
+          },
+          {
+            "text": "Do you know your profit margin? If so, what is it?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "How many active clients or customers do you have right now?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your capacity? (how many clients you can serve at once without burning out)",
+            "kind": "label"
+          },
+          {
+            "text": "Do you track your numbers anywhere?",
+            "kind": "label"
+          },
+          {
+            "text": "Spreadsheet, Xero, Stripe dashboard, CRM…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which numbers do you check every week, if any?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Acquire: getting new clients",
+        "items": [
+          {
+            "text": "Feeds the business audit and 90-day roadmap.",
+            "kind": "description"
+          },
+          {
+            "text": "Where do new clients come from? Rank your top sources.",
+            "kind": "label"
+          },
+          {
+            "text": "Referrals, Instagram, Google, ads, networking, partnerships…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Roughly how many enquiries or leads do you get per month?",
+            "kind": "label"
+          },
+          {
+            "text": "What happens from first enquiry to paid client? Walk us through every step.",
+            "kind": "label"
+          },
+          {
+            "text": "Do you do sales calls or consults? How many per month, and how many convert?",
+            "kind": "label"
+          },
+          {
+            "text": "How quickly do you usually reply to a new enquiry?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your most common reason people don't buy?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you follow up with leads who don't buy? How?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Do you have an email list? How many subscribers, and how often do you email?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you run paid ads? Monthly spend and results?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have referral partners or a referral program?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Retain: keeping clients",
+        "items": [
+          {
+            "text": "Feeds the business audit and 90-day roadmap.",
+            "kind": "description"
+          },
+          {
+            "text": "Walk us through what happens after someone pays, from onboarding to their last day.",
+            "kind": "label"
+          },
+          {
+            "text": "How do you deliver your service?",
+            "kind": "label"
+          },
+          {
+            "text": "Calls, app, in person, group, done for you…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "On average, how long does a client stay with you?",
+            "kind": "label"
+          },
+          {
+            "text": "What percentage of clients renew, rebook or buy again?",
+            "kind": "label"
+          },
+          {
+            "text": "Why do clients usually leave?",
+            "kind": "label"
+          },
+          {
+            "text": "How do you collect feedback and testimonials?",
+            "kind": "label"
+          },
+          {
+            "text": "What do clients love most about working with you?",
+            "kind": "label"
+          },
+          {
+            "text": "What do clients complain about, or what do you get the same questions about?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have an offer for clients who finish?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Next program, maintenance, upsell…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Scale: team, systems and tools",
+        "items": [
+          {
+            "text": "Feeds the business audit and 90-day roadmap.",
+            "kind": "description"
+          },
+          {
+            "text": "Who's on your team? List each person, their role, hours, and whether they're employed or contracted.",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Sarah — VA — 10hrs/week — contractor",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What roles are you planning to hire in the next 12 months?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Which tasks would you hand off first if you could?",
+            "kind": "label"
+          },
+          {
+            "text": "Do you have SOPs or written processes? Where are they kept?",
+            "kind": "label"
+          },
+          {
+            "text": "List the software and tools you use, and what for.",
+            "kind": "label"
+          },
+          {
+            "text": "CRM, booking, email, payments, project management, accounting, AI tools…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Which tools do you pay for but barely use?",
+            "kind": "label"
+          },
+          {
+            "text": "Which tasks are you doing manually that you suspect could be automated?",
+            "kind": "label"
+          },
+          {
+            "text": "How do you and your team communicate and track work?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "You as the founder",
+        "items": [
+          {
+            "text": "Feeds the 90-day roadmap and weekly calls.",
+            "kind": "description"
+          },
+          {
+            "text": "What does a typical week look like for you? Break it down roughly by task.",
+            "kind": "label"
+          },
+          {
+            "text": "What parts of the business energise you? What drains you?",
+            "kind": "label"
+          },
+          {
+            "text": "What's your biggest strength as a business owner?",
+            "kind": "label"
+          },
+          {
+            "text": "Where do you most need support or accountability?",
+            "kind": "label"
+          },
+          {
+            "text": "Is there anything coming up personally in the next 6 months that might affect your capacity?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          }
+        ]
+      },
+      {
+        "title": "How you want me to show up",
+        "items": [
+          {
+            "text": "Feeds weekly calls and how Jess coaches and supports you.",
+            "kind": "description"
+          },
+          {
+            "text": "How do you want me to show up for you?",
+            "kind": "label"
+          },
+          {
+            "text": "When you're off track or haven't done what you said you would, what actually works for you?",
+            "kind": "label"
+          },
+          {
+            "text": "Call it out, ask questions, remind you of your why, give you space…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How do you make big decisions?",
+            "kind": "label"
+          },
+          {
+            "text": "How much risk are you comfortable taking with money, time and your brand?",
+            "kind": "label"
+          },
+          {
+            "text": "When I disagree with you, how do you want me to say it?",
+            "kind": "label"
+          },
+          {
+            "text": "What does a stressful week look like for you, and what helps you get back on track?",
+            "kind": "label"
+          },
+          {
+            "text": "Who else do you go to for advice?",
+            "kind": "label"
+          },
+          {
+            "text": "Partner, accountant, mentor, other coaches…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Does anyone else have a say in big decisions?",
+            "kind": "label"
+          },
+          {
+            "text": "What are your non-negotiables?",
+            "kind": "label"
+          },
+          {
+            "text": "Values, family time, hours you'll work, things you'll never do in your business",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How much are you willing to reinvest in the business right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Tools, hires, ads",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How do you like to celebrate wins?",
+            "kind": "label"
+          },
+          {
+            "text": "If you go quiet on me, what should I do?",
+            "kind": "label"
+          },
+          {
+            "text": "Chase you, check in gently, give you a week…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Working together",
+        "items": [
+          {
+            "text": "What's the first thing you want to tackle together?",
+            "kind": "label"
+          },
+          {
+            "text": "Is there anything you don't want us to change or touch?",
+            "kind": "label"
+          },
+          {
+            "text": "optional",
+            "kind": "hint"
+          },
+          {
+            "text": "Anything else we should know before kickoff?",
+            "kind": "label"
+          }
+        ]
+      },
+      {
+        "title": "Access checklist",
+        "items": [
+          {
+            "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
+            "kind": "description"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "Content",
-    "items": [
-     {
-      "text": "A personal story that shaped how you do business",
-      "kind": "label"
-     },
-     {
-      "text": "Share a moment, experience or turning point that defines your approach",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What do your clients say about working with you?",
-      "kind": "label"
-     },
-     {
-      "text": "Share feedback, testimonials or recurring themes",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What do you believe about your industry that most people disagree with?",
-      "kind": "label"
-     },
-     {
-      "text": "Your contrarian take · be bold and specific",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What does your daily routine look like?",
-      "kind": "label"
-     },
-     {
-      "text": "Morning to evening · what does a typical day look like?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What are you most proud of in your business?",
-      "kind": "label"
-     },
-     {
-      "text": "Achievements, milestones, moments that matter",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "intake",
+    "name": "Business intake",
+    "desc": "Business questionnaire before the first call",
+    "groups": [
+      {
+        "title": "Your Business",
+        "items": [
+          {
+            "text": "Describe your business in 2–3 sentences",
+            "kind": "label"
+          },
+          {
+            "text": "What do you do, who for, and how?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Products and services",
+            "kind": "label"
+          },
+          {
+            "text": "List your main offerings and price points",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who is your target audience?",
+            "kind": "label"
+          },
+          {
+            "text": "Be specific · demographics, psychographics, pain points",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Price points",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. $500 workshop, $2,500/month retainer…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Revenue model",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. project-based, retainer, product sales, membership…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Revenue & Goals",
+        "items": [
+          {
+            "text": "Current monthly revenue (approx)",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. $5,000/month",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Revenue goal by end of programme",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. $20,000/month consistently",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What's your biggest revenue challenge right now?",
+            "kind": "label"
+          },
+          {
+            "text": "Be honest · what's the real sticking point?",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Marketing & Content",
+        "items": [
+          {
+            "text": "Current marketing channels",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Instagram, email, referrals, podcast…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How often do you post content?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 3x/week on Instagram, weekly newsletter",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What content performs best for you?",
+            "kind": "label"
+          },
+          {
+            "text": "What gets the most engagement, enquiries, or sales?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What's your biggest content challenge?",
+            "kind": "label"
+          },
+          {
+            "text": "Consistency? Ideas? Conversion? Time?",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Brand & Positioning",
+        "items": [
+          {
+            "text": "How would you describe your brand voice?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. warm and direct, educational but fun, premium and calm…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What makes you different from competitors?",
+            "kind": "label"
+          },
+          {
+            "text": "Your unique value proposition",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who are your main competitors?",
+            "kind": "label"
+          },
+          {
+            "text": "Businesses or people you consider alternatives to you",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "About You",
+        "items": [
+          {
+            "text": "Your biggest strengths as a founder",
+            "kind": "label"
+          },
+          {
+            "text": "What do you do better than most?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Areas you find challenging",
+            "kind": "label"
+          },
+          {
+            "text": "What drains you or holds you back?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How do you work best?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. deep work mornings, need accountability, thrive with structure…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What's your biggest fear in this programme?",
+            "kind": "label"
+          },
+          {
+            "text": "Be honest · what would make this feel like a failure?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What motivates you most?",
+            "kind": "label"
+          },
+          {
+            "text": "What gets you out of bed and doing the work?",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What kind of support do you need most?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. accountability, strategy, emotional support, accountability, clarity…",
+            "kind": "placeholder"
+          }
+        ]
+      },
+      {
+        "title": "Programme Goals",
+        "items": [
+          {
+            "text": "Goal 1 · most important outcome",
+            "kind": "label"
+          },
+          {
+            "text": "The single most important thing you want to achieve",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Goal 2",
+            "kind": "label"
+          },
+          {
+            "text": "Second priority outcome",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Goal 3",
+            "kind": "label"
+          },
+          {
+            "text": "Third priority outcome",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What does success look like at the end?",
+            "kind": "label"
+          },
+          {
+            "text": "Paint the picture · what's different in your life and business?",
+            "kind": "placeholder"
+          }
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "weekly-consulting",
-  "name": "Weekly check-in (Consulting)",
-  "desc": "Sent to Consulting clients every week",
-  "groups": [
-   {
-    "title": "Revenue and sales",
-    "items": [
-     {
-      "text": "Total revenue last week ($)",
-      "kind": "label"
-     },
-     {
-      "text": "New enquiries or leads",
-      "kind": "label"
-     },
-     {
-      "text": "Sales calls booked",
-      "kind": "label"
-     },
-     {
-      "text": "Sales calls that converted",
-      "kind": "label"
-     },
-     {
-      "text": "Current active clients",
-      "kind": "label"
-     },
-     {
-      "text": "New clients signed, and the value of each",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 1 client · $1,500/month · 3-month minimum",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Cancellations or pauses, and the reason for each",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 1 pause — client had a family emergency",
-      "kind": "placeholder"
-     }
+  },
+  {
+    "slug": "social-intake",
+    "name": "Social intake",
+    "desc": "Social media questionnaire",
+    "groups": [
+      {
+        "title": "Questions",
+        "items": [
+          {
+            "text": "What is your primary social media platform?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Instagram, TikTok, LinkedIn…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Current follower count (approximate)",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 2,400 on Instagram",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What is your main goal for social media?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Build brand awareness, attract coaching clients, grow community…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Who is your target audience?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Women aged 28–42 who want to lose weight after having children…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What content has performed best for you so far?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Before and afters, behind the scenes, educational reels…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "What are your biggest challenges with content?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Consistency, knowing what to post, filming confidence…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How would you describe your brand voice?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Warm, motivating and direct. I swear occasionally but keep it real…",
+            "kind": "placeholder"
+          },
+          {
+            "text": "Are there any accounts you admire or want to emulate?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. @username1, @username2: I love their mix of education and personality",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How often do you currently post?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. 2–3 times per week on the grid, rarely stories",
+            "kind": "placeholder"
+          },
+          {
+            "text": "How much time can you realistically spend on content each week?",
+            "kind": "label"
+          },
+          {
+            "text": "e.g. Around 3–4 hours, mostly on weekends",
+            "kind": "placeholder"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "title": "Content and visibility",
-    "items": [
-     {
-      "text": "Feed posts published this week",
-      "kind": "label"
-     },
-     {
-      "text": "Days you posted Stories (0–7)",
-      "kind": "label"
-     },
-     {
-      "text": "DMs or enquiries from social",
-      "kind": "label"
-     },
-     {
-      "text": "Follower change this week",
-      "kind": "label"
-     },
-     {
-      "text": "Best performing post this week",
-      "kind": "label"
-     },
-     {
-      "text": "Link it, and say whether it was reach, saves, or enquiries",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Operations and energy",
-    "items": [
-     {
-      "text": "Hours on client delivery",
-      "kind": "label"
-     },
-     {
-      "text": "Hours on admin, content and sales",
-      "kind": "label"
-     },
-     {
-      "text": "Biggest win last week",
-      "kind": "label"
-     },
-     {
-      "text": "Something you're proud of, big or small",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Biggest block or friction point last week",
-      "kind": "label"
-     },
-     {
-      "text": "What created the most friction?",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Roadmap and call",
-    "items": [
-     {
-      "text": "Which tasks from last week's call did you finish?",
-      "kind": "label"
-     },
-     {
-      "text": "Done, partly done, not started — be honest",
-      "kind": "placeholder"
-     },
-     {
-      "text": "If something didn't get done, what got in the way?",
-      "kind": "label"
-     },
-     {
-      "text": "Time, clarity, priority, something came up…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What's the one thing you most want to cover on Tuesday's call?",
-      "kind": "label"
-     },
-     {
-      "text": "The thing you'd be disappointed not to discuss",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Anything coming up this week we should know about?",
-      "kind": "label"
-     },
-     {
-      "text": "Launch, hire, holiday, big client, deadline…",
-      "kind": "placeholder"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "weekly-social",
-  "name": "Weekly check-in (Social)",
-  "desc": "Sent to Social clients every week",
-  "groups": [
-   {
-    "title": "Content this week",
-    "items": [
-     {
-      "text": "Feed posts from your plan posted this week",
-      "kind": "label"
-     },
-     {
-      "text": "Days you posted Stories this week (0–7)",
-      "kind": "label"
-     },
-     {
-      "text": "If you skipped or changed anything from the plan, what and why?",
-      "kind": "label"
-     },
-     {
-      "text": "No time, didn't feel right, filming was hard…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which post or Story did best this week?",
-      "kind": "label"
-     },
-     {
-      "text": "Link it, screenshot it, or describe it — and what made it work",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which post or Story flopped, or felt hard to make?",
-      "kind": "label"
-     },
-     {
-      "text": "What made it difficult?",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Results from social",
-    "items": [
-     {
-      "text": "Follower change this week (use negative for loss)",
-      "kind": "label"
-     },
-     {
-      "text": "DMs or enquiries from social",
-      "kind": "label"
-     },
-     {
-      "text": "Sales calls or bookings from social",
-      "kind": "label"
-     },
-     {
-      "text": "New clients or sales from social",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Next week",
-    "items": [
-     {
-      "text": "Anything happening next week we should know about?",
-      "kind": "label"
-     },
-     {
-      "text": "Launch, event, promo, client win, time away…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Any wins, client results or behind-the-scenes moments from this week we can turn into content?",
-      "kind": "label"
-     },
-     {
-      "text": "Anything good that happened this week — big or small",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Any questions to save for your monthly call?",
-      "kind": "label"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "monthly",
-  "name": "Monthly check-in",
-  "desc": "Monthly check-in form",
-  "groups": [
-   {
-    "title": "Progress",
-    "items": [
-     {
-      "text": "What did you complete from your task list this week?",
-      "kind": "label"
-     },
-     {
-      "text": "Walk me through what you actually finished and shipped…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What did you not complete · and what got in the way?",
-      "kind": "label"
-     },
-     {
-      "text": "Be honest. No judgment here…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Momentum",
-    "items": [
-     {
-      "text": "What has shifted or improved in your business this week?",
-      "kind": "label"
-     },
-     {
-      "text": "Even small wins count. What feels different?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What feels stuck, unclear, or heavy right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Anything creating friction or weighing on you…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Energy",
-    "items": [
-     {
-      "text": "What is that number telling you?",
-      "kind": "label"
-     },
-     {
-      "text": "What's behind that score…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Operations",
-    "items": [
-     {
-      "text": "Where did you feel most like the bottleneck in your business this week?",
-      "kind": "label"
-     },
-     {
-      "text": "Where were you the blocker · for yourself or your team…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Did anything in your client experience feel inconsistent or off?",
-      "kind": "label"
-     },
-     {
-      "text": "Delivery, communication, expectations, onboarding…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Call Prep",
-    "items": [
-     {
-      "text": "What is the one thing you most want to cover on your next call?",
-      "kind": "label"
-     },
-     {
-      "text": "The thing you'd be disappointed not to discuss…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Is there anything I should know before we speak?",
-      "kind": "label"
-     },
-     {
-      "text": "Context, news, or something on your mind…",
-      "kind": "placeholder"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "onboarding-social",
-  "name": "Onboarding (Social)",
-  "desc": "Social clients fill this in when they start",
-  "groups": [
-   {
-    "title": "Contact details",
-    "items": [
-     {
-      "text": "This is your admin profile. It feeds the client dashboard and call scheduling.",
-      "kind": "description"
-     },
-     {
-      "text": "Full name",
-      "kind": "label"
-     },
-     {
-      "text": "As on your ID",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Preferred name",
-      "kind": "label"
-     },
-     {
-      "text": "What should we call you?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Business name (trading name)",
-      "kind": "label"
-     },
-     {
-      "text": "Legal entity name and ABN",
-      "kind": "label"
-     },
-     {
-      "text": "If outside Australia, your company registration number",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Your role in the business",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Owner, Co-founder, Director",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Mobile number",
-      "kind": "label"
-     },
-     {
-      "text": "Include country code",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Timezone and city",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. AEST · Brisbane",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Website URL",
-      "kind": "label"
-     },
-     {
-      "text": "Instagram handle",
-      "kind": "label"
-     },
-     {
-      "text": "@yourhandle",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Business address",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Postal address",
-      "kind": "label"
-     },
-     {
-      "text": "Birthday",
-      "kind": "label"
-     },
-     {
-      "text": "DD/MM/YYYY",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Favourite coffee or drink order",
-      "kind": "label"
-     },
-     {
-      "text": "A few things you love outside of work",
-      "kind": "label"
-     },
-     {
-      "text": "Hobbies, books, places, brands…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Team and decision making",
-    "items": [
-     {
-      "text": "Is anyone else involved in decisions about your business or marketing?",
-      "kind": "label"
-     },
-     {
-      "text": "Name, role and email for each person",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "Working style",
-    "items": [
-     {
-      "text": "What hours and days do you usually work?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Mon–Fri 9am–3pm",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Are there any dates coming up when you'll be unavailable?",
-      "kind": "label"
-     },
-     {
-      "text": "Holidays, launches, events…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "How do you prefer feedback?",
-      "kind": "label"
-     },
-     {
-      "text": "How do you like to receive information?",
-      "kind": "label"
-     },
-     {
-      "text": "What's worked well, or badly, when you've worked with a coach, consultant or agency before?",
-      "kind": "label"
-     },
-     {
-      "text": "Be honest — it helps us show up the right way",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Anything else you'd like us to know about how you work best?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Your business at a glance",
-    "items": [
-     {
-      "text": "Feeds market research and content pillars.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe what your business does in one or two sentences, as you'd say it to a stranger",
-      "kind": "label"
-     },
-     {
-      "text": "What do you do, who for, and how?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How long have you been in business?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 3 years",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What industry and niche are you in?",
-      "kind": "label"
-     },
-     {
-      "text": "Where are your clients located?",
-      "kind": "label"
-     },
-     {
-      "text": "Is your business online, in person, or both?",
-      "kind": "label"
-     },
-     {
-      "text": "What makes you different from others who do what you do?",
-      "kind": "label"
-     },
-     {
-      "text": "Your real point of difference",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Why did you start this business? What's the story behind it?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Offers and sales",
-    "items": [
-     {
-      "text": "Feeds content pillars, post schedule, and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "List every offer you sell, with the price and format",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person&#10;Monthly membership — $97/month",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which offer do you most want social media to sell?",
-      "kind": "label"
-     },
-     {
-      "text": "What does a client get as a result of working with you? Be as specific as you can.",
-      "kind": "label"
-     },
-     {
-      "text": "How do people currently buy from you?",
-      "kind": "label"
-     },
-     {
-      "text": "Roughly what percentage of your new clients come from social media?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. About 60%",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Do you have a free resource, lead magnet or waitlist? Link it.",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "What's your link in bio right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have any launches, promotions, events or price changes planned in the next 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "Include dates where you have them",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Your ideal client",
-    "items": [
-     {
-      "text": "Feeds market research, content pillars, hooks and captions.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe your ideal client: age range, gender, location, job or life stage",
-      "kind": "label"
-     },
-     {
-      "text": "What problem are they trying to solve when they find you?",
-      "kind": "label"
-     },
-     {
-      "text": "What have they already tried that didn't work?",
-      "kind": "label"
-     },
-     {
-      "text": "What do they want their life or business to look like after working with you?",
-      "kind": "label"
-     },
-     {
-      "text": "What are the top 3 objections or hesitations they have before buying?",
-      "kind": "label"
-     },
-     {
-      "text": "What questions do people ask you most often? (DMs, sales calls, comments)",
-      "kind": "label"
-     },
-     {
-      "text": "What words or phrases do your clients use to describe their problem? Quote them if you can.",
-      "kind": "label"
-     },
-     {
-      "text": "Exact words they use, in their voice",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Where else do they spend time online?",
-      "kind": "label"
-     },
-     {
-      "text": "Accounts they follow, podcasts, groups…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who is NOT a good fit for your business?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Results and social proof",
-    "items": [
-     {
-      "text": "Feeds content pillars, story outlines, and social proof content.",
-      "kind": "description"
-     },
-     {
-      "text": "Share your best 3–5 client results or testimonials",
-      "kind": "label"
-     },
-     {
-      "text": "Screenshots, before and afters, reviews, exact words they used…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Do you have permission to share client results publicly?",
-      "kind": "label"
-     },
-     {
-      "text": "Any clients who must stay anonymous?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Where do you keep reviews?",
-      "kind": "label"
-     },
-     {
-      "text": "Google, Facebook, saved DMs…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Any awards, qualifications, media features or milestones worth mentioning?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Current social media",
-    "items": [
-     {
-      "text": "Feeds the social media audit and analytics reports.",
-      "kind": "description"
-     },
-     {
-      "text": "List every account you have and its handle",
-      "kind": "label"
-     },
-     {
-      "text": "Instagram: @handle&#10;TikTok: @handle&#10;Facebook: Page name&#10;LinkedIn: URL",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which platform is your main focus, and which would you like to grow?",
-      "kind": "label"
-     },
-     {
-      "text": "Roughly how often do you post now?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 3 feed posts/week, rarely stories",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who creates and posts your content now?",
-      "kind": "label"
-     },
-     {
-      "text": "Which posts or videos have performed best for you? Link 3 if you can.",
-      "kind": "label"
-     },
-     {
-      "text": "Links or descriptions of your best content",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which content do you enjoy making most? Which do you dislike?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your biggest frustration with social media right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Have you ever run paid ads? If so, on what platform and with what results?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Have you worked with a social media manager or agency before? What worked and what didn't?",
-      "kind": "label"
-     },
-     {
-      "text": "Have you ever bought followers or likes, or used engagement pods?",
-      "kind": "label"
-     },
-     {
-      "text": "If yes, please explain",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Goals",
-    "items": [
-     {
-      "text": "Feeds strategy and analytics reports.",
-      "kind": "description"
-     },
-     {
-      "text": "What's the number one thing you want social media to do for your business in the next 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. more enquiries, sales, brand awareness, community, authority",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What would success look like at 3 months and at 6 months? Give numbers if you have them.",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 500 new followers, 5 enquiries/week, 2 new clients/month…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How many new clients or sales per month would make this a win for you?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Brand and voice",
-    "items": [
-     {
-      "text": "Feeds content pillars, captions, and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe your brand personality in 3–5 words",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Warm, direct, real, premium, fun",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How do you want people to feel after watching your content?",
-      "kind": "label"
-     },
-     {
-      "text": "Are there words, phrases or slang you always use? Any you never want used?",
-      "kind": "label"
-     },
-     {
-      "text": "Topics you're happy to talk about on camera",
-      "kind": "label"
-     },
-     {
-      "text": "Personal life, family, behind the scenes, opinions…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Topics that are off limits",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Do you have brand colours, fonts and a logo?",
-      "kind": "label"
-     },
-     {
-      "text": "If yes, we'll ask for files in the asset checklist",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Are there any industry rules on what you can say?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. health claims, financial advice, AHPRA advertising rules",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Competitors and inspiration",
-    "items": [
-     {
-      "text": "Feeds market research and competitor analysis.",
-      "kind": "description"
-     },
-     {
-      "text": "List 3–5 competitors and their social handles",
-      "kind": "label"
-     },
-     {
-      "text": "Name: @handle",
-      "kind": "placeholder"
-     },
-     {
-      "text": "List 3–5 accounts you admire (in or outside your industry) and what you like about each",
-      "kind": "label"
-     },
-     {
-      "text": "@handle — what you love about them",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Is there any content style or trend you never want to do?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "Content capacity",
-    "items": [
-     {
-      "text": "Feeds the post schedule and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "How much time per week can you realistically spend filming and posting?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. About 3 hours, mostly Sunday afternoons",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Are you comfortable on camera?",
-      "kind": "label"
-     },
-     {
-      "text": "What equipment do you have?",
-      "kind": "label"
-     },
-     {
-      "text": "Phone, tripod, mic, lighting, ring light…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Where can you film?",
-      "kind": "label"
-     },
-     {
-      "text": "Home, studio, office, clinic, outdoors…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Do you edit your own videos?",
-      "kind": "label"
-     },
-     {
-      "text": "Which editing app do you use?",
-      "kind": "label"
-     },
-     {
-      "text": "CapCut, Edits, Instagram, other…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Do you have a bank of existing photos or videos we can plan around? Link it.",
-      "kind": "label"
-     },
-     {
-      "text": "Your plan will have around 5 feed posts and 5 Stories a week. How realistic does that feel right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Would you like the captions add-on ($99/week), or will you write your own?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you prefer to batch film on one day, or film as you go during the week?",
-      "kind": "label"
-     },
-     {
-      "text": "Which formats are you happy to make?",
-      "kind": "label"
-     },
-     {
-      "text": "Talking to camera, voiceover with b-roll, text on screen over a clip, carousels, photos…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Your stories",
-    "items": [
-     {
-      "text": "Feeds story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "What does a normal day or week in your business look like? What could you show on Stories?",
-      "kind": "label"
-     },
-     {
-      "text": "How do you like showing up on Stories?",
-      "kind": "label"
-     },
-     {
-      "text": "Are you happy to use polls, question boxes and quizzes?",
-      "kind": "label"
-     },
-     {
-      "text": "When someone is ready to buy, what do you want them to do?",
-      "kind": "label"
-     },
-     {
-      "text": "DM you a keyword, book a call, click a link…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Anything else we should know before we start?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "Access checklist",
-    "items": [
-     {
-      "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
-      "kind": "description"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "onboarding-consulting",
-  "name": "Onboarding (Consulting)",
-  "desc": "Consulting clients fill this in when they start",
-  "groups": [
-   {
-    "title": "Contact details",
-    "items": [
-     {
-      "text": "Your admin profile. Feeds the client dashboard and call scheduling.",
-      "kind": "description"
-     },
-     {
-      "text": "Full name",
-      "kind": "label"
-     },
-     {
-      "text": "As on your ID",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Preferred name",
-      "kind": "label"
-     },
-     {
-      "text": "What should we call you?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Business name (trading name)",
-      "kind": "label"
-     },
-     {
-      "text": "Legal entity name and ABN",
-      "kind": "label"
-     },
-     {
-      "text": "If outside Australia, your company registration number",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Your role in the business",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Owner, Co-founder, Director",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Mobile number",
-      "kind": "label"
-     },
-     {
-      "text": "Include country code",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Timezone and city",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. AEST · Brisbane",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Website URL",
-      "kind": "label"
-     },
-     {
-      "text": "Instagram handle",
-      "kind": "label"
-     },
-     {
-      "text": "@yourhandle",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Business address",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Postal address",
-      "kind": "label"
-     },
-     {
-      "text": "Birthday",
-      "kind": "label"
-     },
-     {
-      "text": "DD/MM/YYYY",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Favourite coffee or drink order",
-      "kind": "label"
-     },
-     {
-      "text": "A few things you love outside of work",
-      "kind": "label"
-     },
-     {
-      "text": "Hobbies, books, places, brands…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Team and decision making",
-    "items": [
-     {
-      "text": "Is anyone else involved in decisions about your business or marketing?",
-      "kind": "label"
-     },
-     {
-      "text": "Name, role and email for each person",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "Working style",
-    "items": [
-     {
-      "text": "What hours and days do you usually work?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Mon–Fri 9am–3pm",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Are there any dates coming up when you'll be unavailable?",
-      "kind": "label"
-     },
-     {
-      "text": "Holidays, launches, events…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "How do you prefer feedback?",
-      "kind": "label"
-     },
-     {
-      "text": "How do you like to receive information?",
-      "kind": "label"
-     },
-     {
-      "text": "What's worked well, or badly, when you've worked with a coach, consultant or agency before?",
-      "kind": "label"
-     },
-     {
-      "text": "Be honest — it helps us show up the right way",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Anything else you'd like us to know about how you work best?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Your business at a glance",
-    "items": [
-     {
-      "text": "Feeds market research and content pillars.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe what your business does in one or two sentences",
-      "kind": "label"
-     },
-     {
-      "text": "What do you do, who for, and how?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How long have you been in business?",
-      "kind": "label"
-     },
-     {
-      "text": "What industry and niche are you in?",
-      "kind": "label"
-     },
-     {
-      "text": "Where are your clients located?",
-      "kind": "label"
-     },
-     {
-      "text": "Is your business online, in person, or both?",
-      "kind": "label"
-     },
-     {
-      "text": "What makes you different from others who do what you do?",
-      "kind": "label"
-     },
-     {
-      "text": "Why did you start this business? What's the story behind it?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Offers and sales",
-    "items": [
-     {
-      "text": "Feeds content pillars, post schedule, and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "List every offer you sell, with the price and format",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which offer do you most want social media to sell?",
-      "kind": "label"
-     },
-     {
-      "text": "What does a client get as a result of working with you? Be as specific as you can.",
-      "kind": "label"
-     },
-     {
-      "text": "How do people currently buy from you?",
-      "kind": "label"
-     },
-     {
-      "text": "Roughly what percentage of your new clients come from social media?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have a free resource, lead magnet or waitlist? Link it.",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "What's your link in bio right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have any launches, promotions, events or price changes planned in the next 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "Include dates where you have them",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Ideal client",
-    "items": [
-     {
-      "text": "Feeds market research, content pillars, hooks and captions.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe your ideal client: age range, gender, location, job or life stage",
-      "kind": "label"
-     },
-     {
-      "text": "What problem are they trying to solve when they find you?",
-      "kind": "label"
-     },
-     {
-      "text": "What have they already tried that didn't work?",
-      "kind": "label"
-     },
-     {
-      "text": "What do they want their life or business to look like after working with you?",
-      "kind": "label"
-     },
-     {
-      "text": "What are the top 3 objections or hesitations they have before buying?",
-      "kind": "label"
-     },
-     {
-      "text": "What questions do people ask you most often? (DMs, sales calls, comments)",
-      "kind": "label"
-     },
-     {
-      "text": "What words or phrases do your clients use to describe their problem?",
-      "kind": "label"
-     },
-     {
-      "text": "Exact words they use, in their voice",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Where else does your audience spend time online?",
-      "kind": "label"
-     },
-     {
-      "text": "Accounts they follow, podcasts, groups…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who is NOT a good fit for your business?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Results and social proof",
-    "items": [
-     {
-      "text": "Feeds content pillars, story outlines, and social proof content.",
-      "kind": "description"
-     },
-     {
-      "text": "Share your best 3–5 client results or testimonials",
-      "kind": "label"
-     },
-     {
-      "text": "Screenshots, before and afters, reviews, exact words they used…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Do you have permission to share client results publicly?",
-      "kind": "label"
-     },
-     {
-      "text": "Any clients who must stay anonymous?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Where do you keep reviews?",
-      "kind": "label"
-     },
-     {
-      "text": "Google, Facebook, saved DMs…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Any awards, qualifications, media features or milestones worth mentioning?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Current social media",
-    "items": [
-     {
-      "text": "Feeds the social media audit and analytics reports.",
-      "kind": "description"
-     },
-     {
-      "text": "List every account you have and its handle",
-      "kind": "label"
-     },
-     {
-      "text": "Instagram: @handle&#10;TikTok: @handle&#10;Facebook: Page name",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which platform is your main focus, and which would you like to grow?",
-      "kind": "label"
-     },
-     {
-      "text": "Roughly how often do you post now?",
-      "kind": "label"
-     },
-     {
-      "text": "Who creates and posts your content now?",
-      "kind": "label"
-     },
-     {
-      "text": "Which posts or videos have performed best for you? Link 3 if you can.",
-      "kind": "label"
-     },
-     {
-      "text": "Which content do you enjoy making most? Which do you dislike?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your biggest frustration with social media right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Have you ever run paid ads? If so, on what and with what results?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Have you worked with a social media manager or agency before? What worked and what didn't?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Social media goals",
-    "items": [
-     {
-      "text": "Feeds strategy and analytics reports.",
-      "kind": "description"
-     },
-     {
-      "text": "What's the number one thing you want social media to do for your business in the next 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "What would success look like at 3 months and at 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "Give numbers if you have them",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How many new clients or sales per month would make this a win?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Brand and voice",
-    "items": [
-     {
-      "text": "Feeds content pillars, captions, and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "Describe your brand personality in 3–5 words",
-      "kind": "label"
-     },
-     {
-      "text": "How do you want people to feel after watching your content?",
-      "kind": "label"
-     },
-     {
-      "text": "Words, phrases or slang you always use — and any you never want used",
-      "kind": "label"
-     },
-     {
-      "text": "Topics you're happy to talk about on camera",
-      "kind": "label"
-     },
-     {
-      "text": "Personal life, family, behind the scenes, opinions…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Topics that are off limits",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Any industry rules on what you can say?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. health claims, AHPRA, financial advice",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Competitors and inspiration",
-    "items": [
-     {
-      "text": "Feeds market research and competitor analysis.",
-      "kind": "description"
-     },
-     {
-      "text": "List 3–5 competitors and their social handles",
-      "kind": "label"
-     },
-     {
-      "text": "Name: @handle",
-      "kind": "placeholder"
-     },
-     {
-      "text": "List 3–5 accounts you admire and what you like about each",
-      "kind": "label"
-     },
-     {
-      "text": "@handle — what you love about them",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Any content style or trend you never want to do?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "Content capacity",
-    "items": [
-     {
-      "text": "Feeds the post schedule and story outlines.",
-      "kind": "description"
-     },
-     {
-      "text": "How much time per week can you realistically spend filming and posting?",
-      "kind": "label"
-     },
-     {
-      "text": "Are you comfortable on camera?",
-      "kind": "label"
-     },
-     {
-      "text": "What equipment do you have?",
-      "kind": "label"
-     },
-     {
-      "text": "Phone, tripod, mic, lighting…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Where can you film?",
-      "kind": "label"
-     },
-     {
-      "text": "Home, studio, office, outdoors…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Do you edit your own videos?",
-      "kind": "label"
-     },
-     {
-      "text": "Existing photos or videos bank? Link it.",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "5 feed posts and 5 Stories a week — how realistic is that right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Captions add-on ($99/week) — or will you write your own?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you prefer to batch film, or film as you go?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Vision and goals",
-    "items": [
-     {
-      "text": "Feeds the 90-day roadmap.",
-      "kind": "description"
-     },
-     {
-      "text": "Where do you want the business to be in 12 months?",
-      "kind": "label"
-     },
-     {
-      "text": "Revenue, clients, team, hours you work",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What does success look like by the end of our first 90 days together?",
-      "kind": "label"
-     },
-     {
-      "text": "What would make this partnership a clear win for you at 6 months?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your personal goal behind the business?",
-      "kind": "label"
-     },
-     {
-      "text": "Time freedom, income, impact, an exit…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How many hours a week do you work now, and how many would you like to work?",
-      "kind": "label"
-     },
-     {
-      "text": "What's the one thing that, if fixed, would change everything?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Where you are now",
-    "items": [
-     {
-      "text": "Feeds the business audit.",
-      "kind": "description"
-     },
-     {
-      "text": "What's your biggest bottleneck right now?",
-      "kind": "label"
-     },
-     {
-      "text": "What feels messy, manual or stressful every week?",
-      "kind": "label"
-     },
-     {
-      "text": "What have you already tried to fix this? What happened?",
-      "kind": "label"
-     },
-     {
-      "text": "Courses, hiring, coaches, software — what worked and what didn't",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What parts of the business only work because you personally do them?",
-      "kind": "label"
-     },
-     {
-      "text": "If you stepped away for 2 weeks, what would break first?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Numbers",
-    "items": [
-     {
-      "text": "Feeds the business audit and Business Health Check scorecard. Ballpark is completely fine.",
-      "kind": "description"
-     },
-     {
-      "text": "Average monthly revenue over the last 6 months",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $12,000/month",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Revenue over the last 12 months",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $130,000",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Revenue split by offer (roughly, as percentages)",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 60% coaching, 30% courses, 10% products",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Monthly business expenses, roughly (team, software, ads)",
-      "kind": "label"
-     },
-     {
-      "text": "Do you know your profit margin? If so, what is it?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "How many active clients or customers do you have right now?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your capacity? (how many clients you can serve at once without burning out)",
-      "kind": "label"
-     },
-     {
-      "text": "Do you track your numbers anywhere?",
-      "kind": "label"
-     },
-     {
-      "text": "Spreadsheet, Xero, Stripe dashboard, CRM…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which numbers do you check every week, if any?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Acquire: getting new clients",
-    "items": [
-     {
-      "text": "Feeds the business audit and 90-day roadmap.",
-      "kind": "description"
-     },
-     {
-      "text": "Where do new clients come from? Rank your top sources.",
-      "kind": "label"
-     },
-     {
-      "text": "Referrals, Instagram, Google, ads, networking, partnerships…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Roughly how many enquiries or leads do you get per month?",
-      "kind": "label"
-     },
-     {
-      "text": "What happens from first enquiry to paid client? Walk us through every step.",
-      "kind": "label"
-     },
-     {
-      "text": "Do you do sales calls or consults? How many per month, and how many convert?",
-      "kind": "label"
-     },
-     {
-      "text": "How quickly do you usually reply to a new enquiry?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your most common reason people don't buy?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you follow up with leads who don't buy? How?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Do you have an email list? How many subscribers, and how often do you email?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you run paid ads? Monthly spend and results?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have referral partners or a referral program?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Retain: keeping clients",
-    "items": [
-     {
-      "text": "Feeds the business audit and 90-day roadmap.",
-      "kind": "description"
-     },
-     {
-      "text": "Walk us through what happens after someone pays, from onboarding to their last day.",
-      "kind": "label"
-     },
-     {
-      "text": "How do you deliver your service?",
-      "kind": "label"
-     },
-     {
-      "text": "Calls, app, in person, group, done for you…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "On average, how long does a client stay with you?",
-      "kind": "label"
-     },
-     {
-      "text": "What percentage of clients renew, rebook or buy again?",
-      "kind": "label"
-     },
-     {
-      "text": "Why do clients usually leave?",
-      "kind": "label"
-     },
-     {
-      "text": "How do you collect feedback and testimonials?",
-      "kind": "label"
-     },
-     {
-      "text": "What do clients love most about working with you?",
-      "kind": "label"
-     },
-     {
-      "text": "What do clients complain about, or what do you get the same questions about?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have an offer for clients who finish?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Next program, maintenance, upsell…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Scale: team, systems and tools",
-    "items": [
-     {
-      "text": "Feeds the business audit and 90-day roadmap.",
-      "kind": "description"
-     },
-     {
-      "text": "Who's on your team? List each person, their role, hours, and whether they're employed or contracted.",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Sarah — VA — 10hrs/week — contractor",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What roles are you planning to hire in the next 12 months?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Which tasks would you hand off first if you could?",
-      "kind": "label"
-     },
-     {
-      "text": "Do you have SOPs or written processes? Where are they kept?",
-      "kind": "label"
-     },
-     {
-      "text": "List the software and tools you use, and what for.",
-      "kind": "label"
-     },
-     {
-      "text": "CRM, booking, email, payments, project management, accounting, AI tools…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Which tools do you pay for but barely use?",
-      "kind": "label"
-     },
-     {
-      "text": "Which tasks are you doing manually that you suspect could be automated?",
-      "kind": "label"
-     },
-     {
-      "text": "How do you and your team communicate and track work?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "You as the founder",
-    "items": [
-     {
-      "text": "Feeds the 90-day roadmap and weekly calls.",
-      "kind": "description"
-     },
-     {
-      "text": "What does a typical week look like for you? Break it down roughly by task.",
-      "kind": "label"
-     },
-     {
-      "text": "What parts of the business energise you? What drains you?",
-      "kind": "label"
-     },
-     {
-      "text": "What's your biggest strength as a business owner?",
-      "kind": "label"
-     },
-     {
-      "text": "Where do you most need support or accountability?",
-      "kind": "label"
-     },
-     {
-      "text": "Is there anything coming up personally in the next 6 months that might affect your capacity?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     }
-    ]
-   },
-   {
-    "title": "How you want me to show up",
-    "items": [
-     {
-      "text": "Feeds weekly calls and how Jess coaches and supports you.",
-      "kind": "description"
-     },
-     {
-      "text": "How do you want me to show up for you?",
-      "kind": "label"
-     },
-     {
-      "text": "When you're off track or haven't done what you said you would, what actually works for you?",
-      "kind": "label"
-     },
-     {
-      "text": "Call it out, ask questions, remind you of your why, give you space…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How do you make big decisions?",
-      "kind": "label"
-     },
-     {
-      "text": "How much risk are you comfortable taking with money, time and your brand?",
-      "kind": "label"
-     },
-     {
-      "text": "When I disagree with you, how do you want me to say it?",
-      "kind": "label"
-     },
-     {
-      "text": "What does a stressful week look like for you, and what helps you get back on track?",
-      "kind": "label"
-     },
-     {
-      "text": "Who else do you go to for advice?",
-      "kind": "label"
-     },
-     {
-      "text": "Partner, accountant, mentor, other coaches…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Does anyone else have a say in big decisions?",
-      "kind": "label"
-     },
-     {
-      "text": "What are your non-negotiables?",
-      "kind": "label"
-     },
-     {
-      "text": "Values, family time, hours you'll work, things you'll never do in your business",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How much are you willing to reinvest in the business right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Tools, hires, ads",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How do you like to celebrate wins?",
-      "kind": "label"
-     },
-     {
-      "text": "If you go quiet on me, what should I do?",
-      "kind": "label"
-     },
-     {
-      "text": "Chase you, check in gently, give you a week…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Working together",
-    "items": [
-     {
-      "text": "What's the first thing you want to tackle together?",
-      "kind": "label"
-     },
-     {
-      "text": "Is there anything you don't want us to change or touch?",
-      "kind": "label"
-     },
-     {
-      "text": "optional",
-      "kind": "hint"
-     },
-     {
-      "text": "Anything else we should know before kickoff?",
-      "kind": "label"
-     }
-    ]
-   },
-   {
-    "title": "Access checklist",
-    "items": [
-     {
-      "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
-      "kind": "description"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "intake",
-  "name": "Business intake",
-  "desc": "Business questionnaire before the first call",
-  "groups": [
-   {
-    "title": "Your Business",
-    "items": [
-     {
-      "text": "Describe your business in 2–3 sentences",
-      "kind": "label"
-     },
-     {
-      "text": "What do you do, who for, and how?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Products and services",
-      "kind": "label"
-     },
-     {
-      "text": "List your main offerings and price points",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who is your target audience?",
-      "kind": "label"
-     },
-     {
-      "text": "Be specific · demographics, psychographics, pain points",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Price points",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $500 workshop, $2,500/month retainer…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Revenue model",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. project-based, retainer, product sales, membership…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Revenue & Goals",
-    "items": [
-     {
-      "text": "Current monthly revenue (approx)",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $5,000/month",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Revenue goal by end of programme",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. $20,000/month consistently",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What's your biggest revenue challenge right now?",
-      "kind": "label"
-     },
-     {
-      "text": "Be honest · what's the real sticking point?",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Marketing & Content",
-    "items": [
-     {
-      "text": "Current marketing channels",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Instagram, email, referrals, podcast…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How often do you post content?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 3x/week on Instagram, weekly newsletter",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What content performs best for you?",
-      "kind": "label"
-     },
-     {
-      "text": "What gets the most engagement, enquiries, or sales?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What's your biggest content challenge?",
-      "kind": "label"
-     },
-     {
-      "text": "Consistency? Ideas? Conversion? Time?",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Brand & Positioning",
-    "items": [
-     {
-      "text": "How would you describe your brand voice?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. warm and direct, educational but fun, premium and calm…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What makes you different from competitors?",
-      "kind": "label"
-     },
-     {
-      "text": "Your unique value proposition",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who are your main competitors?",
-      "kind": "label"
-     },
-     {
-      "text": "Businesses or people you consider alternatives to you",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "About You",
-    "items": [
-     {
-      "text": "Your biggest strengths as a founder",
-      "kind": "label"
-     },
-     {
-      "text": "What do you do better than most?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Areas you find challenging",
-      "kind": "label"
-     },
-     {
-      "text": "What drains you or holds you back?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How do you work best?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. deep work mornings, need accountability, thrive with structure…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What's your biggest fear in this programme?",
-      "kind": "label"
-     },
-     {
-      "text": "Be honest · what would make this feel like a failure?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What motivates you most?",
-      "kind": "label"
-     },
-     {
-      "text": "What gets you out of bed and doing the work?",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What kind of support do you need most?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. accountability, strategy, emotional support, accountability, clarity…",
-      "kind": "placeholder"
-     }
-    ]
-   },
-   {
-    "title": "Programme Goals",
-    "items": [
-     {
-      "text": "Goal 1 · most important outcome",
-      "kind": "label"
-     },
-     {
-      "text": "The single most important thing you want to achieve",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Goal 2",
-      "kind": "label"
-     },
-     {
-      "text": "Second priority outcome",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Goal 3",
-      "kind": "label"
-     },
-     {
-      "text": "Third priority outcome",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What does success look like at the end?",
-      "kind": "label"
-     },
-     {
-      "text": "Paint the picture · what's different in your life and business?",
-      "kind": "placeholder"
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "social-intake",
-  "name": "Social intake",
-  "desc": "Social media questionnaire",
-  "groups": [
-   {
-    "title": "Questions",
-    "items": [
-     {
-      "text": "What is your primary social media platform?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Instagram, TikTok, LinkedIn…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Current follower count (approximate)",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 2,400 on Instagram",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What is your main goal for social media?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Build brand awareness, attract coaching clients, grow community…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Who is your target audience?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Women aged 28–42 who want to lose weight after having children…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What content has performed best for you so far?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Before and afters, behind the scenes, educational reels…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "What are your biggest challenges with content?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Consistency, knowing what to post, filming confidence…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How would you describe your brand voice?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Warm, motivating and direct. I swear occasionally but keep it real…",
-      "kind": "placeholder"
-     },
-     {
-      "text": "Are there any accounts you admire or want to emulate?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. @username1, @username2: I love their mix of education and personality",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How often do you currently post?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. 2–3 times per week on the grid, rarely stories",
-      "kind": "placeholder"
-     },
-     {
-      "text": "How much time can you realistically spend on content each week?",
-      "kind": "label"
-     },
-     {
-      "text": "e.g. Around 3–4 hours, mostly on weekends",
-      "kind": "placeholder"
-     }
-    ]
-   }
-  ]
- }
+  }
 ]

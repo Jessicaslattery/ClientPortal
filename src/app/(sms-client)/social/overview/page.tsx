@@ -2,11 +2,14 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getStartSteps } from "@/lib/gettingStarted";
+import { GettingStarted } from "@/components/client/GettingStarted";
 
 export default async function SmsOverviewPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
 
+  const startSteps = await getStartSteps(session.clientProfileId);
   const now = new Date();
   const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   const monthLabel = now.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
@@ -41,6 +44,8 @@ export default async function SmsOverviewPage() {
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#b0a89e]">{monthLabel}</p>
         <h1 className="mt-1 text-3xl font-[200] text-[#1A1917] tracking-tight">Monthly Overview</h1>
       </div>
+
+      <GettingStarted steps={startSteps} />
 
       {/* Book a call */}
       <a

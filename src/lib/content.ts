@@ -23,12 +23,10 @@ export const DEFAULT_STEPS = [
 ];
 
 export const SOCIAL_DEFAULT_STEPS = [
-  "Welcome video sent",
-  "App walkthrough sent",
-  "Social media questionnaire sent",
-  "Questionnaire received",
-  "Social goals questionnaire sent",
-  "Social goals received",
+  "Welcome video",
+  "App walkthrough",
+  "Social media questionnaire",
+  "Social goal setting questionnaire",
   "Instagram connected",
   "First monthly call booked",
 ];
