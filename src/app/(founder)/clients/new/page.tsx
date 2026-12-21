@@ -1,9 +1,11 @@
 import { requireAuth } from "@/lib/auth";
 import { NewClientForm } from "@/components/founder/NewClientForm";
 import Link from "next/link";
+import { getPackages } from "@/lib/content";
 
 export default async function NewClientPage() {
   await requireAuth("founder");
+  const packages = await getPackages();
 
   return (
     <div className="space-y-8">
@@ -18,7 +20,7 @@ export default async function NewClientPage() {
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">Add Client</h1>
       </div>
 
-      <NewClientForm />
+      <NewClientForm packages={packages} />
     </div>
   );
 }

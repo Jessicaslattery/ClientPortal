@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { sendInviteEmail } from "@/lib/email";
 import crypto from "crypto";
+import { packageTypeFor } from "@/lib/content";
+import { ALL_FEATURE_KEYS } from "@/lib/features";
 
 type State = { error: string };
 
@@ -31,7 +33,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
   const welcomeVideoUrl = (formData.get("welcomeVideoUrl") as string)?.trim() || null;
   const kickoffCallUrl = (formData.get("kickoffCallUrl") as string)?.trim() || null;
   const sendInviteNow = formData.get("sendInviteNow") === "on";
-  const allFeatureKeys = ["health","tasks","goals","messages","roadmap","content-calendar","session-notes","check-in","social-strategy"];
+  const allFeatureKeys = ALL_FEATURE_KEYS;
   const enabledFeatures = formData.getAll("enabledFeatures") as string[];
   const hiddenTabs = allFeatureKeys.filter((k) => !enabledFeatures.includes(k));
 
@@ -71,6 +73,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
           leadSource,
           birthday: birthdayStr ? new Date(birthdayStr) : null,
           tier: packageName || "GROWTH",
+          package: await packageTypeFor(packageName),
           startDate,
           endDate: endDateStr ? new Date(endDateStr) : null,
           isActive: endDateStr ? false : true,

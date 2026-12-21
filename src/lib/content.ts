@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { DEFAULT_PACKAGES, type PackageDef } from "@/lib/packages";
 
 export const INVITE_DEFAULTS = {
   "email:invite:subject": "Welcome to Pivot Co. - let's get you set up",
@@ -63,4 +64,20 @@ export async function getLabelOverrides(): Promise<Record<string, string>> {
   } catch {
     return {};
   }
+}
+
+export async function getPackages(): Promise<PackageDef[]> {
+  try {
+    const row = await prisma.appContent.findUnique({ where: { key: "packages" } });
+    if (row) {
+      const list = JSON.parse(row.value) as PackageDef[];
+      if (Array.isArray(list) && list.length > 0) return list;
+    }
+  } catch {}
+  return DEFAULT_PACKAGES;
+}
+
+export async function packageTypeFor(name: string | null | undefined) {
+  const list = await getPackages();
+  return list.find((p) => p.name === name)?.type ?? "consulting";
 }

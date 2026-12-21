@@ -1,40 +1,10 @@
 "use client";
 
 import { useTransition, useState } from "react";
+import { FEATURE_GROUPS } from "@/lib/features";
 import { toggleFeatureAction } from "@/app/(founder)/clients/[id]/feature-actions";
 
-const FEATURES = [
-  {
-    group: "Core",
-    items: [
-      { key: "health",    label: "Business Health",    desc: "Weekly scorecards and check-ins" },
-      { key: "tasks",     label: "Tasks",              desc: "Action items and to-dos" },
-      { key: "goals",     label: "Goals",              desc: "Goal tracking and progress" },
-      { key: "messages",  label: "Messages",           desc: "Direct messaging with you" },
-    ],
-  },
-  {
-    group: "Strategy",
-    items: [
-      { key: "roadmap",          label: "Roadmap",          desc: "Phase-by-phase business roadmap" },
-      { key: "content-calendar", label: "Content Calendar", desc: "Content planning calendar" },
-      { key: "session-notes",    label: "Session Notes",    desc: "Notes from your sessions together" },
-      { key: "meetings",         label: "Meetings",         desc: "Upcoming meeting schedule" },
-    ],
-  },
-  {
-    group: "Resources",
-    items: [
-      { key: "check-in",     label: "Check-in",     desc: "Weekly check-in form" },
-    ],
-  },
-  {
-    group: "Social Strategy",
-    items: [
-      { key: "social-strategy", label: "Social Strategy", desc: "Post plan, story plan, audit and analytics" },
-    ],
-  },
-];
+const FEATURES = FEATURE_GROUPS.map((g) => ({ group: g.title, items: g.items.map((i) => ({ ...i })) }));
 
 function Toggle({
   enabled,

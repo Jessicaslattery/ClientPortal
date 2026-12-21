@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { packageTypeFor } from "@/lib/content";
 
 export async function updateClientAction(clientProfileId: string, formData: FormData) {
   await requireAuth("founder");
@@ -33,9 +34,16 @@ export async function updateClientAction(clientProfileId: string, formData: Form
 
   if (!founderName || !businessName || !email) return;
 
+  // Only change the portal type when the package itself was changed, so saving other
+  // details never flips an existing client between portals.
+  const before = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { tier: true } });
+  const newTier = packageName || "GROWTH";
+  const packageUpdate = before && before.tier !== newTier ? { package: await packageTypeFor(packageName) } : {};
+
   await prisma.clientProfile.update({
     where: { id: clientProfileId },
     data: {
+      ...packageUpdate,
       founderName,
       businessName,
       email,

@@ -48,3 +48,23 @@ export async function sendClientInviteAction(
     return { error: "Failed to send invite. Check your Resend API key." };
   }
 }
+
+// Creates a set-password link WITHOUT emailing it, so you can send it yourself (WhatsApp, SMS, etc).
+export async function getClientInviteLinkAction(
+  clientProfileId: string
+): Promise<{ link?: string; error?: string }> {
+  await requireAuth("founder");
+  const client = await prisma.clientProfile.findUnique({
+    where: { id: clientProfileId },
+    select: { email: true },
+  });
+  if (!client) return { error: "Client not found." };
+
+  const token = crypto.randomBytes(32).toString("hex");
+  const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+  await prisma.verificationToken.deleteMany({ where: { identifier: client.email } });
+  await prisma.verificationToken.create({ data: { identifier: client.email, token, expires } });
+
+  const appUrl = process.env.APP_URL ?? "";
+  return { link: `${appUrl}/set-password/${token}` };
+}

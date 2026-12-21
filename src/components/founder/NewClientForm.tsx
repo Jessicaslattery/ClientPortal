@@ -1,12 +1,23 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { FEATURE_GROUPS, ALL_FEATURE_KEYS, CONSULTING_FEATURE_KEYS } from "@/lib/features";
+import type { PackageDef } from "@/lib/packages";
 import { createClient } from "@/app/(founder)/clients/new/actions";
 
 const initialState = { error: "" };
 
-export function NewClientForm() {
+export function NewClientForm({ packages }: { packages: PackageDef[] }) {
   const [state, formAction, pending] = useActionState(createClient, initialState);
+  const [enabled, setEnabled] = useState<string[]>(ALL_FEATURE_KEYS);
+
+  // Picking a package sets sensible defaults: consulting gets everything, socials-only drops the consulting section.
+  function onPackageChange(name: string) {
+    const type = packages.find((p) => p.name === name)?.type ?? "consulting";
+    setEnabled(type === "sms" ? ALL_FEATURE_KEYS.filter((k) => !CONSULTING_FEATURE_KEYS.includes(k)) : ALL_FEATURE_KEYS);
+  }
+  const toggle = (key: string) =>
+    setEnabled((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
 
   return (
     <form action={formAction} className="space-y-6 max-w-xl">
@@ -64,11 +75,13 @@ export function NewClientForm() {
               <select
                 name="packageName"
                 defaultValue=""
+                onChange={(e) => onPackageChange(e.target.value)}
                 className="w-full appearance-none rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm focus:outline-none focus:border-[#C8B89A] transition-colors cursor-pointer"
               >
                 <option value="" disabled>Select a package…</option>
-                <option value="Consulting Partnership">Consulting Partnership</option>
-                <option value="Socials Strategy">Socials Strategy</option>
+                {packages.map((p) => (
+                  <option key={p.name} value={p.name}>{p.name}</option>
+                ))}
               </select>
               <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                 <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
@@ -219,31 +232,30 @@ export function NewClientForm() {
       <div>
         <h2 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-1">Portal features</h2>
         <p className="text-xs text-[#b0a89e] mb-4">Choose which sections to show in this client's portal. You can change these at any time.</p>
-        <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
-          {[
-            { key: "health",           label: "Business Health",   desc: "Weekly scorecards and check-ins" },
-            { key: "tasks",            label: "Tasks",             desc: "Action items and to-dos" },
-            { key: "goals",            label: "Goals",             desc: "Goal tracking and progress" },
-            { key: "messages",         label: "Messages",          desc: "Direct messaging" },
-            { key: "roadmap",          label: "Roadmap",           desc: "Phase-by-phase business roadmap" },
-            { key: "content-calendar", label: "Content Calendar",  desc: "Content planning calendar" },
-            { key: "session-notes",    label: "Session Notes",     desc: "Notes from your sessions" },
-            { key: "check-in",         label: "Check-in",          desc: "Weekly check-in form" },
-            { key: "social-strategy",  label: "Social Strategy",   desc: "Post plan, story plan, audit" },
-          ].map((f) => (
-            <label key={f.key} className="flex items-center justify-between px-4 py-3 cursor-pointer group">
-              <div>
-                <p className="text-sm text-[#1A1917] font-[300]">{f.label}</p>
-                <p className="text-[11px] text-[#b0a89e]">{f.desc}</p>
+        <div className="space-y-5">
+          {FEATURE_GROUPS.map((g) => (
+            <div key={g.id}>
+              <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{g.title}</p>
+              <p className="text-[11px] text-[#b0a89e] mb-2">{g.note}</p>
+              <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
+                {g.items.map((f) => (
+                  <label key={f.key} className="flex items-center justify-between px-4 py-3 cursor-pointer group">
+                    <div>
+                      <p className="text-sm text-[#1A1917] font-[300]">{f.label}</p>
+                      <p className="text-[11px] text-[#b0a89e]">{f.desc}</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      name="enabledFeatures"
+                      value={f.key}
+                      checked={enabled.includes(f.key)}
+                      onChange={() => toggle(f.key)}
+                      className="accent-[#8C735A] w-4 h-4 shrink-0 ml-4"
+                    />
+                  </label>
+                ))}
               </div>
-              <input
-                type="checkbox"
-                name="enabledFeatures"
-                value={f.key}
-                defaultChecked
-                className="accent-[#8C735A] w-4 h-4 shrink-0 ml-4"
-              />
-            </label>
+            </div>
           ))}
         </div>
       </div>
