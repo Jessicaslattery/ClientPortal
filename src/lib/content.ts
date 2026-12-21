@@ -81,3 +81,16 @@ export async function packageTypeFor(name: string | null | undefined) {
   const list = await getPackages();
   return list.find((p) => p.name === name)?.type ?? "consulting";
 }
+
+export type IntakeExtraQuestion = { id: string; label: string; long: boolean };
+
+export async function getIntakeExtraQuestions(): Promise<IntakeExtraQuestion[]> {
+  try {
+    const row = await prisma.appContent.findUnique({ where: { key: "intake:extra" } });
+    if (row) {
+      const list = JSON.parse(row.value) as IntakeExtraQuestion[];
+      if (Array.isArray(list)) return list.filter((q) => q && q.label);
+    }
+  } catch {}
+  return [];
+}

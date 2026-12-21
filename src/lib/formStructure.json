@@ -1,5 +1,238 @@
 [
  {
+  "slug": "first-intake",
+  "name": "Intake form (first questionnaire)",
+  "desc": "The business questionnaire clients complete before their first call",
+  "groups": [
+   {
+    "title": "Your business",
+    "items": [
+     {
+      "text": "Business name",
+      "kind": "label"
+     },
+     {
+      "text": "Your business name",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What does your business do?",
+      "kind": "label"
+     },
+     {
+      "text": "Describe what you do and how you deliver value",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Who do you serve?",
+      "kind": "label"
+     },
+     {
+      "text": "Your ideal client · who they are, what they need",
+      "kind": "placeholder"
+     },
+     {
+      "text": "How long have you been trading?",
+      "kind": "label"
+     },
+     {
+      "text": "e.g. 2 years, 6 months",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Current revenue (monthly or annual)",
+      "kind": "label"
+     },
+     {
+      "text": "e.g. $5k/month, $80k/year",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Revenue goal",
+      "kind": "label"
+     },
+     {
+      "text": "What revenue do you want to reach and by when?",
+      "kind": "placeholder"
+     }
+    ]
+   },
+   {
+    "title": "Where you are now",
+    "items": [
+     {
+      "text": "What is your biggest challenge right now?",
+      "kind": "label"
+     },
+     {
+      "text": "Be as specific and honest as you can",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What have you tried to address it?",
+      "kind": "label"
+     },
+     {
+      "text": "What approaches, strategies or tools have you already tested?",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What is currently working in your business?",
+      "kind": "label"
+     },
+     {
+      "text": "What's generating results or momentum?",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What is not working?",
+      "kind": "label"
+     },
+     {
+      "text": "Where are you stuck, leaking energy or getting poor results?",
+      "kind": "placeholder"
+     }
+    ]
+   },
+   {
+    "title": "Systems and team",
+    "items": [
+     {
+      "text": "What tools do you currently use?",
+      "kind": "label"
+     },
+     {
+      "text": "CRM, project management, email, scheduling · list everything",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Your team situation",
+      "kind": "label"
+     },
+     {
+      "text": "Solo? VA? Team? Who helps you and what do they do?",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Content platforms",
+      "kind": "label"
+     },
+     {
+      "text": "Where do you create and publish content? How often?",
+      "kind": "placeholder"
+     }
+    ]
+   },
+   {
+    "title": "You as a founder",
+    "items": [
+     {
+      "text": "How many hours per week do you work?",
+      "kind": "label"
+     },
+     {
+      "text": "e.g. 40",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Energy level",
+      "kind": "label"
+     },
+     {
+      "text": "What is your biggest personal block as a founder?",
+      "kind": "label"
+     },
+     {
+      "text": "Fear, perfectionism, visibility, delegation · be honest",
+      "kind": "placeholder"
+     }
+    ]
+   },
+   {
+    "title": "Your goals",
+    "items": [
+     {
+      "text": "Goal 1",
+      "kind": "label"
+     },
+     {
+      "text": "Your first key goal for this programme",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Goal 2",
+      "kind": "label"
+     },
+     {
+      "text": "Your second goal",
+      "kind": "placeholder"
+     },
+     {
+      "text": "Goal 3",
+      "kind": "label"
+     },
+     {
+      "text": "Your third goal",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What does success look like in 6 months?",
+      "kind": "label"
+     },
+     {
+      "text": "Paint the picture · what has changed in your business and your life?",
+      "kind": "placeholder"
+     }
+    ]
+   },
+   {
+    "title": "Content",
+    "items": [
+     {
+      "text": "A personal story that shaped how you do business",
+      "kind": "label"
+     },
+     {
+      "text": "Share a moment, experience or turning point that defines your approach",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What do your clients say about working with you?",
+      "kind": "label"
+     },
+     {
+      "text": "Share feedback, testimonials or recurring themes",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What do you believe about your industry that most people disagree with?",
+      "kind": "label"
+     },
+     {
+      "text": "Your contrarian take · be bold and specific",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What does your daily routine look like?",
+      "kind": "label"
+     },
+     {
+      "text": "Morning to evening · what does a typical day look like?",
+      "kind": "placeholder"
+     },
+     {
+      "text": "What are you most proud of in your business?",
+      "kind": "label"
+     },
+     {
+      "text": "Achievements, milestones, moments that matter",
+      "kind": "placeholder"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "slug": "weekly-consulting",
   "name": "Weekly check-in (Consulting)",
   "desc": "Sent to Consulting clients every week",

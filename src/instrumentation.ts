@@ -11,6 +11,7 @@ export async function register() {
         `ALTER TABLE "SocialPlanTracker" ADD COLUMN IF NOT EXISTS "weeklyCall${n}Status" TEXT NOT NULL DEFAULT 'not_started'`
       );
     }
+    await prisma.$executeRawUnsafe(`ALTER TABLE "BusinessContextIntake" ADD COLUMN IF NOT EXISTS "extraAnswers" JSONB NOT NULL DEFAULT '[]'`);
     await prisma.$executeRawUnsafe(
       `CREATE TABLE IF NOT EXISTS "AppContent" ("key" TEXT NOT NULL, "value" TEXT NOT NULL, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "AppContent_pkey" PRIMARY KEY ("key"))`
     );
