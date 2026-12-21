@@ -101,7 +101,7 @@ export function BulkAddPosts({ clientProfileId, month, onDone }: { clientProfile
           setRowErrors(res.rowErrors ?? {});
         }
       } catch {
-        setError("Couldn't reach the server. Your rows are still here — try again.");
+        setError("Couldn't reach the server. Your rows are still here, try again.");
       }
     });
   }

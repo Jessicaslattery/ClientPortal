@@ -54,7 +54,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
   const currentMonth = Math.floor(totalWeeks / 4) + 1;
   const currentWeek = (totalWeeks % 4) + 1;
 
-  // Random placeholder password — client sets their own via the invite link
+  // Random placeholder password, client sets their own via the invite link
   const hashedPassword = await hashPassword(crypto.randomBytes(32).toString("hex"));
 
   const user = await prisma.user.create({

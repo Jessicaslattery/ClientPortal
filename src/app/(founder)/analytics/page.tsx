@@ -134,7 +134,7 @@ export default async function FounderAnalyticsPage() {
               <div className="flex items-center gap-6 flex-wrap">
                 <div className="text-center">
                   <p className="text-sm text-[#1A1917]">
-                    {r.consistency != null ? `${r.postedThisMonth}/${r.plannedThisMonth}` : "—"}
+                    {r.consistency != null ? `${r.postedThisMonth}/${r.plannedThisMonth}` : "-"}
                   </p>
                   <p className="text-[10px] tracking-[0.08em] text-[#b0a89e]">Posted</p>
                 </div>

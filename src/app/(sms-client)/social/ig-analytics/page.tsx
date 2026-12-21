@@ -101,7 +101,7 @@ export default async function SmsIgAnalyticsPage() {
           <div key={s.label} className="rounded-2xl border border-[#EDEBE6] bg-white p-4 space-y-1">
             <p className="text-[9px] tracking-[0.18em] uppercase text-[#b0a89e]">{s.label}</p>
             <p className="text-2xl font-[200] text-[#1A1917]">
-              {s.value != null ? `${s.prefix ?? ""}${s.value.toLocaleString()}` : "—"}
+              {s.value != null ? `${s.prefix ?? ""}${s.value.toLocaleString()}` : "-"}
             </p>
             <p className="text-[10px] text-[#b0a89e]">{s.sub}</p>
           </div>

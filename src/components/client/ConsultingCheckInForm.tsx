@@ -93,7 +93,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
         <TextField
           label="Cancellations or pauses, and the reason for each"
           name="cancellationsDetail"
-          placeholder="e.g. 1 pause — client had a family emergency"
+          placeholder="e.g. 1 pause, client had a family emergency"
           rows={2}
           required
         />
@@ -173,7 +173,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
         <TextField
           label="Which tasks from last week's call did you finish?"
           name="tasksCompleted"
-          placeholder="Done, partly done, not started — be honest"
+          placeholder="Done, partly done, not started, be honest"
           rows={3}
           required
         />

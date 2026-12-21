@@ -143,7 +143,7 @@ export function ConsultingOnboardingForm() {
         <Field
           label="What's worked well, or badly, when you've worked with a coach, consultant or agency before?"
           name="previousWorkExperience"
-          placeholder="Be honest — it helps us show up the right way"
+          placeholder="Be honest, it helps us show up the right way"
           rows={3}
           hint="optional"
         />
@@ -167,7 +167,7 @@ export function ConsultingOnboardingForm() {
       </Section>
 
       <Section title="Offers and sales" description="Feeds content pillars, post schedule, and story outlines.">
-        <Field label="List every offer you sell, with the price and format" name="offers" rows={4} required placeholder="e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person" />
+        <Field label="List every offer you sell, with the price and format" name="offers" rows={4} required placeholder="e.g. 12-week coaching, $250/week, online&#10;Day retreat, $450, in person" />
         <Field label="Which offer do you most want social media to sell?" name="primaryOffer" rows={1} required />
         <Field label="What does a client get as a result of working with you? Be as specific as you can." name="clientResult" rows={3} required />
         <RadioField label="How do people currently buy from you?" name="salesProcess" options={["DM", "Booking link", "Sales call", "Website checkout", "Walk-in", "Mix"]} />
@@ -191,7 +191,7 @@ export function ConsultingOnboardingForm() {
 
       <Section title="Results and social proof" description="Feeds content pillars, story outlines, and social proof content.">
         <Field label="Share your best 3–5 client results or testimonials" name="clientResults" rows={5} required placeholder="Screenshots, before and afters, reviews, exact words they used…" />
-        <RadioField label="Do you have permission to share client results publicly?" name="resultsPermission" options={["Yes, all results", "Some — I'll flag which", "Need to check"]} />
+        <RadioField label="Do you have permission to share client results publicly?" name="resultsPermission" options={["Yes, all results", "Some, I'll flag which", "Need to check"]} />
         <Field label="Any clients who must stay anonymous?" name="anonymousClients" hint="optional" />
         <Field label="Where do you keep reviews?" name="reviewLocations" placeholder="Google, Facebook, saved DMs…" />
         <Field label="Any awards, qualifications, media features or milestones worth mentioning?" name="credentialsAndAwards" hint="optional" />
@@ -218,7 +218,7 @@ export function ConsultingOnboardingForm() {
       <Section title="Brand and voice" description="Feeds content pillars, captions, and story outlines.">
         <Field label="Describe your brand personality in 3–5 words" name="brandPersonality" rows={1} required />
         <Field label="How do you want people to feel after watching your content?" name="contentFeeling" rows={1} required />
-        <Field label="Words, phrases or slang you always use — and any you never want used" name="brandLanguage" />
+        <Field label="Words, phrases or slang you always use, and any you never want used" name="brandLanguage" />
         <Field label="Topics you're happy to talk about on camera" name="onCameraTopics" placeholder="Personal life, family, behind the scenes, opinions…" />
         <Field label="Topics that are off limits" name="offLimitsTopics" hint="optional" />
         <Field label="Any industry rules on what you can say?" name="industryCompliance" hint="optional" placeholder="e.g. health claims, AHPRA, financial advice" />
@@ -226,7 +226,7 @@ export function ConsultingOnboardingForm() {
 
       <Section title="Competitors and inspiration" description="Feeds market research and competitor analysis.">
         <Field label="List 3–5 competitors and their social handles" name="competitors" rows={3} required placeholder="Name: @handle" />
-        <Field label="List 3–5 accounts you admire and what you like about each" name="inspiredByAccounts" rows={3} required placeholder="@handle — what you love about them" />
+        <Field label="List 3–5 accounts you admire and what you like about each" name="inspiredByAccounts" rows={3} required placeholder="@handle, what you love about them" />
         <Field label="Any content style or trend you never want to do?" name="neverDoContent" hint="optional" />
       </Section>
 
@@ -235,10 +235,10 @@ export function ConsultingOnboardingForm() {
         <RadioField label="Are you comfortable on camera?" name="cameraComfort" options={["Love it", "Getting there", "Prefer not to"]} required />
         <Field label="What equipment do you have?" name="equipment" placeholder="Phone, tripod, mic, lighting…" />
         <Field label="Where can you film?" name="filmingLocations" placeholder="Home, studio, office, outdoors…" />
-        <RadioField label="Do you edit your own videos?" name="selfEdits" options={["Yes — I edit myself", "No — someone else does", "I'd like help with this"]} />
+        <RadioField label="Do you edit your own videos?" name="selfEdits" options={["Yes, I edit myself", "No, someone else does", "I'd like help with this"]} />
         <Field label="Existing photos or videos bank? Link it." name="existingContentBank" hint="optional" />
-        <RadioField label="5 feed posts and 5 Stories a week — how realistic is that right now?" name="postingCapacityRating" options={["Very realistic", "Mostly realistic", "A stretch", "I'll need to adjust"]} required />
-        <RadioField label="Captions add-on ($99/week) — or will you write your own?" name="captionsAddOn" options={["I'll write my own", "Yes, I'd like the captions add-on"]} />
+        <RadioField label="5 feed posts and 5 Stories a week, how realistic is that right now?" name="postingCapacityRating" options={["Very realistic", "Mostly realistic", "A stretch", "I'll need to adjust"]} required />
+        <RadioField label="Captions add-on ($99/week), or will you write your own?" name="captionsAddOn" options={["I'll write my own", "Yes, I'd like the captions add-on"]} />
         <RadioField label="Do you prefer to batch film, or film as you go?" name="filmingStyle" options={["Batch on one day", "Film as I go", "Mix"]} />
       </Section>
 
@@ -260,7 +260,7 @@ export function ConsultingOnboardingForm() {
       <Section title="Where you are now" description="Feeds the business audit.">
         <Field label="What's your biggest bottleneck right now?" name="biggestBottleneck" rows={2} required />
         <Field label="What feels messy, manual or stressful every week?" name="messyProcesses" rows={3} />
-        <Field label="What have you already tried to fix this? What happened?" name="whatTried" rows={3} placeholder="Courses, hiring, coaches, software — what worked and what didn't" />
+        <Field label="What have you already tried to fix this? What happened?" name="whatTried" rows={3} placeholder="Courses, hiring, coaches, software, what worked and what didn't" />
         <Field label="What parts of the business only work because you personally do them?" name="founderDependencies" rows={3} />
         <Field label="If you stepped away for 2 weeks, what would break first?" name="firstToBreak" rows={2} />
       </Section>
@@ -303,7 +303,7 @@ export function ConsultingOnboardingForm() {
       </Section>
 
       <Section title="Scale: team, systems and tools" description="Feeds the business audit and 90-day roadmap.">
-        <Field label="Who's on your team? List each person, their role, hours, and whether they're employed or contracted." name="teamList" rows={4} placeholder="e.g. Sarah — VA — 10hrs/week — contractor" />
+        <Field label="Who's on your team? List each person, their role, hours, and whether they're employed or contracted." name="teamList" rows={4} placeholder="e.g. Sarah, VA, 10hrs/week, contractor" />
         <Field label="What roles are you planning to hire in the next 12 months?" name="hiringPlan" hint="optional" />
         <Field label="Which tasks would you hand off first if you could?" name="firstToDelegate" rows={2} />
         <Field label="Do you have SOPs or written processes? Where are they kept?" name="sopsStatus" />
@@ -325,7 +325,7 @@ export function ConsultingOnboardingForm() {
         <RadioField
           label="How do you want me to show up for you?"
           name="coachingStyle"
-          options={["Tough love and straight talk", "Encouragement and hand-holding", "A mix — depends on the week"]}
+          options={["Tough love and straight talk", "Encouragement and hand-holding", "A mix, depends on the week"]}
           required
         />
         <Field label="When you're off track or haven't done what you said you would, what actually works for you?" name="accountabilityStyle" rows={2} required placeholder="Call it out, ask questions, remind you of your why, give you space…" />
@@ -337,7 +337,7 @@ export function ConsultingOnboardingForm() {
         <RadioField
           label="How much risk are you comfortable taking with money, time and your brand?"
           name="riskTolerance"
-          options={["Low — I'm cautious", "Medium — calculated risks", "High — I move fast"]}
+          options={["Low, I'm cautious", "Medium, calculated risks", "High, I move fast"]}
         />
         <Field label="When I disagree with you, how do you want me to say it?" name="disagreementStyle" rows={2} required />
         <Field label="What does a stressful week look like for you, and what helps you get back on track?" name="stressResponse" rows={2} />
@@ -348,7 +348,7 @@ export function ConsultingOnboardingForm() {
         <RadioField
           label="How do you like to celebrate wins?"
           name="celebrationStyle"
-          options={["Public acknowledgment", "Private — just between us", "Big gestures", "Small consistent recognition"]}
+          options={["Public acknowledgment", "Private, just between us", "Big gestures", "Small consistent recognition"]}
         />
         <Field label="If you go quiet on me, what should I do?" name="goingQuietProtocol" rows={1} placeholder="Chase you, check in gently, give you a week…" />
       </Section>
@@ -360,7 +360,7 @@ export function ConsultingOnboardingForm() {
       </Section>
 
       {/* Access checklist */}
-      <Section title="Access checklist" description="Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.">
+      <Section title="Access checklist" description="Tick these off as you complete them. Never share passwords, use partner or team access wherever the platform offers it.">
         <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">Social media</p>
         {[
           { name: "accessMetaBusiness", label: "Instagram and Facebook: partner access through Meta Business Suite, with permission to view insights" },

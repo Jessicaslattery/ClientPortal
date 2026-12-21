@@ -81,7 +81,7 @@ export function SocialCheckInForm({ clientProfileId }: Props) {
         <TextField
           label="Which post or Story did best this week?"
           name="bestPost"
-          placeholder="Link it, screenshot it, or describe it — and what made it work"
+          placeholder="Link it, screenshot it, or describe it, and what made it work"
           rows={2}
         />
         <TextField
@@ -112,7 +112,7 @@ export function SocialCheckInForm({ clientProfileId }: Props) {
         <TextField
           label="Any wins, client results or behind-the-scenes moments from this week we can turn into content?"
           name="contentWins"
-          placeholder="Anything good that happened this week — big or small"
+          placeholder="Anything good that happened this week, big or small"
         />
         <TextField
           label="Any questions to save for your monthly call?"

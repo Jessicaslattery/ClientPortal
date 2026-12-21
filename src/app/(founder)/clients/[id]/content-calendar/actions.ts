@@ -69,7 +69,7 @@ export async function founderBulkAddPostsAction(clientProfileId: string, rows: B
     };
   });
 
-  if (Object.keys(rowErrors).length > 0) return { error: "Fix the highlighted rows — nothing was saved.", rowErrors };
+  if (Object.keys(rowErrors).length > 0) return { error: "Fix the highlighted rows, nothing was saved.", rowErrors };
 
   await prisma.contentPost.createMany({ data });
   revalidateCalendar(clientProfileId);

@@ -78,7 +78,7 @@ async function main() {
         {
           clientProfileId: client1.id,
           title: "Build a clear client onboarding process",
-          baselineNote: "No formal onboarding — relies on WhatsApp",
+          baselineNote: "No formal onboarding, relies on WhatsApp",
           targetNote: "Documented 5-step onboarding delivered via portal",
           progressPercent: 70,
         },
@@ -149,7 +149,7 @@ async function main() {
     await prisma.call.create({
       data: {
         clientProfileId: client1.id,
-        title: "Month 2, Week 3 — Strategy Review",
+        title: "Month 2, Week 3, Strategy Review",
         scheduledAt: nextTuesday,
       },
     });
@@ -160,12 +160,12 @@ async function main() {
     await prisma.call.create({
       data: {
         clientProfileId: client1.id,
-        title: "Month 2, Week 2 — Client Experience Deep Dive",
+        title: "Month 2, Week 2, Client Experience Deep Dive",
         scheduledAt: lastWeek,
         completedAt: lastWeek,
         summaryStatus: "approved",
         summaryContent:
-          "Excellent session this week. Sarah arrived with clear notes and we were able to move quickly through the client experience framework.\n\nWe spent the majority of the call working through her current onboarding pain points and identifying where she's losing potential clients to friction. Key insight: her portfolio page is doing the heavy lifting but the enquiry process drops off sharply — clients are losing confidence between first contact and booking.\n\nSarah has committed to mapping her ideal 5-step journey before next Tuesday. Energy was high and she left the call with clarity.",
+          "Excellent session this week. Sarah arrived with clear notes and we were able to move quickly through the client experience framework.\n\nWe spent the majority of the call working through her current onboarding pain points and identifying where she's losing potential clients to friction. Key insight: her portfolio page is doing the heavy lifting but the enquiry process drops off sharply, clients are losing confidence between first contact and booking.\n\nSarah has committed to mapping her ideal 5-step journey before next Tuesday. Energy was high and she left the call with clarity.",
         keyDecisions: JSON.stringify([
           "Premium tier minimum project value set at $2,800",
           "Onboarding will use a portal rather than email chain",
@@ -221,7 +221,7 @@ async function main() {
           clientProfileId: client1.id,
           title: "Friction Map",
           description:
-            "A visual map of every point of friction in your business — operational, client-facing, and internal.",
+            "A visual map of every point of friction in your business, operational, client-facing, and internal.",
           phase: "DIAGNOSE",
           monthNumber: 1,
           deliveredAt: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000),
@@ -230,7 +230,7 @@ async function main() {
           clientProfileId: client1.id,
           title: "Priority Sequence",
           description:
-            "Your ranked action sequence — what to tackle first, second, and third for maximum impact.",
+            "Your ranked action sequence, what to tackle first, second, and third for maximum impact.",
           phase: "DIAGNOSE",
           monthNumber: 1,
           deliveredAt: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000),
@@ -239,7 +239,7 @@ async function main() {
           clientProfileId: client1.id,
           title: "Content Direction Framework",
           description:
-            "A strategic framework for your content — positioning, pillars, voice, and platform approach.",
+            "A strategic framework for your content, positioning, pillars, voice, and platform approach.",
           phase: "DIAGNOSE",
           monthNumber: 1,
           deliveredAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
@@ -258,7 +258,7 @@ async function main() {
           senderId: client1User.id,
           senderRole: "client",
           content:
-            "I've been thinking about what we discussed and I think I finally understand why I've been underpricing. It's not really about the money — it's that I don't fully trust that my work is worth it yet. Does that make sense?",
+            "I've been thinking about what we discussed and I think I finally understand why I've been underpricing. It's not really about the money, it's that I don't fully trust that my work is worth it yet. Does that make sense?",
           createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
         },
         {
@@ -266,7 +266,7 @@ async function main() {
           senderId: founder.id,
           senderRole: "founder",
           content:
-            "That makes complete sense, and it's one of the most honest things you can recognise in yourself as a founder. Worth and price are different things — your work has a market value that exists independently of how you feel about yourself on any given day.\n\nThe price is a signal. When you undercharge, you're actually making the client's decision harder, not easier. Premium clients buy confidence as much as they buy the work.\n\nLet's talk more on Tuesday. In the meantime — read your own case studies as if someone else wrote them.",
+            "That makes complete sense, and it's one of the most honest things you can recognise in yourself as a founder. Worth and price are different things, your work has a market value that exists independently of how you feel about yourself on any given day.\n\nThe price is a signal. When you undercharge, you're actually making the client's decision harder, not easier. Premium clients buy confidence as much as they buy the work.\n\nLet's talk more on Tuesday. In the meantime, read your own case studies as if someone else wrote them.",
           createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
           read: true,
         },
@@ -288,37 +288,37 @@ async function main() {
       data: {
         clientProfileId: client1.id,
         type: "pre-call-brief",
-        title: "Pre-call Brief — Sarah, M2W3",
+        title: "Pre-call Brief, Sarah, M2W3",
         status: "pending",
         context:
           "Generated from: Week 2 check-in + client profile + previous call summary",
-        content: `PRE-CALL BRIEF — SARAH THOMPSON
+        content: `PRE-CALL BRIEF, SARAH THOMPSON
 Month 2, Week 3 | Tuesday
 
 CONTEXT
-Sarah is in her third week of the Refine month. Energy last week was 7/10. She's making real progress on understanding her client journey but hitting a block on pricing confidence — a pattern we've seen in previous sessions.
+Sarah is in her third week of the Refine month. Energy last week was 7/10. She's making real progress on understanding her client journey but hitting a block on pricing confidence, a pattern we've seen in previous sessions.
 
 WHAT HAPPENED LAST WEEK
 • Mapped her end-to-end client journey (completed)
 • Identified three friction points in the enquiry process
-• Did not complete the services page update — got stuck on wording
+• Did not complete the services page update, got stuck on wording
 
 WHAT SHE SAID IN HER CHECK-IN
 "I hesitate when I have to say the number out loud."
-This is worth time on the call. Not a logical problem — a confidence one.
+This is worth time on the call. Not a logical problem, a confidence one.
 
 She also mentioned the invoice backlog is cleared. Small but meaningful.
 
 STUCK POINT
-The pricing confidence issue is recurring. It's not information she needs — she knows the numbers are right. She needs language and a felt sense of permission. Consider a roleplay exercise on the call.
+The pricing confidence issue is recurring. It's not information she needs, she knows the numbers are right. She needs language and a felt sense of permission. Consider a roleplay exercise on the call.
 
 RECOMMENDED FOCUS FOR THIS SESSION
-1. Pricing language rehearsal (high priority — her explicit request)
+1. Pricing language rehearsal (high priority, her explicit request)
 2. Review her onboarding map draft if ready
 3. Quick win: identify one piece of content from last month to repurpose
 
 WATCH FOR
-Any signs of overwhelm — she can spiral when too many tasks are visible at once. Narrow down by end of call to maximum 3 actions.
+Any signs of overwhelm, she can spiral when too many tasks are visible at once. Narrow down by end of call to maximum 3 actions.
 
 MOOD INDICATOR
 Check-in suggests forward momentum with one persistent block. Call should feel affirming not pressuring.`,
@@ -337,15 +337,15 @@ Check-in suggests forward momentum with one persistent block. Call should feel a
         year: now.getFullYear(),
         status: "published",
         brandVoiceNotes:
-          "The Edit Studio speaks with quiet authority. Confident without being loud. Visual and precise. Never trends for trend's sake — always positioning, always purpose.",
+          "The Edit Studio speaks with quiet authority. Confident without being loud. Visual and precise. Never trends for trend's sake, always positioning, always purpose.",
         contentPillars:
-          `PILLAR 1: The Work (40%)\nBehind-the-scenes of shoot days, editing process, finished work. Show the care that goes into each frame.\n\nPILLAR 2: The Founder Lens (30%)\nSarah's perspective on visual identity, brand photography, and what makes a brand look premium. Educational and positioning.\n\nPILLAR 3: The Client World (20%)\nClient transformations, results, testimonials. Social proof told with elegance — never pushy.\n\nPILLAR 4: The Edit (10%)\nCurated inspiration. What's influencing Sarah's creative direction this month.`,
+          `PILLAR 1: The Work (40%)\nBehind-the-scenes of shoot days, editing process, finished work. Show the care that goes into each frame.\n\nPILLAR 2: The Founder Lens (30%)\nSarah's perspective on visual identity, brand photography, and what makes a brand look premium. Educational and positioning.\n\nPILLAR 3: The Client World (20%)\nClient transformations, results, testimonials. Social proof told with elegance, never pushy.\n\nPILLAR 4: The Edit (10%)\nCurated inspiration. What's influencing Sarah's creative direction this month.`,
         storyOutlines:
-          `WEEK 1\nMon: Morning light from current shoot setup\nTue: Poll — "What's missing from most brand photos?"\nWed: Quote from client feedback (anonymised)\nThu: One thing you'd never do on a shoot and why\nFri: Friday finish — what the work looked like this week\n\nWEEK 2\nMon: Process frame — the edit before/after\nTue: Behind the brief — what a client brief looks like before a shoot\nWed: Something you noticed this week about how founders show up on camera\nThu: Myth-busting: "You don't need a big budget to look premium"\nFri: Preview of upcoming work`,
+          `WEEK 1\nMon: Morning light from current shoot setup\nTue: Poll, "What's missing from most brand photos?"\nWed: Quote from client feedback (anonymised)\nThu: One thing you'd never do on a shoot and why\nFri: Friday finish, what the work looked like this week\n\nWEEK 2\nMon: Process frame, the edit before/after\nTue: Behind the brief, what a client brief looks like before a shoot\nWed: Something you noticed this week about how founders show up on camera\nThu: Myth-busting: "You don't need a big budget to look premium"\nFri: Preview of upcoming work`,
         dailyPostingGuide:
-          `POSTING RHYTHM\n• Grid posts: 3x per week (Mon / Wed / Fri)\n• Stories: Daily, 3-5 frames\n• Reels: 1x per week (Thursday preferred)\n\nTONE GUIDE\nCaption energy: Confident, considered, occasionally warm. Short sentences. No excessive hashtags — max 5, always in first comment.\n\nAVOID THIS MONTH\n× Don't use the word "stunning" or "gorgeous"\n× Avoid before/after unless it tells a proper story\n× No urgency language ("last spots", "limited availability")`,
+          `POSTING RHYTHM\n• Grid posts: 3x per week (Mon / Wed / Fri)\n• Stories: Daily, 3-5 frames\n• Reels: 1x per week (Thursday preferred)\n\nTONE GUIDE\nCaption energy: Confident, considered, occasionally warm. Short sentences. No excessive hashtags, max 5, always in first comment.\n\nAVOID THIS MONTH\n× Don't use the word "stunning" or "gorgeous"\n× Avoid before/after unless it tells a proper story\n× No urgency language ("last spots", "limited availability")`,
         socialAudit:
-          `LAST MONTH REVIEW\n\nTop performing post: The overhead flat lay shot with the caption about "intentional negative space" — 847 impressions, 12 saves, 4 enquiry DMs.\n\nWhat worked: Process content. People want to see the thinking behind the work.\n\nWhat didn't land: The motivational quote reposts. Off-brand and low engagement.\n\nFollower growth: +47. Solid but growth is not the primary objective this month — quality of engagement is.\n\nEnquiry quality: 2 of 3 enquiries from the month converted. Both found her via Instagram. This validates the content strategy.`,
+          `LAST MONTH REVIEW\n\nTop performing post: The overhead flat lay shot with the caption about "intentional negative space", 847 impressions, 12 saves, 4 enquiry DMs.\n\nWhat worked: Process content. People want to see the thinking behind the work.\n\nWhat didn't land: The motivational quote reposts. Off-brand and low engagement.\n\nFollower growth: +47. Solid but growth is not the primary objective this month, quality of engagement is.\n\nEnquiry quality: 2 of 3 enquiries from the month converted. Both found her via Instagram. This validates the content strategy.`,
       },
     });
   }

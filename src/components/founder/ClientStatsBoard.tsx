@@ -54,7 +54,7 @@ const METRICS: {
 ];
 
 function fmtNum(v: number | null | undefined, prefix = "", suffix = "") {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   return `${prefix}${Number(v).toLocaleString("en-AU", { maximumFractionDigits: 2 })}${suffix}`;
 }
 

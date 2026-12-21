@@ -132,7 +132,7 @@ export async function deleteClientPost(postId: string) {
   const session = await requireAuth("client");
   if (!session.clientProfileId) throw new Error("No client profile");
 
-  // Clients can only delete posts they created themselves — a post Jess planned
+  // Clients can only delete posts they created themselves, a post Jess planned
   // can only be handled via approve / request changes, never deleted outright.
   await prisma.contentPost.deleteMany({
     where: { id: postId, clientProfileId: session.clientProfileId, createdBy: "client" },
@@ -213,7 +213,7 @@ export async function reschedulePost(postId: string, newDateISO: string) {
   });
   if (!post) return;
 
-  // A founder-planned post still awaiting sign-off can't be silently moved —
+  // A founder-planned post still awaiting sign-off can't be silently moved.
   // the client needs to approve or request changes first.
   if (post.createdBy === "founder" && !post.clientApproved) return;
 

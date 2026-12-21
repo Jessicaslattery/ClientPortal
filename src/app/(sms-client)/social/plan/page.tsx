@@ -108,7 +108,7 @@ export default async function SocialPlanPage() {
       ) : (
         <div className="rounded-2xl border border-dashed border-[#EDEBE6] p-10 text-center">
           <p className="text-sm text-[#b0a89e]">Your social plan hasn&apos;t been published yet.</p>
-          <p className="text-xs text-[#b0a89e]/70 mt-1">Check back soon — your strategist is working on this month&apos;s plan.</p>
+          <p className="text-xs text-[#b0a89e]/70 mt-1">Check back soon, your strategist is working on this month&apos;s plan.</p>
         </div>
       )}
     </div>

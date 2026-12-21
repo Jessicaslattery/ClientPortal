@@ -1,5 +1,5 @@
 /**
- * SMS demo seed — Sophie Brennan / Move Well Coaching
+ * SMS demo seed, Sophie Brennan / Move Well Coaching
  * Run: npx ts-node --compiler-options '{"module":"CommonJS"}' prisma/sms-seed.ts
  */
 import { PrismaClient } from "../src/generated/prisma";
@@ -46,7 +46,7 @@ async function main() {
     },
   });
 
-  // ── MonthPlan — November 2026 ──────────────────────────────────────────────
+  // ── MonthPlan, November 2026 ──────────────────────────────────────────────
   const monthPlan = await prisma.monthPlan.upsert({
     where: { smsClientId_month: { smsClientId: smsProfile.id, month: "2026-11" } },
     update: {},
@@ -62,7 +62,7 @@ async function main() {
   // ── Post Outlines (20) ────────────────────────────────────────────────────
   const posts = [
     { title: "5 signs your body needs a movement reset", format: "carousel", pillar: "training", publishDate: "2026-11-02", hook: "If you're waking up stiff every single morning, your body is trying to tell you something.", cta: "Save this for your morning routine", goal: "Educate + save", status: "posted", views: 4820, likes: 312, comments: 47, saves: 189, reach: 3940 },
-    { title: "What I eat before a morning class", format: "reel", pillar: "nutrition", publishDate: "2026-11-03", hook: "POV: 5:45am and you're about to teach a 60-min pilates class — here's what I eat", cta: "Tell me your pre-workout go-to below", goal: "Relatability + engagement", status: "posted", views: 9100, likes: 701, comments: 83, saves: 94, reach: 7200 },
+    { title: "What I eat before a morning class", format: "reel", pillar: "nutrition", publishDate: "2026-11-03", hook: "POV: 5:45am and you're about to teach a 60-min pilates class, here's what I eat", cta: "Tell me your pre-workout go-to below", goal: "Relatability + engagement", status: "posted", views: 9100, likes: 701, comments: 83, saves: 94, reach: 7200 },
     { title: "Client transformation: Sarah's 12-week journey", format: "carousel", pillar: "results", publishDate: "2026-11-05", hook: "Sarah came to me in pain. 12 weeks later, she ran her first 5k.", cta: "Link in bio to book a free consult", goal: "Social proof + leads", status: "posted", views: 3400, likes: 198, comments: 29, saves: 56, reach: 2800 },
     { title: "Why rest days are part of the plan", format: "static", pillar: "training", publishDate: "2026-11-07", hook: "You don't get stronger in the gym. You get stronger when you recover.", cta: "Drop a 🙋 if you skip rest days", goal: "Education + engagement", status: "posted", views: 2100, likes: 143, saves: 71, reach: 1900 },
     { title: "The truth about 'toning'", format: "reel", pillar: "training", publishDate: "2026-11-10", hook: "There's no such thing as toning a muscle. Here's what's actually happening.", cta: "Share this with someone who needs to hear it", goal: "Education + shares", status: "posted", views: 14200, likes: 1120, comments: 198, saves: 310, reach: 11000 },
@@ -162,7 +162,7 @@ async function main() {
     data: {
       smsClientId: smsProfile.id,
       monthPlanId: monthPlan.id,
-      headlineNote: "Sophie's strongest month yet — the 'toning' reel broke 14k views and the personal brand content is converting to DMs.",
+      headlineNote: "Sophie's strongest month yet, the 'toning' reel broke 14k views and the personal brand content is converting to DMs.",
       worked: "Educational reels (especially myth-bust style) are reaching non-followers well. Meal prep content gets high saves. Personal brand carousels are driving DM conversations.",
       didntWork: "Static posts underperform compared to reels and carousels. Posting on Saturdays gets lower reach.",
       nextMonth: "More reel hooks in first 3 seconds. Add a lead magnet carousel. Test posting at 7am vs 6pm to find the sweet spot for Sophie's audience.",
@@ -170,7 +170,7 @@ async function main() {
     },
   });
 
-  // ── Quarterly Audit — Q4 2026 ─────────────────────────────────────────────
+  // ── Quarterly Audit, Q4 2026 ─────────────────────────────────────────────
   const audit = await prisma.quarterlyAudit.upsert({
     where: { smsClientId_quarter: { smsClientId: smsProfile.id, quarter: "2026-Q4" } },
     update: {},
@@ -185,11 +185,11 @@ async function main() {
 
   await prisma.healthRating.createMany({
     data: [
-      { auditId: audit.id, category: "profile_bio", rating: "building", note: "Bio is clear but CTA is weak — 'health coach' is generic. Needs a specific outcome and call-to-action." },
+      { auditId: audit.id, category: "profile_bio", rating: "building", note: "Bio is clear but CTA is weak, 'health coach' is generic. Needs a specific outcome and call-to-action." },
       { auditId: audit.id, category: "content_mix", rating: "strong", note: "Good balance of education, results, and personal brand. Nutrition is slightly underrepresented." },
       { auditId: audit.id, category: "consistency", rating: "strong", note: "4-5 posts per week consistently. Story posting at 90% completion rate." },
       { auditId: audit.id, category: "engagement", rating: "building", note: "Comments are growing but response rate from Sophie to comments could improve." },
-      { auditId: audit.id, category: "views_to_leads", rating: "focus", note: "High views but DM-to-call conversion needs a clearer bridge — add a lead magnet." },
+      { auditId: audit.id, category: "views_to_leads", rating: "focus", note: "High views but DM-to-call conversion needs a clearer bridge, add a lead magnet." },
     ],
     skipDuplicates: true,
   });
@@ -217,7 +217,7 @@ async function main() {
     skipDuplicates: false,
   });
 
-  // ── Account Insight Daily — October + first half November ────────────────
+  // ── Account Insight Daily, October + first half November ────────────────
   const metrics = ["followers", "reach", "impressions", "profile_visits", "followers_gained"] as const;
   const baseValues: Record<string, number> = {
     followers: 8100,
@@ -247,7 +247,7 @@ async function main() {
 
   await prisma.accountInsightDaily.createMany({ data: insightRows, skipDuplicates: true });
 
-  console.log("✅ SMS seed complete — Sophie Brennan / Move Well Coaching");
+  console.log("✅ SMS seed complete, Sophie Brennan / Move Well Coaching");
 }
 
 main()

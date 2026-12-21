@@ -145,7 +145,7 @@ export function SocialOnboardingForm() {
         <Field
           label="What's worked well, or badly, when you've worked with a coach, consultant or agency before?"
           name="previousWorkExperience"
-          placeholder="Be honest — it helps us show up the right way"
+          placeholder="Be honest, it helps us show up the right way"
           rows={3}
           hint="optional"
         />
@@ -184,7 +184,7 @@ export function SocialOnboardingForm() {
           name="offers"
           rows={4}
           required
-          placeholder="e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person&#10;Monthly membership — $97/month"
+          placeholder="e.g. 12-week coaching, $250/week, online&#10;Day retreat, $450, in person&#10;Monthly membership, $97/month"
         />
         <Field label="Which offer do you most want social media to sell?" name="primaryOffer" rows={1} required />
         <Field label="What does a client get as a result of working with you? Be as specific as you can." name="clientResult" rows={3} required />
@@ -235,7 +235,7 @@ export function SocialOnboardingForm() {
         <RadioField
           label="Do you have permission to share client results publicly?"
           name="resultsPermission"
-          options={["Yes, all results", "Some — I'll flag which", "Need to check"]}
+          options={["Yes, all results", "Some, I'll flag which", "Need to check"]}
         />
         <Field label="Any clients who must stay anonymous?" name="anonymousClients" hint="optional" />
         <Field label="Where do you keep reviews?" name="reviewLocations" placeholder="Google, Facebook, saved DMs…" />
@@ -266,7 +266,7 @@ export function SocialOnboardingForm() {
         <RadioField
           label="Have you ever bought followers or likes, or used engagement pods?"
           name="boughtEngagement"
-          options={["No", "Yes — I'll explain", "Not sure"]}
+          options={["No", "Yes, I'll explain", "Not sure"]}
         />
         <Field label="If yes, please explain" name="boughtEngagementDetail" hint="optional" />
       </Section>
@@ -320,7 +320,7 @@ export function SocialOnboardingForm() {
           name="inspiredByAccounts"
           rows={3}
           required
-          placeholder="@handle — what you love about them"
+          placeholder="@handle, what you love about them"
         />
         <Field label="Is there any content style or trend you never want to do?" name="neverDoContent" hint="optional" />
       </Section>
@@ -339,7 +339,7 @@ export function SocialOnboardingForm() {
         <RadioField
           label="Do you edit your own videos?"
           name="selfEdits"
-          options={["Yes — I edit myself", "No — someone else does", "I'd like help with this"]}
+          options={["Yes, I edit myself", "No, someone else does", "I'd like help with this"]}
         />
         <Field label="Which editing app do you use?" name="editingApp" rows={1} placeholder="CapCut, Edits, Instagram, other…" hint="optional" />
         <Field label="Do you have a bank of existing photos or videos we can plan around? Link it." name="existingContentBank" hint="optional" />
@@ -377,14 +377,14 @@ export function SocialOnboardingForm() {
         <RadioField
           label="Are you happy to use polls, question boxes and quizzes?"
           name="interactiveStories"
-          options={["Yes — love all of them", "Some of them", "Not really"]}
+          options={["Yes, love all of them", "Some of them", "Not really"]}
         />
         <Field label="When someone is ready to buy, what do you want them to do?" name="storiesCta" rows={1} placeholder="DM you a keyword, book a call, click a link…" />
         <Field label="Anything else we should know before we start?" name="anythingElse" hint="optional" rows={3} />
       </Section>
 
       {/* Access checklist */}
-      <Section title="Access checklist" description="Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.">
+      <Section title="Access checklist" description="Tick these off as you complete them. Never share passwords, use partner or team access wherever the platform offers it.">
         {[
           { name: "accessMetaBusiness", label: "Instagram and Facebook: partner access through Meta Business Suite, with permission to view insights" },
           { name: "accessTikTok", label: "TikTok: analytics screenshots from the last 90 days (or Business Center access if you have it)" },

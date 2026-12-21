@@ -115,7 +115,7 @@ async function main() {
       clientProfileId: profileId,
       senderId: user.id,
       senderRole: "founder",
-      content: "Welcome to the Pivot Co portal! This is where we'll keep everything — your tasks, goals, check-ins, and session notes. Excited to work with you.",
+      content: "Welcome to the Pivot Co portal! This is where we'll keep everything, your tasks, goals, check-ins, and session notes. Excited to work with you.",
       read: false,
     },
   });

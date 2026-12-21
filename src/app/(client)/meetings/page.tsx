@@ -45,7 +45,7 @@ export default async function MeetingsPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-[#1A1917]">{call.title}</p>
-                    <p className="text-xs text-[#7a7268] mt-0.5">Recurs weekly — same day and time</p>
+                    <p className="text-xs text-[#7a7268] mt-0.5">Recurs weekly, same day and time</p>
                   </div>
                   <div className="shrink-0 text-right space-y-2">
                     <p className="text-xs text-[#C8B89A] tabular-nums">

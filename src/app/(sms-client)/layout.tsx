@@ -1,4 +1,5 @@
 import { AutoRefresh } from "@/components/AutoRefresh";
+import { PushRegistrar } from "@/components/PushRegistrar";
 import { requireAuth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -60,7 +61,7 @@ export default async function SmsClientLayout({
         </div>
         <main className="flex-1 min-w-0 md:ml-60">
           <div className="max-w-5xl mx-auto px-4 md:px-8 pt-20 pb-24 md:py-8 page-enter">
-            <><AutoRefresh /><LabelProvider labels={labels}>{children}</LabelProvider></>
+            <><AutoRefresh /><PushRegistrar /><LabelProvider labels={labels}>{children}</LabelProvider></>
           </div>
         </main>
       </div>
@@ -101,7 +102,7 @@ export default async function SmsClientLayout({
 
         <main className="flex-1 px-5 py-8 lg:px-10 lg:py-10">
           <div className="max-w-5xl">
-            <><AutoRefresh /><LabelProvider labels={labels}>{children}</LabelProvider></>
+            <><AutoRefresh /><PushRegistrar /><LabelProvider labels={labels}>{children}</LabelProvider></>
           </div>
         </main>
 

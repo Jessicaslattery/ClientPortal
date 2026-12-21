@@ -612,7 +612,7 @@ model ContentPost {
   topic           String        @default("")
   hook            String        @default("")
   hookType        String        @default("visual") // visual | audio (unused for stories)
-  desiredOutcome  String? // save | share | comment | dm | likes — set by the client, blank until they choose
+  desiredOutcome  String? // save | share | comment | dm | likes, set by the client, blank until they choose
   status          String        @default("todo") // todo | working_on_it | complete
 
   createdBy       String        @default("founder") // founder | client
@@ -635,7 +635,7 @@ model ContentPost {
   nextActionsJson String?       // JSON: [{id,text,dueDate?,done}]
   account         String?       // Instagram handle (overrides profile.instagram)
 
-  // Deprecated — kept for historical rows, no longer surfaced in the UI
+  // Deprecated, kept for historical rows, no longer surfaced in the UI
   platform        String?
   caption         String?
   callToAction    String?
@@ -803,7 +803,7 @@ model FounderExpense {
 }
 
 // ─── Founder Income ───────────────────────────────────────────────────────────
-// Actual money received (e.g. Stripe payouts, net of processor fees) — distinct
+// Actual money received (e.g. Stripe payouts, net of processor fees), distinct
 // from contracted MRR and from clients' own self-reported WeeklyScorecard revenue.
 
 model FounderIncome {
@@ -1200,4 +1200,16 @@ model Notification {
   createdAt       DateTime @default(now())
 
   @@index([readAt, createdAt])
+}
+
+// iPhone push notification tokens (one per device)
+model DeviceToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  platform  String   @default("ios")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

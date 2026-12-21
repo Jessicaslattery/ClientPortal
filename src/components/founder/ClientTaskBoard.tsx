@@ -327,7 +327,7 @@ function ClientGroup({ client, tasks }: { client: Client; tasks: Task[] }) {
       {/* Open tasks */}
       {open.length === 0 && !addingTask && (
         <div className="px-5 py-4 text-center">
-          <p className="text-xs text-[#DDD5C8]">No open tasks — add one above</p>
+          <p className="text-xs text-[#DDD5C8]">No open tasks, add one above</p>
         </div>
       )}
       {open.length > 0 && (

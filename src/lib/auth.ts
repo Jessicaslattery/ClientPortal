@@ -89,6 +89,14 @@ export async function logout() {
   redirect("/login");
 }
 
+// The signed-in user ignoring any founder "view as client" preview. Used for device registration.
+export async function getRealSession(): Promise<SessionUser | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
+  return verifySession(token);
+}
+
 export async function getSession(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
   // Check preview cookie first (set when founder uses "View portal" link)

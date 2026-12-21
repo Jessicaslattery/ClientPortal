@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand Colours — light warm palette */
+  /* Brand Colours, light warm palette */
   --color-brand-black: #1A1714;
   --color-brand-cream: #FAFAF8;
   --color-brand-gold: #C8B89A;
@@ -104,7 +104,7 @@ body::before {
   50% { opacity: 1; }
 }
 
-/* Select elements — consistent custom arrow, no native OS arrow */
+/* Select elements, consistent custom arrow, no native OS arrow */
 select {
   appearance: none;
   -webkit-appearance: none;
@@ -122,12 +122,12 @@ select {
   margin-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Mobile bottom nav — sits above iOS home indicator */
+/* Mobile bottom nav, sits above iOS home indicator */
 .mobile-bottom-nav {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Browser autofill — override yellow/blue background */
+/* Browser autofill, override yellow/blue background */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

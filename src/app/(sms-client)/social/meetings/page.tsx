@@ -44,7 +44,7 @@ export default async function SmsMeetingsPage() {
                 <div>
                   <p className="text-sm text-[#1A1917]">{call.title}</p>
                   <p className="text-xs text-[#7a7268] mt-0.5">
-                    Recurs monthly — same day and time
+                    Recurs monthly, same day and time
                   </p>
                 </div>
                 <p className="text-xs text-[#C8B89A] tabular-nums shrink-0">

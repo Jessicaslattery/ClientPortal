@@ -95,7 +95,7 @@ export default async function ClientProfilePage({
                 label: "Birthday",
                 value: client.birthday
                   ? new Date(client.birthday).toLocaleDateString("en-AU", { day: "numeric", month: "long" })
-                  : "—",
+                  : "-",
               },
               {
                 label: "Start date",
@@ -453,7 +453,7 @@ export default async function ClientProfilePage({
                   {stats.map(s => (
                     <div key={s.label} className="rounded-2xl border border-[#EDEBE6] p-4 space-y-1">
                       <p className="text-[9px] tracking-[0.18em] uppercase text-[#b0a89e]">{s.label}</p>
-                      <p className="text-xl font-[200] text-[#1A1917]">{s.val != null ? `${s.prefix ?? ""}${s.val.toLocaleString()}` : "—"}</p>
+                      <p className="text-xl font-[200] text-[#1A1917]">{s.val != null ? `${s.prefix ?? ""}${s.val.toLocaleString()}` : "-"}</p>
                       <p className="text-[10px] text-[#b0a89e]">{s.sub}</p>
                     </div>
                   ))}

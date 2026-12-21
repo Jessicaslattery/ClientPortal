@@ -150,16 +150,16 @@ export default async function SmsAuditPage() {
                       )}
                     </td>
                     <td className="px-4 py-3 text-[#7a7268]">
-                      {c.followersCount != null ? c.followersCount.toLocaleString() : "—"}
+                      {c.followersCount != null ? c.followersCount.toLocaleString() : "-"}
                     </td>
                     <td className="px-4 py-3 text-[#7a7268]">
-                      {c.postsPerWeek != null ? c.postsPerWeek : "—"}
+                      {c.postsPerWeek != null ? c.postsPerWeek : "-"}
                     </td>
                     <td className="px-4 py-3 text-[#7a7268]">
-                      {c.avgEngagement != null ? `${c.avgEngagement}%` : "—"}
+                      {c.avgEngagement != null ? `${c.avgEngagement}%` : "-"}
                     </td>
                     <td className="px-4 py-3 text-[#7a7268] capitalize">
-                      {c.topFormat ?? "—"}
+                      {c.topFormat ?? "-"}
                     </td>
                   </tr>
                 ))}

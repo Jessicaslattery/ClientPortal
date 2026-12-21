@@ -87,7 +87,7 @@ export default async function SmsIgConnectPage() {
             </a>
           ) : (
             <div className="rounded-xl bg-[#F5F3EF] p-4 text-center">
-              <p className="text-xs text-[#7a7268]">Instagram connection is being set up — check back soon.</p>
+              <p className="text-xs text-[#7a7268]">Instagram connection is being set up, check back soon.</p>
             </div>
           )}
         </div>

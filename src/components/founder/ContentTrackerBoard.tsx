@@ -74,7 +74,7 @@ function getDueLabelText(year: number, month: number, kind: DueDateKind, startDa
 
 function getDueStatus(year: number, month: number, kind: DueDateKind, status: TrackerStatus, startDate?: Date): "overdue" | "due-soon" | "ok" {
   if (status === "done") return "ok";
-  if (kind === "weekly-monday" || kind === "weekly-tuesday") return "ok"; // recurring — no single due date
+  if (kind === "weekly-monday" || kind === "weekly-tuesday") return "ok"; // recurring, no single due date
   const dueDate = computeDueDate(year, month, kind, startDate);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -118,7 +118,7 @@ const CONSULTING_DELIVERABLES: Deliverable[] = [
 // ─── Status ───────────────────────────────────────────────────────────────────
 
 const STATUS_OPTIONS: { value: TrackerStatus; label: string; color: string; bg: string; dot: string }[] = [
-  { value: "not_started", label: "—",           color: "#b0a89e", bg: "transparent", dot: "#d8d4cf" },
+  { value: "not_started", label: "-",           color: "#b0a89e", bg: "transparent", dot: "#d8d4cf" },
   { value: "in_progress", label: "In Progress", color: "#8C735A", bg: "#F5EFE5",     dot: "#8C735A" },
   { value: "done",        label: "Done",        color: "#2D6A4F", bg: "#E5F2EC",     dot: "#2D6A4F" },
 ];
@@ -478,7 +478,7 @@ export function ContentTrackerBoard({ socialRows, consultingRows, month, prevMon
         </div>
       </div>
 
-      {/* Carry-forward banner — show when new month has no data but previous month does */}
+      {/* Carry-forward banner, show when new month has no data but previous month does */}
       {hasPrevData && !hasAnyData && (
         <CarryForwardBanner month={month} prevMonth={prevMonth} />
       )}

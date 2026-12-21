@@ -40,7 +40,7 @@ export default async function AnalyticsPage() {
       ) : (
         <div className="rounded-2xl border border-dashed border-[#EDEBE6] p-12 text-center">
           <p className="text-sm text-[#b0a89e]">Your analytics report hasn&apos;t been published yet.</p>
-          <p className="text-xs text-[#b0a89e]/70 mt-1">Check back soon — your strategist is working on this month&apos;s report.</p>
+          <p className="text-xs text-[#b0a89e]/70 mt-1">Check back soon, your strategist is working on this month&apos;s report.</p>
         </div>
       )}
 

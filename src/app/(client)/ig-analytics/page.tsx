@@ -89,11 +89,11 @@ export default async function IgAnalyticsPage() {
   const followersGained30 = sumLast30("followers_gained");
 
   const stats = [
-    { label: "Followers", value: followers != null ? followers.toLocaleString() : "—", sub: "current" },
-    { label: "Reach", value: reach30 ? reach30.toLocaleString() : "—", sub: "last 30 days" },
-    { label: "Impressions", value: impressions30 ? impressions30.toLocaleString() : "—", sub: "last 30 days" },
-    { label: "Profile Visits", value: profileVisits30 ? profileVisits30.toLocaleString() : "—", sub: "last 30 days" },
-    { label: "New Followers", value: followersGained30 ? `+${followersGained30.toLocaleString()}` : "—", sub: "last 30 days" },
+    { label: "Followers", value: followers != null ? followers.toLocaleString() : "-", sub: "current" },
+    { label: "Reach", value: reach30 ? reach30.toLocaleString() : "-", sub: "last 30 days" },
+    { label: "Impressions", value: impressions30 ? impressions30.toLocaleString() : "-", sub: "last 30 days" },
+    { label: "Profile Visits", value: profileVisits30 ? profileVisits30.toLocaleString() : "-", sub: "last 30 days" },
+    { label: "New Followers", value: followersGained30 ? `+${followersGained30.toLocaleString()}` : "-", sub: "last 30 days" },
   ];
 
   return (

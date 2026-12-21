@@ -5,10 +5,10 @@
  */
 
 export type PivotHealthBreakdown = {
-  revenue: number;   // 0–25 — MRR trend
-  clients: number;   // 0–25 — retention & engagement
-  delivery: number;  // 0–25 — task/draft backlog
-  growth: number;    // 0–25 — new clients & onboarding
+  revenue: number;   // 0–25, MRR trend
+  clients: number;   // 0–25, retention & engagement
+  delivery: number;  // 0–25, task/draft backlog
+  growth: number;    // 0–25, new clients & onboarding
   total: number;
   color: "green" | "amber" | "red";
   label: string;
