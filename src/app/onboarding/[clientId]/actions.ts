@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
-import { completeOnboardingStep } from "@/lib/onboarding";
+import { syncOnboardingSteps } from "@/lib/onboarding";
 import { verifyIntakeToken } from "@/lib/intakeToken";
 import { redirect } from "next/navigation";
 
@@ -97,8 +97,7 @@ export async function submitIntakeForm(
   });
 
   // Mark questionnaire sent + received
-  await completeOnboardingStep(clientId, 3);
-  await completeOnboardingStep(clientId, 4);
+  await syncOnboardingSteps(clientId).catch(() => {});
 
   // Notify founder: create a system message flagging the intake submission
   const founder = await prisma.user.findFirst({ where: { role: "founder" } });

@@ -171,7 +171,9 @@ function StepRow({ clientId, stepNum, stepData, label }: {
 
 export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels, intakeToken }: Props) {
   const intakeUrl = `/onboarding/${clientId}?t=${intakeToken ?? ""}`;
-  const completedCount = [1,2,3,4,5,6,7,8].filter(n => steps.find(s => s.step === n)?.status === "complete").length;
+  const total = stepLabels?.length ?? 8;
+  const stepNums = Array.from({ length: total }, (_, i) => i + 1);
+  const completedCount = stepNums.filter(n => steps.find(s => s.step === n)?.status === "complete").length;
 
   return (
     <div className="space-y-6">
@@ -179,16 +181,16 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
       <div className="rounded-2xl border border-[#EDEBE6] p-5">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Onboarding progress</h3>
-          <span className="text-[10px] text-[#b0a89e]">{completedCount}/8 steps</span>
+          <span className="text-[10px] text-[#b0a89e]">{completedCount}/{total} steps</span>
         </div>
         <div className="w-full h-1 bg-[#EDEBE6] rounded-full mb-5 overflow-hidden">
           <div
             className="h-full bg-[#2D6A4F] rounded-full transition-all"
-            style={{ width: `${(completedCount / 8) * 100}%` }}
+            style={{ width: `${(completedCount / total) * 100}%` }}
           />
         </div>
         <div>
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((stepNum) => (
+          {stepNums.map((stepNum) => (
             <StepRow
               key={stepNum}
               clientId={clientId}
@@ -300,7 +302,7 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
       {/* Intake form link */}
       <div className="rounded-2xl border border-[#EDEBE6] p-5">
         <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-3">
-          Intake form
+          Old public intake link (optional, no longer part of onboarding)
         </h3>
         <div className="flex items-center justify-between">
           <div>

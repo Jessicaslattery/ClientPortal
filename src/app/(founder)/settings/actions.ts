@@ -14,6 +14,9 @@ const ALLOWED = new Set([
   "legal:terms-social",
   "onboarding:steps:consulting",
   "onboarding:steps:social",
+  "onboarding:welcomeVideoUrl",
+  "onboarding:walkthroughUrl",
+  "onboarding:bookingUrl",
 ]);
 
 export async function saveContentAction(formData: FormData) {

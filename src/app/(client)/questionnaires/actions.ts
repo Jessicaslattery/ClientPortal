@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
 import { revalidatePath } from "next/cache";
 
 export async function submitQuestionnaireAction(type: string, formData: FormData) {
@@ -21,6 +22,10 @@ export async function submitQuestionnaireAction(type: string, formData: FormData
       answersJson: JSON.stringify(answers),
     },
   });
+
+  if (type === "business_onboarding" || type === "goal_setting") {
+    await afterOnboardingQuestionnaire(session.clientProfileId, type === "goal_setting" ? "goal" : "onboarding");
+  }
 
   revalidatePath("/questionnaires");
   redirect("/questionnaires");

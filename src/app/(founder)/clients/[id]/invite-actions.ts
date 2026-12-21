@@ -4,7 +4,6 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { sendInviteEmail } from "@/lib/email";
 import crypto from "crypto";
-import { completeOnboardingStep } from "@/lib/onboarding";
 
 export async function sendClientInviteAction(
   clientProfileId: string
@@ -35,7 +34,6 @@ export async function sendClientInviteAction(
     const inviteUrl = `${appUrl}/set-password/${inviteToken}`;
     const firstName = client.founderName.split(" ")[0];
 
-    await completeOnboardingStep(clientProfileId, 3);
     const sent = await sendInviteEmail({ to: client.email, firstName, inviteUrl });
 
     if (!sent) {
@@ -67,7 +65,6 @@ export async function getClientInviteLinkAction(
   await prisma.verificationToken.deleteMany({ where: { identifier: client.email } });
   await prisma.verificationToken.create({ data: { identifier: client.email, token, expires } });
 
-  await completeOnboardingStep(clientProfileId, 3);
   const appUrl = process.env.APP_URL ?? "";
   return { link: `${appUrl}/set-password/${token}` };
 }

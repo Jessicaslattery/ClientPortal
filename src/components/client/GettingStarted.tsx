@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { useTransition } from "react";
+import { markStepSeenAction, markCallBookedAction } from "@/app/(client)/getting-started-actions";
+
+export type StartStep = {
+  step: number;
+  title: string;
+  desc: string;
+  done: boolean;
+  cta: string;
+  href?: string;
+  external?: boolean;
+  kind: "link" | "seen1" | "seen2" | "booked";
+};
+
+export function GettingStarted({ steps }: { steps: StartStep[] }) {
+  const [pending, start] = useTransition();
+  const doneCount = steps.filter((s) => s.done).length;
+  if (doneCount === steps.length) return null;
+  const nextIdx = steps.findIndex((s) => !s.done);
+
+  function act(s: StartStep) {
+    start(async () => {
+      if (s.kind === "seen1") await markStepSeenAction(1);
+      if (s.kind === "seen2") await markStepSeenAction(2);
+      if (s.kind === "booked") await markCallBookedAction();
+    });
+  }
+
+  return (
+    <div className="border border-[#EDEBE6] rounded-xl p-6 bg-white/50">
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B]">Getting started</p>
+        <p className="text-[10px] text-[#b0a89e]">{doneCount} of {steps.length} done</p>
+      </div>
+      <div className="space-y-1">
+        {steps.map((s, i) => (
+          <div key={s.step} className={`flex items-center gap-3 py-3 border-b border-[#F5F0E8] last:border-0 ${pending ? "opacity-60" : ""}`}>
+            <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] shrink-0 ${s.done ? "bg-[#2D6A4F] text-white" : i === nextIdx ? "bg-[#1A1917] text-white" : "bg-[#EDEBE6] text-[#b0a89e]"}`}>
+              {s.done ? "✓" : s.step}
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className={`text-sm ${s.done ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>{s.title}</p>
+              {!s.done && <p className="text-xs text-[#7B746B] mt-0.5">{s.desc}</p>}
+            </div>
+            {!s.done && (
+              <div className="flex items-center gap-2 shrink-0">
+                {s.href && s.external ? (
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" onClick={() => (s.kind === "seen1" || s.kind === "seen2") && act(s)} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">
+                    {s.cta}
+                  </a>
+                ) : s.href ? (
+                  <Link href={s.href} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white">{s.cta}</Link>
+                ) : null}
+                {s.kind === "booked" && (
+                  <button onClick={() => act(s)} disabled={pending} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6] text-[#1A1917]">
+                    I&apos;ve booked it
+                  </button>
+                )}
+                {(s.kind === "seen1" || s.kind === "seen2") && !s.href && (
+                  <button onClick={() => act(s)} disabled={pending} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6]">Mark as done</button>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
