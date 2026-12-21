@@ -1174,3 +1174,10 @@ model Lead {
   @@index([status])
   @@index([assignedTo])
 }
+
+// Founder-editable text (email wording, legal pages) keyed by name
+model AppContent {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
