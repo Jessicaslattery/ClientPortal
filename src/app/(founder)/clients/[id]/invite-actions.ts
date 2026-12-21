@@ -7,7 +7,7 @@ import crypto from "crypto";
 
 export async function sendClientInviteAction(
   clientProfileId: string
-): Promise<{ success?: string; error?: string }> {
+): Promise<{ success?: string; error?: string; link?: string }> {
   await requireAuth("founder");
 
   const client = await prisma.clientProfile.findUnique({
@@ -34,8 +34,14 @@ export async function sendClientInviteAction(
     const inviteUrl = `${appUrl}/set-password/${inviteToken}`;
     const firstName = client.founderName.split(" ")[0];
 
-    await sendInviteEmail({ to: client.email, firstName, inviteUrl });
+    const sent = await sendInviteEmail({ to: client.email, firstName, inviteUrl });
 
+    if (!sent) {
+      return {
+        success: "Email isn't set up yet, so nothing was emailed. Copy this link and send it to your client yourself (valid 48 hours):",
+        link: inviteUrl,
+      };
+    }
     return { success: `Invite sent to ${client.email}` };
   } catch (err) {
     console.error("Send invite failed:", err);
