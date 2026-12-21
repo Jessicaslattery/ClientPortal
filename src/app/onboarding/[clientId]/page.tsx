@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { IntakeForm } from "./IntakeForm";
 import { Logo } from "@/components/ui/Logo";
 import { verifyIntakeToken } from "@/lib/intakeToken";
+import { getLabelOverrides, getIntakeExtraQuestions } from "@/lib/content";
+import { LabelProvider } from "@/components/LabelProvider";
 
 export default async function IntakePage({
   params,
@@ -14,6 +16,7 @@ export default async function IntakePage({
   const { clientId } = await params;
   const { t } = await searchParams;
   if (!verifyIntakeToken(clientId, t)) notFound();
+  const [labels, extraQuestions] = await Promise.all([getLabelOverrides(), getIntakeExtraQuestions()]);
 
   const client = await prisma.clientProfile.findUnique({
     where: { id: clientId },
@@ -64,7 +67,9 @@ export default async function IntakePage({
             are, the better your first session will be.
           </p>
         </div>
-        <IntakeForm clientId={clientId} firstName={firstName} token={t ?? ""} />
+        <LabelProvider labels={labels}>
+          <IntakeForm clientId={clientId} firstName={firstName} token={t ?? ""} extraQuestions={extraQuestions} />
+        </LabelProvider>
       </div>
     </div>
   );

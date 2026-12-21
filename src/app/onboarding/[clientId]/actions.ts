@@ -32,7 +32,12 @@ type IntakeData = {
   mostProudOf: string;
 };
 
-export async function submitIntakeForm(clientId: string, token: string, data: IntakeData) {
+export async function submitIntakeForm(
+  clientId: string,
+  token: string,
+  data: IntakeData,
+  extraAnswers: { question: string; answer: string }[] = []
+) {
   if (!verifyIntakeToken(clientId, token)) throw new Error("Invalid or expired link");
   const profile = await prisma.clientProfile.findUnique({
     where: { id: clientId },
@@ -46,6 +51,7 @@ export async function submitIntakeForm(clientId: string, token: string, data: In
     where: { clientProfileId: clientId },
     data: {
       ...data,
+      extraAnswers: extraAnswers.slice(0, 50).map((x) => ({ question: String(x.question).slice(0, 300), answer: String(x.answer).slice(0, 5000) })),
       submittedAt: new Date(),
     },
   });

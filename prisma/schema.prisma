@@ -480,6 +480,7 @@ model BusinessContextIntake {
   industryBelief         String @default("")
   dailyRoutine           String @default("")
   mostProudOf            String @default("")
+  extraAnswers           Json   @default("[]") // answers to founder-added extra questions: [{question, answer}]
 
   submittedAt DateTime?
   createdAt   DateTime  @default(now())

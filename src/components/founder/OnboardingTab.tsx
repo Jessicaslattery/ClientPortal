@@ -69,6 +69,7 @@ type IntakeSummary = {
   industryBelief: string;
   dailyRoutine: string;
   mostProudOf: string;
+  extraAnswers?: unknown;
 } | null;
 
 type FirstCallNotes = string | null;
@@ -328,6 +329,18 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
       {intake?.submittedAt && (
         <div className="rounded-2xl border border-[#EDEBE6] p-5 space-y-6">
           <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e]">Intake answers</h3>
+
+          {Array.isArray(intake.extraAnswers) && (intake.extraAnswers as { question: string; answer: string }[]).filter((a) => a?.answer).length > 0 && (
+            <div className="space-y-2">
+              <p className="text-[10px] tracking-[0.12em] text-[#b0a89e]">Extra questions</p>
+              {(intake.extraAnswers as { question: string; answer: string }[]).filter((a) => a?.answer).map((a, i) => (
+                <div key={i}>
+                  <p className="text-xs text-[#7a7268]">{a.question}</p>
+                  <p className="text-sm text-[#1A1917] whitespace-pre-wrap">{a.answer}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
           {[
             { section: "The Business", fields: [

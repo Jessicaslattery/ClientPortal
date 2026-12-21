@@ -87,3 +87,19 @@ export async function savePackagesAction(list: { name: string; type: string }[])
   revalidatePath("/clients/new");
   return {};
 }
+
+export async function saveIntakeExtraQuestionsAction(list: { id: string; label: string; long: boolean }[]): Promise<{ error?: string }> {
+  await requireAuth("founder");
+  const clean = list
+    .map((q, i) => ({ id: q.id || `q${Date.now()}${i}`, label: (q.label ?? "").trim(), long: !!q.long }))
+    .filter((q) => q.label)
+    .slice(0, 30);
+  if (clean.length === 0) {
+    await prisma.appContent.deleteMany({ where: { key: "intake:extra" } });
+  } else {
+    const value = JSON.stringify(clean);
+    await prisma.appContent.upsert({ where: { key: "intake:extra" }, create: { key: "intake:extra", value }, update: { value } });
+  }
+  revalidatePath("/forms/first-intake");
+  return {};
+}

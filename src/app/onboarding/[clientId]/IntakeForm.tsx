@@ -1,9 +1,12 @@
 "use client";
 
+import { t } from "@/lib/labels";
+
 import { useState } from "react";
 import { submitIntakeForm } from "./actions";
 
-type Props = { clientId: string; firstName: string; token: string };
+export type ExtraQuestion = { id: string; label: string; long: boolean };
+type Props = { clientId: string; firstName: string; token: string; extraQuestions?: ExtraQuestion[] };
 
 const TOTAL_SECTIONS = 6;
 
@@ -16,7 +19,8 @@ const sectionTitles = [
   "Content",
 ];
 
-export function IntakeForm({ clientId, firstName, token }: Props) {
+export function IntakeForm({ clientId, firstName, token, extraQuestions = [] }: Props) {
+  const [extra, setExtra] = useState<Record<string, string>>({});
   const [section, setSection] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -80,7 +84,7 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
       industryBelief: form.industryBelief,
       dailyRoutine: form.dailyRoutine,
       mostProudOf: form.mostProudOf,
-    });
+    }, extraQuestions.map((q) => ({ question: q.label, answer: extra[q.id] ?? "" })).filter((x) => x.answer.trim()));
   }
 
   const inputClass =
@@ -97,7 +101,7 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs text-[#5C5550] tracking-wide">
-            Section {section} of {TOTAL_SECTIONS} · {sectionTitles[section - 1]}
+            Section {section} of {TOTAL_SECTIONS} · {t(sectionTitles[section - 1])}
           </span>
           <span className="text-xs text-[#C8B89A]">{Math.round(progressPercent)}%</span>
         </div>
@@ -124,28 +128,28 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
         {section === 1 && (
           <div className="space-y-6">
             <div>
-              <label className={labelClass}>Business name</label>
-              <input className={inputClass} value={form.businessName} onChange={(e) => set("businessName", e.target.value)} placeholder="Your business name" required />
+              <label className={labelClass}>{t("Business name")}</label>
+              <input className={inputClass} value={form.businessName} onChange={(e) => set("businessName", e.target.value)} placeholder={t("Your business name")} required />
             </div>
             <div>
-              <label className={labelClass}>What does your business do?</label>
-              <textarea className={textareaClass} value={form.whatTheyDo} onChange={(e) => set("whatTheyDo", e.target.value)} placeholder="Describe what you do and how you deliver value" required />
+              <label className={labelClass}>{t("What does your business do?")}</label>
+              <textarea className={textareaClass} value={form.whatTheyDo} onChange={(e) => set("whatTheyDo", e.target.value)} placeholder={t("Describe what you do and how you deliver value")} required />
             </div>
             <div>
-              <label className={labelClass}>Who do you serve?</label>
-              <textarea className={textareaClass} value={form.whoTheyServe} onChange={(e) => set("whoTheyServe", e.target.value)} placeholder="Your ideal client · who they are, what they need" required />
+              <label className={labelClass}>{t("Who do you serve?")}</label>
+              <textarea className={textareaClass} value={form.whoTheyServe} onChange={(e) => set("whoTheyServe", e.target.value)} placeholder={t("Your ideal client · who they are, what they need")} required />
             </div>
             <div>
-              <label className={labelClass}>How long have you been trading?</label>
-              <input className={inputClass} value={form.howLongTrading} onChange={(e) => set("howLongTrading", e.target.value)} placeholder="e.g. 2 years, 6 months" required />
+              <label className={labelClass}>{t("How long have you been trading?")}</label>
+              <input className={inputClass} value={form.howLongTrading} onChange={(e) => set("howLongTrading", e.target.value)} placeholder={t("e.g. 2 years, 6 months")} required />
             </div>
             <div>
-              <label className={labelClass}>Current revenue (monthly or annual)</label>
-              <input className={inputClass} value={form.currentRevenue} onChange={(e) => set("currentRevenue", e.target.value)} placeholder="e.g. $5k/month, $80k/year" required />
+              <label className={labelClass}>{t("Current revenue (monthly or annual)")}</label>
+              <input className={inputClass} value={form.currentRevenue} onChange={(e) => set("currentRevenue", e.target.value)} placeholder={t("e.g. $5k/month, $80k/year")} required />
             </div>
             <div>
-              <label className={labelClass}>Revenue goal</label>
-              <input className={inputClass} value={form.revenueGoal} onChange={(e) => set("revenueGoal", e.target.value)} placeholder="What revenue do you want to reach and by when?" required />
+              <label className={labelClass}>{t("Revenue goal")}</label>
+              <input className={inputClass} value={form.revenueGoal} onChange={(e) => set("revenueGoal", e.target.value)} placeholder={t("What revenue do you want to reach and by when?")} required />
             </div>
           </div>
         )}
@@ -154,20 +158,20 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
         {section === 2 && (
           <div className="space-y-6">
             <div>
-              <label className={labelClass}>What is your biggest challenge right now?</label>
-              <textarea className={textareaClass} value={form.biggestChallenge} onChange={(e) => set("biggestChallenge", e.target.value)} placeholder="Be as specific and honest as you can" required />
+              <label className={labelClass}>{t("What is your biggest challenge right now?")}</label>
+              <textarea className={textareaClass} value={form.biggestChallenge} onChange={(e) => set("biggestChallenge", e.target.value)} placeholder={t("Be as specific and honest as you can")} required />
             </div>
             <div>
-              <label className={labelClass}>What have you tried to address it?</label>
-              <textarea className={textareaClass} value={form.whatTheyTried} onChange={(e) => set("whatTheyTried", e.target.value)} placeholder="What approaches, strategies or tools have you already tested?" required />
+              <label className={labelClass}>{t("What have you tried to address it?")}</label>
+              <textarea className={textareaClass} value={form.whatTheyTried} onChange={(e) => set("whatTheyTried", e.target.value)} placeholder={t("What approaches, strategies or tools have you already tested?")} required />
             </div>
             <div>
-              <label className={labelClass}>What is currently working in your business?</label>
-              <textarea className={textareaClass} value={form.whatIsWorking} onChange={(e) => set("whatIsWorking", e.target.value)} placeholder="What's generating results or momentum?" required />
+              <label className={labelClass}>{t("What is currently working in your business?")}</label>
+              <textarea className={textareaClass} value={form.whatIsWorking} onChange={(e) => set("whatIsWorking", e.target.value)} placeholder={t("What's generating results or momentum?")} required />
             </div>
             <div>
-              <label className={labelClass}>What is not working?</label>
-              <textarea className={textareaClass} value={form.whatIsNot} onChange={(e) => set("whatIsNot", e.target.value)} placeholder="Where are you stuck, leaking energy or getting poor results?" required />
+              <label className={labelClass}>{t("What is not working?")}</label>
+              <textarea className={textareaClass} value={form.whatIsNot} onChange={(e) => set("whatIsNot", e.target.value)} placeholder={t("Where are you stuck, leaking energy or getting poor results?")} required />
             </div>
           </div>
         )}
@@ -176,16 +180,16 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
         {section === 3 && (
           <div className="space-y-6">
             <div>
-              <label className={labelClass}>What tools do you currently use?</label>
-              <textarea className={textareaClass} value={form.currentTools} onChange={(e) => set("currentTools", e.target.value)} placeholder="CRM, project management, email, scheduling · list everything" required />
+              <label className={labelClass}>{t("What tools do you currently use?")}</label>
+              <textarea className={textareaClass} value={form.currentTools} onChange={(e) => set("currentTools", e.target.value)} placeholder={t("CRM, project management, email, scheduling · list everything")} required />
             </div>
             <div>
-              <label className={labelClass}>Your team situation</label>
-              <textarea className={textareaClass} value={form.teamSituation} onChange={(e) => set("teamSituation", e.target.value)} placeholder="Solo? VA? Team? Who helps you and what do they do?" required />
+              <label className={labelClass}>{t("Your team situation")}</label>
+              <textarea className={textareaClass} value={form.teamSituation} onChange={(e) => set("teamSituation", e.target.value)} placeholder={t("Solo? VA? Team? Who helps you and what do they do?")} required />
             </div>
             <div>
-              <label className={labelClass}>Content platforms</label>
-              <textarea className={textareaClass} value={form.contentPlatforms} onChange={(e) => set("contentPlatforms", e.target.value)} placeholder="Where do you create and publish content? How often?" required />
+              <label className={labelClass}>{t("Content platforms")}</label>
+              <textarea className={textareaClass} value={form.contentPlatforms} onChange={(e) => set("contentPlatforms", e.target.value)} placeholder={t("Where do you create and publish content? How often?")} required />
             </div>
           </div>
         )}
@@ -194,20 +198,20 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
         {section === 4 && (
           <div className="space-y-6">
             <div>
-              <label className={labelClass}>How many hours per week do you work?</label>
+              <label className={labelClass}>{t("How many hours per week do you work?")}</label>
               <input
                 type="number"
                 className={inputClass}
                 value={form.workingHoursPerWeek}
                 onChange={(e) => set("workingHoursPerWeek", e.target.value)}
-                placeholder="e.g. 40"
+                placeholder={t("e.g. 40")}
                 min={1}
                 max={100}
                 required
               />
             </div>
             <div>
-              <label className={labelClass}>Energy level · {form.energyLevel}/10</label>
+              <label className={labelClass}>{t("Energy level")} · {form.energyLevel}/10</label>
               <p className="text-xs text-[#8C8277] mb-3">
                 How would you rate your current energy and motivation as a founder?
               </p>
@@ -225,8 +229,8 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
               </div>
             </div>
             <div>
-              <label className={labelClass}>What is your biggest personal block as a founder?</label>
-              <textarea className={textareaClass} value={form.biggestPersonalBlock} onChange={(e) => set("biggestPersonalBlock", e.target.value)} placeholder="Fear, perfectionism, visibility, delegation · be honest" required />
+              <label className={labelClass}>{t("What is your biggest personal block as a founder?")}</label>
+              <textarea className={textareaClass} value={form.biggestPersonalBlock} onChange={(e) => set("biggestPersonalBlock", e.target.value)} placeholder={t("Fear, perfectionism, visibility, delegation · be honest")} required />
             </div>
           </div>
         )}
@@ -235,20 +239,20 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
         {section === 5 && (
           <div className="space-y-6">
             <div>
-              <label className={labelClass}>Goal 1</label>
-              <input className={inputClass} value={form.goalOne} onChange={(e) => set("goalOne", e.target.value)} placeholder="Your first key goal for this programme" required />
+              <label className={labelClass}>{t("Goal 1")}</label>
+              <input className={inputClass} value={form.goalOne} onChange={(e) => set("goalOne", e.target.value)} placeholder={t("Your first key goal for this programme")} required />
             </div>
             <div>
-              <label className={labelClass}>Goal 2</label>
-              <input className={inputClass} value={form.goalTwo} onChange={(e) => set("goalTwo", e.target.value)} placeholder="Your second goal" required />
+              <label className={labelClass}>{t("Goal 2")}</label>
+              <input className={inputClass} value={form.goalTwo} onChange={(e) => set("goalTwo", e.target.value)} placeholder={t("Your second goal")} required />
             </div>
             <div>
-              <label className={labelClass}>Goal 3</label>
-              <input className={inputClass} value={form.goalThree} onChange={(e) => set("goalThree", e.target.value)} placeholder="Your third goal" required />
+              <label className={labelClass}>{t("Goal 3")}</label>
+              <input className={inputClass} value={form.goalThree} onChange={(e) => set("goalThree", e.target.value)} placeholder={t("Your third goal")} required />
             </div>
             <div>
-              <label className={labelClass}>What does success look like in 6 months?</label>
-              <textarea className={textareaClass} value={form.successIn6Months} onChange={(e) => set("successIn6Months", e.target.value)} placeholder="Paint the picture · what has changed in your business and your life?" required />
+              <label className={labelClass}>{t("What does success look like in 6 months?")}</label>
+              <textarea className={textareaClass} value={form.successIn6Months} onChange={(e) => set("successIn6Months", e.target.value)} placeholder={t("Paint the picture · what has changed in your business and your life?")} required />
             </div>
           </div>
         )}
@@ -260,25 +264,35 @@ export function IntakeForm({ clientId, firstName, token }: Props) {
               This helps us create personalised content for you
             </p>
             <div>
-              <label className={labelClass}>A personal story that shaped how you do business</label>
-              <textarea className={textareaClass} value={form.personalStory} onChange={(e) => set("personalStory", e.target.value)} placeholder="Share a moment, experience or turning point that defines your approach" required />
+              <label className={labelClass}>{t("A personal story that shaped how you do business")}</label>
+              <textarea className={textareaClass} value={form.personalStory} onChange={(e) => set("personalStory", e.target.value)} placeholder={t("Share a moment, experience or turning point that defines your approach")} required />
             </div>
             <div>
-              <label className={labelClass}>What do your clients say about working with you?</label>
-              <textarea className={textareaClass} value={form.clientsFeedback} onChange={(e) => set("clientsFeedback", e.target.value)} placeholder="Share feedback, testimonials or recurring themes" required />
+              <label className={labelClass}>{t("What do your clients say about working with you?")}</label>
+              <textarea className={textareaClass} value={form.clientsFeedback} onChange={(e) => set("clientsFeedback", e.target.value)} placeholder={t("Share feedback, testimonials or recurring themes")} required />
             </div>
             <div>
-              <label className={labelClass}>What do you believe about your industry that most people disagree with?</label>
-              <textarea className={textareaClass} value={form.industryBelief} onChange={(e) => set("industryBelief", e.target.value)} placeholder="Your contrarian take · be bold and specific" required />
+              <label className={labelClass}>{t("What do you believe about your industry that most people disagree with?")}</label>
+              <textarea className={textareaClass} value={form.industryBelief} onChange={(e) => set("industryBelief", e.target.value)} placeholder={t("Your contrarian take · be bold and specific")} required />
             </div>
             <div>
-              <label className={labelClass}>What does your daily routine look like?</label>
-              <textarea className={textareaClass} value={form.dailyRoutine} onChange={(e) => set("dailyRoutine", e.target.value)} placeholder="Morning to evening · what does a typical day look like?" required />
+              <label className={labelClass}>{t("What does your daily routine look like?")}</label>
+              <textarea className={textareaClass} value={form.dailyRoutine} onChange={(e) => set("dailyRoutine", e.target.value)} placeholder={t("Morning to evening · what does a typical day look like?")} required />
             </div>
             <div>
-              <label className={labelClass}>What are you most proud of in your business?</label>
-              <textarea className={textareaClass} value={form.mostProudOf} onChange={(e) => set("mostProudOf", e.target.value)} placeholder="Achievements, milestones, moments that matter" required />
+              <label className={labelClass}>{t("What are you most proud of in your business?")}</label>
+              <textarea className={textareaClass} value={form.mostProudOf} onChange={(e) => set("mostProudOf", e.target.value)} placeholder={t("Achievements, milestones, moments that matter")} required />
             </div>
+            {extraQuestions.map((q) => (
+              <div key={q.id}>
+                <label className={labelClass}>{q.label}</label>
+                {q.long ? (
+                  <textarea className={textareaClass} value={extra[q.id] ?? ""} onChange={(e) => setExtra((x) => ({ ...x, [q.id]: e.target.value }))} />
+                ) : (
+                  <input className={inputClass} value={extra[q.id] ?? ""} onChange={(e) => setExtra((x) => ({ ...x, [q.id]: e.target.value }))} />
+                )}
+              </div>
+            ))}
           </div>
         )}
       </div>
