@@ -33,6 +33,10 @@ export async function register() {
       `CREATE TABLE IF NOT EXISTS "ActivityLog" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "kind" TEXT NOT NULL DEFAULT 'action', "summary" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ActivityLog_pkey" PRIMARY KEY ("id"))`
     );
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ActivityLog_clientProfileId_createdAt_idx" ON "ActivityLog"("clientProfileId", "createdAt")`);
+    await prisma.$executeRawUnsafe(
+      `CREATE TABLE IF NOT EXISTS "ClientNote" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "checkInId" TEXT, "body" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ClientNote_pkey" PRIMARY KEY ("id"))`
+    );
+    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
