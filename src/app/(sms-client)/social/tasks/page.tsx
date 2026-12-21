@@ -9,7 +9,7 @@ export default async function SmsTasksPage() {
   if (!session.clientProfileId) redirect("/login");
 
   const tasks = await prisma.task.findMany({
-    where: { clientProfileId: session.clientProfileId },
+    where: { clientProfileId: session.clientProfileId, assignedTo: "client" }, // never show the founder's own tasks
     orderBy: [{ completed: "asc" }, { dueDate: "asc" }, { createdAt: "desc" }],
   });
 

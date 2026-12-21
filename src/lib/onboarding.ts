@@ -1,7 +1,14 @@
 import { prisma } from "@/lib/db";
 
-export const CONSULTING_STEP_COUNT = 6;
+export const CONSULTING_STEP_COUNT = 5;
 export const SOCIAL_STEP_COUNT = 6;
+
+export const isSocialPkg = (pkg?: string | null) => pkg === "social" || pkg === "sms";
+
+// Step numbers differ by package because consulting has no separate goal-setting step.
+export function stepNumber(pkg: string | null | undefined, what: "ig" | "call") {
+  return isSocialPkg(pkg) ? (what === "ig" ? 5 : 6) : what === "ig" ? 4 : 5;
+}
 
 export function stepCountFor(pkg?: string | null) {
   return pkg === "social" || pkg === "sms" ? SOCIAL_STEP_COUNT : CONSULTING_STEP_COUNT;
@@ -54,13 +61,23 @@ export async function syncOnboardingSteps(clientProfileId: string): Promise<bool
   const types = new Set(qrs.map((q) => q.type));
   const igOk = !!sms?.instagramConnection?.connected;
   const todo: number[] = [];
-  const social = profile.package === "social" || profile.package === "sms";
-  if (profile.businessContext_?.submittedAt || (social && profile.socialMediaIntake?.submittedAt) || types.has("business_onboarding") || types.has("social_onboarding")) todo.push(3);
-  if (types.has("goal_setting") || types.has("social_goal_setting")) todo.push(4);
-  if (igOk) todo.push(5);
-  if (calls > 0) todo.push(6);
+  const social = isSocialPkg(profile.package);
+  const legacyDone = types.has("consulting_onboarding") || types.has("business_onboarding");
+  if (social) {
+    if (profile.businessContext_?.submittedAt || profile.socialMediaIntake?.submittedAt || types.has("social_onboarding")) todo.push(3);
+    if (types.has("social_goal_setting")) todo.push(4);
+  } else if (legacyDone || profile.businessContext_?.submittedAt) {
+    todo.push(3);
+  }
+  if (igOk) todo.push(stepNumber(profile.package, "ig"));
+  if (calls > 0) todo.push(stepNumber(profile.package, "call"));
   for (const s of todo) await completeOnboardingStep(clientProfileId, s);
   return todo.length > 0;
+}
+
+async function pkgOf(clientProfileId: string) {
+  const c = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { package: true } });
+  return c?.package ?? null;
 }
 
 async function nameOf(clientProfileId: string) {
@@ -85,7 +102,7 @@ export async function afterOnboardingQuestionnaire(clientProfileId: string, whic
 export async function notifyIgConnected(smsProfileClientId: string | null | undefined, username?: string) {
   if (!smsProfileClientId) return;
   const who = await nameOf(smsProfileClientId);
-  await completeOnboardingStep(smsProfileClientId, 5).catch(() => {});
+  await completeOnboardingStep(smsProfileClientId, stepNumber(await pkgOf(smsProfileClientId), "ig")).catch(() => {});
   await notifyFounder({
     kind: "instagram-connected",
     title: `${who.split(" (")[0]} connected Instagram${username ? ` (@${username})` : ""}`,
@@ -97,7 +114,7 @@ export async function notifyIgConnected(smsProfileClientId: string | null | unde
 // Client says they've booked their first call.
 export async function clientBookedFirstCall(clientProfileId: string) {
   const who = await nameOf(clientProfileId);
-  await completeOnboardingStep(clientProfileId, 6).catch(() => {});
+  await completeOnboardingStep(clientProfileId, stepNumber(await pkgOf(clientProfileId), "call")).catch(() => {});
   await notifyFounder({
     kind: "call-booked",
     title: `${who.split(" (")[0]} booked their first call`,

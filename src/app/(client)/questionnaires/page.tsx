@@ -12,13 +12,6 @@ const QUESTIONNAIRE_TYPES = [
     icon: "🏢",
   },
   {
-    type: "goal_setting",
-    title: "Goal Setting",
-    description: "Define your goals for our work together so we can measure real progress.",
-    estimatedMins: 10,
-    icon: "🎯",
-  },
-  {
     type: "social_onboarding",
     title: "Social Media Onboarding",
     description: "Your current social presence, content approach, and what's working.",

@@ -8,7 +8,7 @@ export async function completeTask(taskId: string) {
   const session = await requireAuth("client");
 
   const task = await prisma.task.findUnique({ where: { id: taskId } });
-  if (!task || task.clientProfileId !== session.clientProfileId) {
+  if (!task || task.clientProfileId !== session.clientProfileId || task.assignedTo !== "client") {
     throw new Error("Not authorised");
   }
 
@@ -88,7 +88,7 @@ export async function updateClientTask(
   const session = await requireAuth("client");
 
   const task = await prisma.task.findUnique({ where: { id: taskId } });
-  if (!task || task.clientProfileId !== session.clientProfileId) {
+  if (!task || task.clientProfileId !== session.clientProfileId || task.assignedTo !== "client") {
     return { error: "Not authorised." };
   }
 
@@ -112,7 +112,7 @@ export async function reopenTask(taskId: string) {
   const session = await requireAuth("client");
 
   const task = await prisma.task.findUnique({ where: { id: taskId } });
-  if (!task || task.clientProfileId !== session.clientProfileId) {
+  if (!task || task.clientProfileId !== session.clientProfileId || task.assignedTo !== "client") {
     throw new Error("Not authorised");
   }
 

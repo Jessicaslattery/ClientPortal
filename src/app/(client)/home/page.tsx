@@ -16,7 +16,7 @@ export default async function ClientHomePage() {
   const profile = await prisma.clientProfile.findUnique({
     where: { id: session.clientProfileId },
     include: {
-      tasks: { where: { completed: false } },
+      tasks: { where: { completed: false, assignedTo: "client" } },
       calls: {
         where: { scheduledAt: { gte: new Date() } },
         orderBy: { scheduledAt: "asc" },
@@ -63,6 +63,7 @@ export default async function ClientHomePage() {
   const completedTasksThisWeek = await prisma.task.count({
     where: {
       clientProfileId: profile.id,
+      assignedTo: "client",
       completed: true,
       completedAt: { gte: weekStart },
     },

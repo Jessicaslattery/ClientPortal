@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { generateOnboardingContext } from "@/lib/agent";
 import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
+import { ONBOARDING_PARTS, partType } from "@/lib/onboardingParts";
 
 // Collect all form fields into a JSON object
 function collectFormData(formData: FormData): Record<string, string | boolean> {
@@ -89,48 +90,46 @@ export async function submitConsultingOnboarding(
   const cid = session.clientProfileId;
   if (!cid) return { error: "Client profile not found." };
 
+  const part = String(formData.get("part") ?? "");
+  if (!ONBOARDING_PARTS.some((p) => p.id === part)) return { error: "Unknown section." };
+  formData.delete("part");
   const answers = collectFormData(formData);
 
+  // Save this part on its own (replacing any earlier save of the same part)
+  await prisma.questionnaireResponse.deleteMany({ where: { clientProfileId: cid, type: partType(part) } });
   await prisma.questionnaireResponse.create({
-    data: {
-      clientProfileId: cid,
-      type: "consulting_onboarding",
-      answersJson: JSON.stringify(answers),
-    },
+    data: { clientProfileId: cid, type: partType(part), answersJson: JSON.stringify(answers) },
   });
 
-  // Map key fields to BusinessContextIntake for AI context generation
-  const str = (key: string) => (answers[key] as string) ?? "";
+  // Merge every saved part into one set of answers
+  const rows = await prisma.questionnaireResponse.findMany({
+    where: { clientProfileId: cid, type: { startsWith: "consulting_onboarding_" } },
+  });
+  const merged: Record<string, string | boolean> = {};
+  for (const r of rows) {
+    try { Object.assign(merged, JSON.parse(r.answersJson)); } catch { /* skip bad row */ }
+  }
+  const donePartIds = new Set(rows.map((r) => r.type.replace("consulting_onboarding_", "")));
+  const complete = ONBOARDING_PARTS.every((p) => donePartIds.has(p.id));
+
+  const str = (key: string) => (merged[key] as string) ?? "";
+  const data = {
+    whatTheyDo: str("businessDescription"),
+    whoTheyServe: str("idealClientProfile"),
+    currentRevenue: str("avgMonthlyRevenue"),
+    biggestChallenge: str("biggestBottleneck"),
+    whatTheyTried: str("whatTried"),
+    teamSituation: str("teamList"),
+    goalOne: str("primaryGoal") || str("firstPriority"),
+    goalTwo: str("vision12Months"),
+    successIn6Months: str("win6Months"),
+  };
   await prisma.businessContextIntake.upsert({
     where: { clientProfileId: cid },
-    update: {
-      whatTheyDo: str("businessDescription"),
-      whoTheyServe: str("idealClientProfile"),
-      currentRevenue: str("avgMonthlyRevenue"),
-      biggestChallenge: str("biggestBottleneck"),
-      whatTheyTried: str("whatTried"),
-      teamSituation: str("teamList"),
-      goalOne: str("firstPriority"),
-      goalTwo: str("vision12Months"),
-      successIn6Months: str("win6Months"),
-      submittedAt: new Date(),
-    },
-    create: {
-      clientProfileId: cid,
-      whatTheyDo: str("businessDescription"),
-      whoTheyServe: str("idealClientProfile"),
-      currentRevenue: str("avgMonthlyRevenue"),
-      biggestChallenge: str("biggestBottleneck"),
-      whatTheyTried: str("whatTried"),
-      teamSituation: str("teamList"),
-      goalOne: str("firstPriority"),
-      goalTwo: str("vision12Months"),
-      successIn6Months: str("win6Months"),
-      submittedAt: new Date(),
-    },
+    update: data,
+    create: { clientProfileId: cid, ...data },
   });
 
-  // Update profile with any direct fields
   const updates: Record<string, string> = {};
   if (str("mobile")) updates.phone = str("mobile");
   if (str("instagram")) updates.instagram = str("instagram");
@@ -139,14 +138,19 @@ export async function submitConsultingOnboarding(
     await prisma.clientProfile.update({ where: { id: cid }, data: updates });
   }
 
-  try { await generateOnboardingContext(cid); } catch { /* don't fail */ }
+  if (complete) {
+    await prisma.businessContextIntake.update({ where: { clientProfileId: cid }, data: { submittedAt: new Date() } });
+    await prisma.questionnaireResponse.deleteMany({ where: { clientProfileId: cid, type: "consulting_onboarding" } });
+    await prisma.questionnaireResponse.create({
+      data: { clientProfileId: cid, type: "consulting_onboarding", answersJson: JSON.stringify(merged) },
+    });
+    try { await generateOnboardingContext(cid); } catch { /* don't fail */ }
+    await prisma.clientProfile.update({ where: { id: cid }, data: { onboardingComplete: true } });
+    await afterOnboardingQuestionnaire(cid, "onboarding");
+    redirect("/home");
+  }
 
-  await prisma.clientProfile.update({
-    where: { id: cid },
-    data: { onboardingComplete: true },
-  });
-
-  redirect("/home");
+  redirect("/onboarding");
 }
 
 export async function submitOnboardingAction(

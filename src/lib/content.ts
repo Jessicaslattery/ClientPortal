@@ -17,7 +17,6 @@ export const DEFAULT_STEPS = [
   "Welcome video",
   "App walkthrough",
   "Onboarding questionnaire",
-  "Goal setting questionnaire",
   "Instagram connected",
   "First call booked",
 ];

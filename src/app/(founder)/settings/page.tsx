@@ -103,7 +103,7 @@ export default async function SettingsPage() {
           {field("onboarding:welcomeVideoUrl", "Welcome video link (shown to every new client)", 1, "Paste a YouTube, Loom or Vimeo link. A client's own link on their profile overrides this.")}
           {field("onboarding:walkthroughUrl", "App walkthrough link", 1)}
           {field("onboarding:bookingUrl", "Calendar link for booking the first call", 1, "Leave blank to use the built-in link.")}
-          {field("onboarding:steps:consulting", "Consulting clients (6 steps, one per line)", 6)}
+          {field("onboarding:steps:consulting", "Consulting clients (5 steps, one per line)", 5)}
           {field("onboarding:steps:social", "Social clients (6 steps, one per line)", 6)}
           <p className="text-xs text-[#7a7268]">Built-in: {DEFAULT_STEPS.join(" / ")}</p>
         </section>

@@ -13,6 +13,7 @@ export type StartStep = {
   href?: string;
   external?: boolean;
   kind: "link" | "seen1" | "seen2" | "booked";
+  subs?: { id: string; title: string; mins: number; done: boolean; href: string }[];
 };
 
 function embedUrl(url: string): string | null {
@@ -79,6 +80,7 @@ export function GettingStarted({ steps: serverSteps }: { steps: StartStep[] }) {
       <div className="space-y-1">
         {steps.map((s, i) => {
           const isVideo = s.kind === "seen1" || s.kind === "seen2";
+          const hasSubs = !!s.subs;
           const isOpen = open === s.step;
           return (
             <div key={s.step} className={`py-3 border-b border-[#F5F0E8] last:border-0 ${pending ? "opacity-60" : ""}`}>
@@ -90,7 +92,11 @@ export function GettingStarted({ steps: serverSteps }: { steps: StartStep[] }) {
                   <p className={`text-sm ${s.done ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>{s.title}</p>
                   {!s.done && <p className="text-xs text-[#7B746B] mt-0.5">{s.desc}</p>}
                 </div>
-                {isVideo ? (
+                {hasSubs ? (
+                  <button onClick={() => setOpen(isOpen ? null : s.step)} className="text-xs px-3 py-1.5 rounded-lg bg-[#1A1917] text-white shrink-0">
+                    {isOpen ? "Close ▲" : `${s.subs!.filter((x) => x.done).length}/${s.subs!.length} done ▼`}
+                  </button>
+                ) : isVideo ? (
                   <button onClick={() => setOpen(isOpen ? null : s.step)} className="text-xs px-3 py-1.5 rounded-lg border border-[#EDEBE6] text-[#1A1917] shrink-0">
                     {isOpen ? "Close ▲" : s.done ? "Watch again ▼" : "Watch ▼"}
                   </button>
@@ -109,6 +115,17 @@ export function GettingStarted({ steps: serverSteps }: { steps: StartStep[] }) {
                   </div>
                 )}
               </div>
+              {hasSubs && isOpen && (
+                <div className="ml-9 mt-3 space-y-1.5">
+                  {s.subs!.map((x) => (
+                    <Link key={x.id} href={x.href} className="flex items-center gap-3 rounded-xl border border-[#EDEBE6] px-3 py-2 hover:border-[#1A1917] transition-colors">
+                      <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[8px] shrink-0 ${x.done ? "bg-[#2D6A4F] text-white" : "bg-[#EDEBE6] text-transparent"}`}>✓</span>
+                      <span className={`flex-1 text-xs ${x.done ? "text-[#b0a89e]" : "text-[#1A1917]"}`}>{x.title}</span>
+                      <span className="text-[10px] text-[#b0a89e]">{x.mins} min · {x.done ? "Edit" : "Start"}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
               {isVideo && isOpen && (
                 <div className="ml-9">
                   <VideoPanel url={s.href} label={s.kind === "seen1" ? "Welcome video" : "App walkthrough"} />
