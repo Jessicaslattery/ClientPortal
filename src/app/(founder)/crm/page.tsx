@@ -19,7 +19,7 @@ export default async function CRMPage() {
     industry: l.industry,
     source: l.source,
     status: l.status as Lead["status"],
-    assignedTo: (l.assignedTo as "Jess" | "Lovisa") ?? "Jess",
+    assignedTo: l.assignedTo ?? "Jess",
     notes: l.notes,
     lastContactedAt: l.lastContactedAt?.toISOString() ?? undefined,
     nextFollowUp: l.nextFollowUp?.toISOString() ?? undefined,

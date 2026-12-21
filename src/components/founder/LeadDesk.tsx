@@ -22,7 +22,7 @@ export type Lead = {
   instagram?: string;
   status: LeadStatus;
   source: string;
-  assignedTo: "Jess" | "Lovisa";
+  assignedTo: string;
   notes: string;
   lastContactedAt?: string;
   nextFollowUp?: string;
@@ -393,19 +393,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
               />
             </div>
           ))}
-          <div>
-            <label className="block text-[9px] tracking-[0.18em] text-[#7a7268] mb-1.5">Assign to</label>
-            <div className="flex gap-3">
-              {["Jess", "Lovisa"].map((n) => (
-                <label key={n} className="flex-1 cursor-pointer">
-                  <input type="radio" name="assignedTo" value={n} defaultChecked={n === "Jess"} className="sr-only peer" />
-                  <span className="block py-2.5 text-sm border border-[#EDEBE6] rounded text-[#7a7268] text-center peer-checked:border-[#8C735A] peer-checked:text-[#1A1917] hover:border-[#8C735A] transition-colors">
-                    {n}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </div>
+          <input type="hidden" name="assignedTo" value="Jess" />
           {addState.error && <p className="text-xs text-red-600">{addState.error}</p>}
           <button type="submit" disabled={addPending} className="w-full py-2.5 text-xs tracking-[0.1em] bg-[#1A1917] text-white rounded hover:bg-[#2a2520] transition-colors mt-2 disabled:opacity-40">
             {addPending ? "Adding…" : "Add Lead"}
