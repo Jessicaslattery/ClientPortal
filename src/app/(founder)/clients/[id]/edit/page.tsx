@@ -117,6 +117,19 @@ export default async function EditClientPage({
             </div>
           </div>
           <div>
+            <label className="block text-xs tracking-[0.12em] text-[#7a7268] mb-1.5">Portal type</label>
+            <input type="hidden" name="portalTypeBefore" value={client.package} />
+            <select
+              name="portalType"
+              defaultValue={client.package}
+              className="w-full appearance-none rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm focus:outline-none focus:border-[#C8B89A] transition-colors cursor-pointer"
+            >
+              <option value="consulting">Full portal: consulting plus all socials (weekly calls)</option>
+              <option value="sms">Socials-only portal (1 call a month)</option>
+            </select>
+            <p className="text-[10px] text-[#b0a89e] mt-1.5">Decides which portal the client sees and which list they appear in on the Deliverables Tracker.</p>
+          </div>
+          <div>
             <label className="block text-xs tracking-[0.12em] text-[#7a7268] mb-1.5">
               Weekly investment ($) <span className="normal-case tracking-normal text-[#b0a89e]">(optional)</span>
             </label>

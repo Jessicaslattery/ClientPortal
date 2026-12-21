@@ -34,11 +34,15 @@ export async function updateClientAction(clientProfileId: string, formData: Form
 
   if (!founderName || !businessName || !email) return;
 
-  // Only change the portal type when the package itself was changed, so saving other
-  // details never flips an existing client between portals.
+  // Portal type: an explicit change wins; otherwise it only follows the package when the package itself changed,
+  // so saving other details never flips an existing client between portals.
   const before = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { tier: true } });
   const newTier = packageName || "GROWTH";
-  const packageUpdate = before && before.tier !== newTier ? { package: await packageTypeFor(packageName) } : {};
+  const portalType = (formData.get("portalType") as string) === "sms" ? "sms" : "consulting";
+  const portalBefore = formData.get("portalTypeBefore") as string | null;
+  let packageUpdate: { package?: string } = {};
+  if (portalBefore && portalType !== portalBefore) packageUpdate = { package: portalType };
+  else if (before && before.tier !== newTier) packageUpdate = { package: await packageTypeFor(packageName) };
 
   await prisma.clientProfile.update({
     where: { id: clientProfileId },

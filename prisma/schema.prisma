@@ -1126,7 +1126,11 @@ model SocialPlanTracker {
   accountAuditStatus    String  @default("not_started") // quarterly
   competitorAuditStatus String  @default("not_started") // quarterly
   // consulting-specific
-  weeklyCallsStatus     String  @default("not_started") // consulting: weekly calls (tracked monthly)
+  weeklyCallsStatus     String  @default("not_started") // legacy single weekly-calls tick (replaced by the four below)
+  weeklyCall1Status     String  @default("not_started") // consulting: weekly call, week 1
+  weeklyCall2Status     String  @default("not_started")
+  weeklyCall3Status     String  @default("not_started")
+  weeklyCall4Status     String  @default("not_started")
   roadmap90Status       String  @default("not_started") // quarterly
   businessAuditStatus   String  @default("not_started") // quarterly
   healthCheckStatus     String  @default("not_started") // weekly check-in (tracked monthly)

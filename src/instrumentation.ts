@@ -6,6 +6,11 @@ export async function register() {
   try {
     const { prisma } = await import("@/lib/db");
     await prisma.$executeRawUnsafe(`ALTER TABLE "Call" ADD COLUMN IF NOT EXISTS "meetUrl" TEXT`);
+    for (const n of [1, 2, 3, 4]) {
+      await prisma.$executeRawUnsafe(
+        `ALTER TABLE "SocialPlanTracker" ADD COLUMN IF NOT EXISTS "weeklyCall${n}Status" TEXT NOT NULL DEFAULT 'not_started'`
+      );
+    }
     await prisma.$executeRawUnsafe(
       `CREATE TABLE IF NOT EXISTS "AppContent" ("key" TEXT NOT NULL, "value" TEXT NOT NULL, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "AppContent_pkey" PRIMARY KEY ("key"))`
     );
