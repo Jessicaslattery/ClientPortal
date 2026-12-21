@@ -49,21 +49,22 @@ const PRIMARY_NAV = [
 const ALL_NAV = [
   { label: "Home", href: "/home" },
   { label: "Business Health", href: "/health" },
-  { label: "Tasks", href: "/tasks" },
-  { label: "Roadmap", href: "/roadmap" },
   { label: "Goals", href: "/goals" },
-  { label: "Social Plan", href: "/social-plan" },
-  { label: "Content Calendar", href: "/content-calendar" },
-  { label: "Analytics", href: "/analytics-report" },
-  { label: "Account Audit", href: "/social-audit" },
+  { label: "Roadmap", href: "/roadmap" },
   { label: "Business Audit", href: "/business-audit" },
-  { label: "Instagram", href: "/ig-analytics" },
-  { label: "Messages", href: "/messages" },
-  { label: "Check-in", href: "/check-in" },
-  { label: "Wins", href: "/wins" },
-  { label: "Meetings", href: "/meetings" },
-  { label: "Questionnaires", href: "/questionnaires" },
   { label: "Session Notes", href: "/session-notes" },
+  { label: "Check-in", href: "/check-in" },
+  { label: "Social Plan", href: "/social-plan", feature: "social-strategy" },
+  { label: "Story Outlines", href: "/social-plan#story-outlines", feature: "social-strategy" },
+  { label: "Analytics", href: "/analytics-report", feature: "social-strategy" },
+  { label: "Account Audit", href: "/social-audit", feature: "social-strategy" },
+  { label: "Instagram Analytics", href: "/ig-analytics" },
+  { label: "Connect Instagram", href: "/ig-connect" },
+  { label: "Tasks", href: "/tasks" },
+  { label: "Messages", href: "/messages" },
+  { label: "Meetings", href: "/meetings" },
+  { label: "Wins", href: "/wins" },
+  { label: "Questionnaires", href: "/questionnaires" },
 ];
 
 export function MobileNav({
@@ -82,7 +83,9 @@ export function MobileNav({
     (item) => !hiddenTabs.includes(item.href.replace("/", ""))
   );
   const visibleAllNav = ALL_NAV.filter(
-    (item) => !hiddenTabs.includes(item.href.replace("/", ""))
+    (item) =>
+      !hiddenTabs.includes(item.href.split("#")[0].replace("/", "")) &&
+      !(item.feature && hiddenTabs.includes(item.feature))
   );
 
   return (
