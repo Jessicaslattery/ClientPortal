@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useRef, useEffect } from "react";
 import { updateTrackerStatusAction, updateTrackerNotesAction, carryForwardAction } from "@/app/(founder)/content-tracker/actions";
 import type { ClientRow } from "./ContentTrackerWrapper";
 
@@ -179,16 +179,48 @@ function StatusCell({ clientProfileId, month, field, value, completedAt, dueStat
 
 function NotesInlineCell({ clientProfileId, month, value }: { clientProfileId: string; month: string; value: string }) {
   const [notes, setNotes] = useState(value);
+  const [saved, setSaved] = useState<"idle" | "saving" | "saved">("idle");
+  const lastSaved = useRef(value);
+  const ref = useRef<HTMLTextAreaElement>(null);
   const [, startTransition] = useTransition();
+
+  // Grow with the text so longer notes are fully visible
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.max(48, el.scrollHeight)}px`;
+  }, [notes]);
+
+  function save() {
+    if (notes === lastSaved.current) return;
+    setSaved("saving");
+    startTransition(async () => {
+      await updateTrackerNotesAction(clientProfileId, month, notes);
+      lastSaved.current = notes;
+      setSaved("saved");
+      setTimeout(() => setSaved("idle"), 1500);
+    });
+  }
+
   return (
-    <input
-      value={notes}
-      onChange={(e) => setNotes(e.target.value)}
-      onBlur={() => startTransition(() => updateTrackerNotesAction(clientProfileId, month, notes))}
-      placeholder="Notes…"
-      className="w-full text-xs text-[#1A1917] placeholder:text-[#b0a89e] bg-transparent border-none outline-none ring-0 focus:outline-none focus:ring-0 focus:border-none px-3 py-2"
-      style={{ boxShadow: "none" }}
-    />
+    <div className="relative p-2">
+      <textarea
+        ref={ref}
+        value={notes}
+        onChange={(e) => { setNotes(e.target.value); if (saved !== "idle") setSaved("idle"); }}
+        onBlur={save}
+        rows={2}
+        placeholder="Add a note…"
+        className="block w-full resize-none rounded-xl bg-transparent px-3 py-2 text-xs leading-5 text-[#1A1917] placeholder:text-[#b0a89e] border border-transparent hover:bg-[#F9F7F4] focus:bg-white focus:border-[#C8B89A] focus:outline-none focus-visible:outline-none transition-colors"
+        style={{ boxShadow: "none" }}
+      />
+      {saved !== "idle" && (
+        <span className="pointer-events-none absolute bottom-3 right-4 text-[9px] text-[#2D6A4F]/80">
+          {saved === "saving" ? "Saving…" : "Saved"}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -203,7 +235,7 @@ function TrackerTable({ rows, month, deliverables, filter }: {
   const [y, m] = month.split("-").map(Number);
   const COL_W = 136;
   const NAME_W = 180;
-  const NOTES_W = 180;
+  const NOTES_W = 260;
 
   const filteredRows = rows.filter((row) => {
     if (filter === "all") return true;
@@ -222,7 +254,7 @@ function TrackerTable({ rows, month, deliverables, filter }: {
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#EDEBE6] bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-[#EDEBE6] bg-white [scrollbar-width:thin] [scrollbar-color:#DDD5C8_transparent]">
       <table style={{ minWidth: NAME_W + COL_W * deliverables.length + NOTES_W }} className="border-collapse w-full">
         <thead>
           <tr className="bg-[#F9F7F4]">
@@ -288,7 +320,7 @@ function TrackerTable({ rows, month, deliverables, filter }: {
                     </td>
                   );
                 })}
-                <td className={`${!isLast ? "border-b" : ""} border-[#EDEBE6]`} style={{ minWidth: NOTES_W }}>
+                <td className={`${!isLast ? "border-b" : ""} border-[#EDEBE6] align-middle`} style={{ minWidth: NOTES_W, height: 72 }}>
                   <NotesInlineCell clientProfileId={row.clientProfileId} month={month} value={row.notes} />
                 </td>
               </tr>
