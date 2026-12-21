@@ -68,3 +68,22 @@ export async function saveFormWordingAction(edits: Record<string, string>) {
   }
   revalidatePath("/", "layout");
 }
+
+export async function savePackagesAction(list: { name: string; type: string }[]): Promise<{ error?: string }> {
+  await requireAuth("founder");
+  const seen = new Set<string>();
+  const clean: { name: string; type: "consulting" | "sms" }[] = [];
+  for (const p of list) {
+    const name = (p.name ?? "").trim();
+    if (!name) continue;
+    if (seen.has(name.toLowerCase())) return { error: `"${name}" is listed twice.` };
+    seen.add(name.toLowerCase());
+    clean.push({ name, type: p.type === "sms" ? "sms" : "consulting" });
+  }
+  if (clean.length === 0) return { error: "Keep at least one package." };
+  const value = JSON.stringify(clean);
+  await prisma.appContent.upsert({ where: { key: "packages" }, create: { key: "packages", value }, update: { value } });
+  revalidatePath("/settings");
+  revalidatePath("/clients/new");
+  return {};
+}

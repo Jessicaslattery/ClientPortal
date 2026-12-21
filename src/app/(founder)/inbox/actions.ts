@@ -31,8 +31,7 @@ export async function sendFounderMessageAction(
   });
 
   if (first) await notifyClientOfMessage(clientProfileId, content || "Voice message");
-  revalidatePath("/inbox");
-  revalidatePath("/messages");
+  // No revalidatePath: the sender's screen already shows the message (see MessageThread).
   return { success: true };
 }
 
@@ -62,7 +61,7 @@ export async function deleteMessageForEveryoneAction(messageId: string): Promise
   revalidatePath("/inbox");
 }
 
-export async function markConversationUnreadAction(clientProfileId: string): Promise<void> {
+export async function markConversationUnreadAction(clientProfileId: string): Promise<{ ok: boolean }> {
   await requireAuth("founder");
 
   // Set the most recent client message back to unread so the conversation gets the unread badge
@@ -71,12 +70,13 @@ export async function markConversationUnreadAction(clientProfileId: string): Pro
     orderBy: { createdAt: "desc" },
   });
 
-  if (lastClientMsg) {
-    await prisma.message.update({
-      where: { id: lastClientMsg.id },
-      data: { read: false },
-    });
-  }
+  if (!lastClientMsg) return { ok: false }; // nothing from the client to mark unread
+
+  await prisma.message.update({
+    where: { id: lastClientMsg.id },
+    data: { read: false },
+  });
 
   revalidatePath("/inbox");
+  return { ok: true };
 }

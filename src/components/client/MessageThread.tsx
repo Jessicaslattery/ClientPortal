@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { sendMessage } from "@/app/(client)/messages/actions";
 import { toggleReactionAction } from "@/app/(client)/messages/react-action";
+import { ReactableMessage, applyToggle } from "@/components/MessageReactions";
 
 const EMOJI_CATEGORIES: { label: string; emojis: string[] }[] = [
   { label: "Recent", emojis: ["😊","😂","🙏","❤️","🔥","✅","👍","🎉","😍","🤔","💪","🙌"] },
@@ -17,7 +18,6 @@ const EMOJI_CATEGORIES: { label: string; emojis: string[] }[] = [
   { label: "Symbols", emojis: ["✅","❌","❓","❗","⭐","🌟","💫","✨","🔥","💥","❄️","🌈","♻️","🔁","🔂","▶️","⏸","⏹","⏺","⏭","⏮","⏩","⏪","🔀","🔃","🔄","⬆️","⬇️","⬅️","➡️","↗️","↘️","↙️","↖️","↕️","↔️","↩️","↪️","⤴️","⤵️","🔝","🔙","🔚","🔛","🔜","▪️","▫️","◾","◽","◼️","◻️","⚫","⚪","🟤","🔴","🟠","🟡","🟢","🔵","🟣","🔺","🔻","🔸","🔹","🔶","🔷","🔱","🔰","✳️","❇️","💠","Ⓜ️","🌀","💤","🆕","🆒","🆓","🆙","🆗","🆖","🆘","🆔","🆚","💟","♾","🔔","🔕","🔊","🔉","🔈","🔇","🔔","📣","📢","💬","💭","🗯","♩","♪","♫","♬","🎵","🎶","〽️","✔️","☑️","🔲","🔳","▶️","◀️","🔼","🔽"] },
 ];
 
-const QUICK_REACTIONS = ["❤️", "😂", "👍", "🔥", "😮", "🙏"];
 
 type Message = {
   id: string;
@@ -54,6 +54,30 @@ export function MessageThread({
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  // Pick up new messages from the other person (after an auto-refresh) while keeping
+  // any message we just sent that the server has not returned yet.
+  useEffect(() => {
+    setMessages((prev) => {
+      const pendingMine = prev.filter(
+        (m) =>
+          m.id.startsWith("temp-") &&
+          !initialMessages.some(
+            (s) =>
+              s.senderRole === m.senderRole &&
+              s.content === m.content &&
+              Math.abs(new Date(s.createdAt).getTime() - new Date(m.createdAt).getTime()) < 120000
+          )
+      );
+      return [...initialMessages, ...pendingMine];
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialMessages]);
+
+  function toggleReaction(id: string, emoji: string) {
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, reactions: applyToggle(m.reactions, emoji, "client") } : m)));
+    void toggleReactionAction(id, emoji);
+  }
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -170,11 +194,16 @@ export function MessageThread({
                 const isClient = msg.senderRole === "client";
                 const isVoice = msg.attachmentName === "voice-memo" && msg.attachmentUrl;
                 const msgReactions = msg.reactions ?? {};
-                const hasReactions = Object.keys(msgReactions).length > 0;
-                return (
+                                return (
                   <div key={msg.id} className={`group flex ${isClient ? "justify-end" : "justify-start"}`}>
                     <div className={`max-w-[72%] ${isClient ? "items-end" : "items-start"} flex flex-col gap-1`}>
-                      <div className="relative">
+                      <ReactableMessage
+                        reactions={msgReactions}
+                        myRole="client"
+                        align={isClient ? "right" : "left"}
+                        disabled={msg.id.startsWith("temp-")}
+                        onToggle={(emoji) => toggleReaction(msg.id, emoji)}
+                      >
                         <div className={`px-4 py-3 text-sm leading-6 ${
                           isClient
                             ? "bg-[#C8B89A]/15 rounded-2xl border border-[#C8B89A]/20 text-[#1A1917]"
@@ -195,38 +224,7 @@ export function MessageThread({
                             </>
                           )}
                         </div>
-                        {/* Quick reaction bar — appears on hover */}
-                        <div className={`absolute ${isClient ? "right-0" : "left-0"} -bottom-3 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex gap-0.5 bg-white border border-[#EDEBE6] rounded-full px-2 py-1 shadow-sm`}>
-                          {QUICK_REACTIONS.map((e) => (
-                            <button
-                              key={e}
-                              onClick={() => toggleReactionAction(msg.id, e)}
-                              className="text-base leading-none hover:scale-125 transition-transform"
-                              title={e}
-                            >
-                              {e}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      {/* Reaction chips */}
-                      {hasReactions && (
-                        <div className={`flex flex-wrap gap-1 ${isClient ? "justify-end" : "justify-start"} mt-1`}>
-                          {Object.entries(msgReactions).map(([emoji, users]) => users.length > 0 && (
-                            <button
-                              key={emoji}
-                              onClick={() => toggleReactionAction(msg.id, emoji)}
-                              className={`flex items-center gap-0.5 text-xs rounded-full px-2 py-0.5 border transition-colors ${
-                                users.includes("client")
-                                  ? "bg-[#C8B89A]/20 border-[#C8B89A]/40 text-[#8C735A]"
-                                  : "bg-[#F5F3EF] border-[#EDEBE6] text-[#7a7268]"
-                              }`}
-                            >
-                              {emoji} {users.length > 1 ? users.length : ""}
-                            </button>
-                          ))}
-                        </div>
-                      )}
+                      </ReactableMessage>
                       <span className="text-[10px] text-[#b0a89e]">{formatTime(msg.createdAt)}</span>
                     </div>
                   </div>

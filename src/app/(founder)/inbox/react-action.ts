@@ -2,7 +2,6 @@
 
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { revalidatePath } from "next/cache";
 
 export async function toggleFounderReactionAction(messageId: string, emoji: string) {
   await requireAuth("founder");
@@ -21,6 +20,4 @@ export async function toggleFounderReactionAction(messageId: string, emoji: stri
   }
 
   await prisma.message.update({ where: { id: messageId }, data: { reactions } });
-  revalidatePath("/inbox");
-  revalidatePath("/messages");
 }

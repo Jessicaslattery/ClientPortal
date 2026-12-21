@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { updateClientAction } from "./actions";
 import Link from "next/link";
+import { getPackages } from "@/lib/content";
 
 export default async function EditClientPage({
   params,
@@ -16,6 +17,8 @@ export default async function EditClientPage({
   if (!client) notFound();
 
   const action = updateClientAction.bind(null, id);
+  const packageNames = (await getPackages()).map((p) => p.name);
+  const packageOptions = packageNames.includes(client.tier) ? packageNames : [client.tier, ...packageNames];
 
   const fmt = (d: Date | null | undefined) =>
     d ? new Date(d).toISOString().slice(0, 10) : "";
@@ -102,8 +105,9 @@ export default async function EditClientPage({
                 defaultValue={client.tier}
                 className="w-full appearance-none rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm focus:outline-none focus:border-[#C8B89A] transition-colors cursor-pointer"
               >
-                <option value="Consulting Partnership">Consulting Partnership</option>
-                <option value="Socials Strategy">Socials Strategy</option>
+                {packageOptions.map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
               </select>
               <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                 <svg width="12" height="7" viewBox="0 0 12 7" fill="none">

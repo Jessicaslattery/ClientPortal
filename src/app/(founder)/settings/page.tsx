@@ -1,4 +1,5 @@
-import { DEFAULT_STEPS } from "@/lib/content";
+import { DEFAULT_STEPS, getPackages } from "@/lib/content";
+import { PackagesEditor } from "./PackagesEditor";
 import { requireAuth } from "@/lib/auth";
 import { getContent, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
 import { saveContentAction } from "./actions";
@@ -22,6 +23,7 @@ export default async function SettingsPage() {
     "onboarding:steps:social",
   ];
   const c = await getContent(keys);
+  const packages = await getPackages();
   for (const k of ["onboarding:steps:consulting", "onboarding:steps:social"] as const) {
     if (!c[k]) c[k] = DEFAULT_STEPS.join("\n");
   }
@@ -65,6 +67,14 @@ export default async function SettingsPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg text-[#1A1917]">Packages</h2>
+        <p className="text-xs text-[#7a7268]">
+          The package names you can pick when creating or editing a client. Renaming one here does not change clients who already have it. Choose what each package gives the client: the full portal (consulting plus every socials feature) or the socials-only portal.
+        </p>
+        <PackagesEditor initial={packages} />
       </section>
 
       <section className="space-y-2">

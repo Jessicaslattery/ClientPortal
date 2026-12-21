@@ -27,6 +27,6 @@ export async function sendMessage(content: string, clientProfileId: string, atta
   });
 
   if (first) await notifyFounderOfMessage(clientProfileId, content.trim() || "Voice message");
-  revalidatePath("/messages");
-  revalidatePath("/inbox");
+  // No revalidatePath here: the sender's screen already shows the message, and the other
+  // person's page is always fetched fresh. Revalidating made the sender's page reload.
 }

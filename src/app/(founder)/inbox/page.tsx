@@ -78,6 +78,7 @@ export default async function FounderMessagesPage({
   let activeMessages: {
     id: string; content: string; senderRole: string; createdAt: string;
     attachmentUrl?: string | null; attachmentName?: string | null; read: boolean;
+    reactions?: Record<string, string[]>;
   }[] = [];
   let activeClientName: string | null = null;
 
@@ -86,14 +87,14 @@ export default async function FounderMessagesPage({
       prisma.message.findMany({
         where: { clientProfileId: activeClientId },
         orderBy: { createdAt: "asc" },
-        select: { id: true, content: true, senderRole: true, createdAt: true, attachmentUrl: true, attachmentName: true, read: true },
+        select: { id: true, content: true, senderRole: true, createdAt: true, attachmentUrl: true, attachmentName: true, read: true, reactions: true },
       }),
       prisma.clientProfile.findUnique({
         where: { id: activeClientId },
         select: { founderName: true, businessName: true },
       }),
     ]);
-    activeMessages = msgs.map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }));
+    activeMessages = msgs.map((m) => ({ ...m, createdAt: m.createdAt.toISOString(), reactions: (m.reactions ?? {}) as Record<string, string[]> }));
     activeClientName = client ? `${client.founderName} · ${client.businessName}` : null;
     await prisma.message.updateMany({
       where: { clientProfileId: activeClientId, senderRole: "client", read: false },

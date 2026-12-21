@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect, useActionState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { toggleFounderReactionAction } from "@/app/(founder)/inbox/react-action";
+import { ReactableMessage, applyToggle } from "@/components/MessageReactions";
 import { sendFounderMessageAction, scheduleMessageAction, markConversationUnreadAction, deleteMessageForEveryoneAction } from "@/app/(founder)/inbox/actions";
 
 const EMOJI_CATEGORIES: { label: string; emojis: string[] }[] = [
@@ -31,6 +33,7 @@ type Message = {
   attachmentUrl?: string | null;
   attachmentName?: string | null;
   read: boolean;
+  reactions?: Record<string, string[]>;
 };
 
 function formatLastActive(iso: string | null): string | null {
@@ -201,6 +204,25 @@ export function FounderMessagesView({
   const [state, formAction, pending] = useActionState(sendFounderMessageAction, {});
 
   useEffect(() => { setMessages(activeMessages); }, [activeClientId]);
+  // Pick up new messages from the other person (after an auto-refresh) while keeping
+  // any message we just sent that the server has not returned yet.
+  useEffect(() => {
+    setMessages((prev) => {
+      const pendingMine = prev.filter(
+        (m) =>
+          m.id.startsWith("temp-") &&
+          !activeMessages.some(
+            (s) =>
+              s.senderRole === m.senderRole &&
+              s.content === m.content &&
+              Math.abs(new Date(s.createdAt).getTime() - new Date(m.createdAt).getTime()) < 120000
+          )
+      );
+      return [...activeMessages, ...pendingMine];
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMessages]);
+
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
   useEffect(() => { if (state.success) setValue(""); }, [state]);
 
@@ -233,6 +255,11 @@ export function FounderMessagesView({
     else acc.push({ date: dateStr, msgs: [msg] });
     return acc;
   }, []);
+
+  function toggleReaction(id: string, emoji: string) {
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, reactions: applyToggle(m.reactions, emoji, "founder") } : m)));
+    void toggleFounderReactionAction(id, emoji);
+  }
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -409,9 +436,16 @@ export function FounderMessagesView({
         >
           <button
             className="w-full text-left px-4 py-2 text-xs text-[#1A1917] hover:bg-[#F5F3EF] transition-colors flex items-center gap-2"
-            onClick={() => {
-              startTransition(() => markConversationUnreadAction(contextMenu.clientId));
+            onClick={async () => {
+              const clientId = contextMenu.clientId;
               setContextMenu(null);
+              const res = await markConversationUnreadAction(clientId);
+              if (!res.ok) {
+                window.alert("This conversation has no messages from the client yet, so there is nothing to mark as unread.");
+                return;
+              }
+              // Leave the conversation: an open conversation is marked read again each time it loads.
+              router.push("/inbox");
               router.refresh();
             }}
           >
@@ -464,6 +498,21 @@ export function FounderMessagesView({
                   <p className="text-[10px] text-[#b0a89e] mt-0.5">{lastActive}</p>
                 )}
               </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await markConversationUnreadAction(activeClientId!);
+                  if (!res.ok) {
+                    window.alert("This conversation has no messages from the client yet, so there is nothing to mark as unread.");
+                    return;
+                  }
+                  router.push("/inbox");
+                  router.refresh();
+                }}
+                className="shrink-0 text-[11px] text-[#8C735A] hover:opacity-70 transition-opacity"
+              >
+                Mark unread
+              </button>
             </div>
 
             {/* Messages */}
@@ -492,6 +541,13 @@ export function FounderMessagesView({
                           }}
                         >
                           <div className={`max-w-[72%] flex flex-col gap-1 ${isFounder ? "items-end" : "items-start"}`}>
+                            <ReactableMessage
+                              reactions={msg.reactions}
+                              myRole="founder"
+                              align={isFounder ? "right" : "left"}
+                              disabled={msg.id.startsWith("temp-")}
+                              onToggle={(emoji) => toggleReaction(msg.id, emoji)}
+                            >
                             <div className={`px-4 py-3 text-sm leading-6 ${
                               isFounder
                                 ? "bg-[#1A1917] text-[#FAFAF8] rounded-3xl"
@@ -503,6 +559,7 @@ export function FounderMessagesView({
                                 msg.content
                               )}
                             </div>
+                            </ReactableMessage>
                             <div className="flex items-center gap-1">
                               <span className="text-[10px] text-[#b0a89e]">{formatTime(msg.createdAt)}</span>
                               {/* Read receipt: only show on founder messages */}
