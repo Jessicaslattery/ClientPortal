@@ -34,10 +34,11 @@ type IntakeData = {
 export async function submitIntakeForm(clientId: string, data: IntakeData) {
   const profile = await prisma.clientProfile.findUnique({
     where: { id: clientId },
-    select: { id: true, tier: true, founderName: true },
+    select: { id: true, tier: true, founderName: true, businessContext_: { select: { submittedAt: true } } },
   });
 
   if (!profile) throw new Error("Client not found");
+  if (profile.businessContext_?.submittedAt) throw new Error("Already submitted");
 
   await prisma.businessContextIntake.update({
     where: { clientProfileId: clientId },

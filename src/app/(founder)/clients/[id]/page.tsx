@@ -13,6 +13,7 @@ import { QuickAddTaskButton } from "@/components/founder/QuickAddTaskButton";
 import { computeHealthScore } from "@/lib/health-score";
 import Link from "next/link";
 import { DeleteClientButton, CancelClientButton } from "@/components/founder/DeleteClientButton";
+import { ClientDataTab } from "@/components/founder/ClientDataTab";
 import { ClientCredentials } from "@/components/founder/ClientCredentials";
 
 export default async function ClientProfilePage({
@@ -602,6 +603,7 @@ export default async function ClientProfilePage({
           { key: "social-plan", label: "Social Plan", content: socialPlanContent },
           { key: "deliverables", label: "Deliverables", content: deliverablesContent },
           { key: "instagram", label: "Instagram", content: igContent },
+          { key: "data", label: "Goals & Data", content: <ClientDataTab clientId={client.id} /> },
         ]}
       />
     </div>
