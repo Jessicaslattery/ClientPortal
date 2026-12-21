@@ -1,4 +1,4 @@
-import { DEFAULT_STEPS, getPackages } from "@/lib/content";
+import { DEFAULT_STEPS, SOCIAL_DEFAULT_STEPS, getPackages } from "@/lib/content";
 import { PackagesEditor } from "./PackagesEditor";
 import { requireAuth } from "@/lib/auth";
 import { getContent, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
@@ -25,7 +25,7 @@ export default async function SettingsPage() {
   const c = await getContent(keys);
   const packages = await getPackages();
   for (const k of ["onboarding:steps:consulting", "onboarding:steps:social"] as const) {
-    if (!c[k]) c[k] = DEFAULT_STEPS.join("\n");
+    if (!c[k]) c[k] = (k.endsWith("social") ? SOCIAL_DEFAULT_STEPS : DEFAULT_STEPS).join("\n");
   }
 
   const field = (key: ContentKey, label: string, rows: number, hint?: string) => (
