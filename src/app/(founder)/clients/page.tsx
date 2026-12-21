@@ -45,17 +45,12 @@ export default async function ClientsListPage() {
             {activeCount} active · {pastCount} past — drag to move between stages
           </p>
         </div>
-        <div className="flex items-center gap-4">
-        <Link href="/clients/accounts" className="text-xs text-[#7a7268] hover:text-[#1A1917] transition-colors">
-          Accounts cleanup
-        </Link>
         <Link
           href="/clients/new"
           className="px-5 py-2.5 rounded-2xl bg-[#1A1917] text-[#FAFAF8] text-xs tracking-[0.12em] hover:bg-[#2C2520] transition-colors"
         >
           Add client
         </Link>
-        </div>
       </div>
 
       <ClientBoard clients={myClients} />

@@ -1,3 +1,4 @@
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { requireAuth } from "@/lib/auth";
 import { FounderSidebar } from "@/components/founder/FounderSidebar";
 import { FounderMobileNav } from "@/components/founder/FounderMobileNav";
@@ -19,7 +20,7 @@ export default async function FounderLayout({
       {/* Mobile header + drawer */}
       <FounderMobileNav role={role} />
       <main className="flex-1 min-w-0 md:ml-60">
-        <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 pb-8 md:py-10 page-enter">{children}</div>
+        <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 pb-8 md:py-10 page-enter"><><AutoRefresh />{children}</></div>
       </main>
     </div>
   );

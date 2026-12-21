@@ -1,3 +1,4 @@
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { requireAuth } from "@/lib/auth";
 import { ClientSidebar } from "@/components/client/ClientSidebar";
 import { MobileNav } from "@/components/client/MobileNav";
@@ -53,7 +54,7 @@ export default async function ClientLayout({
 
       <main className="flex-1 min-w-0 md:ml-60">
         <div className="max-w-4xl mx-auto px-4 md:px-8 pt-20 pb-24 md:py-8 page-enter">
-          <LabelProvider labels={labels}>{children}</LabelProvider>
+          <><AutoRefresh /><LabelProvider labels={labels}>{children}</LabelProvider></>
         </div>
       </main>
     </div>
