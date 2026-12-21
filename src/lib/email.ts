@@ -206,3 +206,44 @@ function buildInviteHtml({
 </body>
 </html>`;
 }
+
+
+// Generic branded notification email. Returns false (and logs) when Resend is not configured.
+export async function sendNotificationEmail({
+  to,
+  subject,
+  heading,
+  body,
+  ctaLabel,
+  ctaUrl,
+}: {
+  to: string;
+  subject: string;
+  heading: string;
+  body: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+}): Promise<boolean> {
+  if (!resend) {
+    console.log(`[email not configured] to=${to} subject=${subject}`);
+    return false;
+  }
+  const cta =
+    ctaLabel && ctaUrl
+      ? `<p style="margin:24px 0 0;"><a href="${ctaUrl}" style="display:inline-block;padding:12px 28px;background:#1A1714;color:#FAFAF8;text-decoration:none;border-radius:12px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(ctaLabel)}</a></p>`
+      : "";
+  await resend.emails.send({
+    from: "Jess at Pivot Co. <jess@pivotco.com.au>",
+    to,
+    subject,
+    html: `<!DOCTYPE html><html><head><meta charset="UTF-8"/></head><body style="background:#F2EDE4;font-family:'Inter',sans-serif;padding:40px 16px;">
+<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table style="max-width:560px;width:100%">
+<tr><td style="text-align:center;padding-bottom:32px;font-family:Georgia,serif;font-size:22px;letter-spacing:0.2em;color:#1A1714;">PIVOT CO.</td></tr>
+<tr><td style="background:#fff;border-radius:16px;border:1px solid #DDD5C8;padding:36px 40px;">
+<p style="font-size:17px;color:#1A1714;margin:0 0 12px;">${escapeHtml(heading)}</p>
+<div style="font-size:15px;line-height:1.7;color:#1A1714;white-space:pre-wrap;">${escapeHtml(body)}</div>${cta}
+</td></tr></table></td></tr></table></body></html>`,
+  });
+  return true;
+}

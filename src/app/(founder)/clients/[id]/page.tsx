@@ -15,6 +15,7 @@ import Link from "next/link";
 import { DeleteClientButton, CancelClientButton } from "@/components/founder/DeleteClientButton";
 import { ClientDataTab } from "@/components/founder/ClientDataTab";
 import { getStepLabels } from "@/lib/content";
+import { makeIntakeToken } from "@/lib/intakeToken";
 import { ClientCredentials } from "@/components/founder/ClientCredentials";
 
 export default async function ClientProfilePage({
@@ -310,6 +311,7 @@ export default async function ClientProfilePage({
       packageType={client.package}
       socialMediaIntake={client.socialMediaIntake ?? null}
       stepLabels={stepLabels}
+      intakeToken={makeIntakeToken(client.id)}
     />
   );
 

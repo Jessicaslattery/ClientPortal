@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/db";
+import { verifyIntakeToken } from "@/lib/intakeToken";
 import { redirect } from "next/navigation";
 
 type IntakeData = {
@@ -31,7 +32,8 @@ type IntakeData = {
   mostProudOf: string;
 };
 
-export async function submitIntakeForm(clientId: string, data: IntakeData) {
+export async function submitIntakeForm(clientId: string, token: string, data: IntakeData) {
+  if (!verifyIntakeToken(clientId, token)) throw new Error("Invalid or expired link");
   const profile = await prisma.clientProfile.findUnique({
     where: { id: clientId },
     select: { id: true, tier: true, founderName: true, businessContext_: { select: { submittedAt: true } } },

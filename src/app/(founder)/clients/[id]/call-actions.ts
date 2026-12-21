@@ -11,12 +11,15 @@ export async function scheduleCallAction(clientId: string, formData: FormData) {
   const scheduledAt = formData.get("scheduledAt") as string;
 
   if (!title || !scheduledAt) return { error: "Title and date are required." };
+  const rawMeet = (formData.get("meetUrl") as string)?.trim();
+  const meetUrl = rawMeet ? (/^https?:\/\//i.test(rawMeet) ? rawMeet : `https://${rawMeet}`) : null;
 
   await prisma.call.create({
     data: {
       clientProfileId: clientId,
       title,
       scheduledAt: new Date(scheduledAt),
+      meetUrl,
     },
   });
 

@@ -282,6 +282,7 @@ model Call {
   granolaUrl  String?
   notesUrl    String?
   transcript  String?
+  meetUrl     String?   // Google Meet (or other) link shown to the client
 
   summaryStatus  String  @default("pending")
   summaryContent String?

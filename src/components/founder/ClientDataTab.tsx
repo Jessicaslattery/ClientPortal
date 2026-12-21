@@ -5,7 +5,7 @@ import {
 } from "@/app/(founder)/clients/[id]/data-actions";
 import {
   saveQuestionnaire, deleteQuestionnaire, saveSocialIntake, saveIdea, deleteIdea,
-  saveAnalytics, deleteAnalytics, saveExpense, deleteExpense, saveIgHandle, disconnectInstagram,
+  saveAnalytics, deleteAnalytics, saveExpense, deleteExpense, saveIgHandle, disconnectInstagram, syncInstagramNow,
 } from "@/app/(founder)/clients/[id]/data-actions2";
 
 const input = "w-full border border-[#E5DFD3] rounded px-3 py-2 text-sm bg-white";
@@ -261,6 +261,9 @@ export async function ClientDataTab({ clientId }: { clientId: string }) {
               <div><label className={label}>Instagram handle</label><input name="igHandle" defaultValue={sms.igHandle ?? ""} className={input} /></div>
               <button className={btn}>Save handle</button>
             </form>
+            {sms.instagramConnection?.connected && (
+              <form action={syncInstagramNow.bind(null, clientId)} className="mt-2"><button className={btn}>Sync analytics now</button></form>
+            )}
             {sms.instagramConnection?.connected && (
               <form action={disconnectInstagram.bind(null, clientId)} className="mt-2"><button className={danger}>Disconnect Instagram</button></form>
             )}

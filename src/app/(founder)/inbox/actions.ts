@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { isFirstUnread, notifyClientOfMessage } from "@/lib/notify";
 
 export async function sendFounderMessageAction(
   _prev: { error?: string; success?: boolean },
@@ -17,6 +18,7 @@ export async function sendFounderMessageAction(
 
   if (!clientProfileId || (!content && !attachmentUrl)) return { error: "Message cannot be empty." };
 
+  const first = await isFirstUnread(clientProfileId, "founder");
   await prisma.message.create({
     data: {
       clientProfileId,
@@ -28,6 +30,7 @@ export async function sendFounderMessageAction(
     },
   });
 
+  if (first) await notifyClientOfMessage(clientProfileId, content || "Voice message");
   revalidatePath("/inbox");
   revalidatePath("/messages");
   return { success: true };

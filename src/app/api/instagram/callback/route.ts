@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { syncConnection } from "@/lib/instagramSync";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -57,9 +58,10 @@ export async function GET(req: NextRequest) {
 
     // Get basic user info
     const userRes = await fetch(
-      `https://graph.instagram.com/me?fields=id,username&access_token=${llData.access_token}`
+      `https://graph.instagram.com/me?fields=user_id,username&access_token=${llData.access_token}`
     );
-    const userData = (await userRes.json()) as { id: string; username: string };
+    const raw = (await userRes.json()) as { id?: string; user_id?: string; username: string };
+    const userData = { id: raw.user_id ?? raw.id ?? tokenData.user_id, username: raw.username };
 
     const expiresAt = new Date(Date.now() + llData.expires_in * 1000);
 
@@ -88,6 +90,12 @@ export async function GET(req: NextRequest) {
         connected: true,
       },
     });
+
+    // Pull the first batch of data straight away so the client sees numbers immediately
+    const conn = await prisma.instagramConnection.findUnique({ where: { smsClientId: smsProfile.id }, select: { id: true } });
+    if (conn) {
+      try { await syncConnection(conn.id); } catch (e) { console.error("Initial IG sync failed:", e); }
+    }
 
     const dest = session.package === "sms" ? "/social/ig-analytics" : "/ig-analytics";
     return NextResponse.redirect(`${appUrl}${dest}?connected=1`);
