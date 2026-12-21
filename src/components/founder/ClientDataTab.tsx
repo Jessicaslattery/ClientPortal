@@ -3,6 +3,10 @@ import {
   saveGoal, deleteGoal, saveWin, deleteWin,
   saveCheckIn, deleteCheckIn, saveScorecard, deleteScorecard,
 } from "@/app/(founder)/clients/[id]/data-actions";
+import {
+  saveQuestionnaire, deleteQuestionnaire, saveSocialIntake, saveIdea, deleteIdea,
+  saveAnalytics, deleteAnalytics, saveExpense, deleteExpense, saveIgHandle, disconnectInstagram,
+} from "@/app/(founder)/clients/[id]/data-actions2";
 
 const input = "w-full border border-[#E5DFD3] rounded px-3 py-2 text-sm bg-white";
 const label = "block text-xs text-[#8A8578] mb-1";
@@ -48,6 +52,14 @@ function GoalFields({ g }: { g?: { title: string; description: string | null; ba
 }
 
 export async function ClientDataTab({ clientId }: { clientId: string }) {
+  const [questionnaires, socialIntake, ideas, analytics, expenses, sms] = await Promise.all([
+    prisma.questionnaireResponse.findMany({ where: { clientProfileId: clientId }, orderBy: { submittedAt: "desc" } }),
+    prisma.socialMediaContextIntake.findUnique({ where: { clientProfileId: clientId } }),
+    prisma.contentIdea.findMany({ where: { clientProfileId: clientId }, orderBy: { createdAt: "desc" } }),
+    prisma.contentAnalytics.findMany({ where: { clientProfileId: clientId }, orderBy: { weekOf: "desc" }, take: 20 }),
+    prisma.monthlyExpense.findMany({ where: { clientProfileId: clientId }, orderBy: { createdAt: "asc" } }),
+    prisma.smsClientProfile.findUnique({ where: { clientProfileId: clientId }, include: { instagramConnection: true } }),
+  ]);
   const [goals, wins, checkIns, scorecards] = await Promise.all([
     prisma.goal.findMany({ where: { clientProfileId: clientId }, orderBy: { createdAt: "asc" } }),
     prisma.clientWin.findMany({ where: { clientProfileId: clientId }, orderBy: { celebratedAt: "desc" } }),
@@ -137,6 +149,124 @@ export async function ClientDataTab({ clientId }: { clientId: string }) {
           </Row>
         ))}
       </Section>
+
+      <Section title="Questionnaire answers" hint="Edit what the client submitted. Question wording stays the same.">
+        {questionnaires.length === 0 && <p className="text-sm text-[#8A8578]">None submitted yet.</p>}
+        {questionnaires.map((q) => {
+          let answers: Record<string, unknown> = {};
+          try { answers = JSON.parse(q.answersJson); } catch {}
+          const keys = Object.keys(answers);
+          return (
+            <Row key={q.id} summary={<><span>{q.type.replace(/_/g, " ")}</span><span className="text-[#8A8578]">{q.submittedAt.toLocaleDateString("en-AU")}</span></>}>
+              <form action={saveQuestionnaire.bind(null, clientId, q.id)} className="space-y-3">
+                {keys.map((k) => (
+                  <div key={k}>
+                    <label className={label}>{k.replace(/([A-Z])/g, " $1").replace(/_/g, " ")}</label>
+                    <textarea name={`a:${k}`} rows={2} defaultValue={typeof answers[k] === "string" ? (answers[k] as string) : JSON.stringify(answers[k])} className={input} />
+                  </div>
+                ))}
+                <button className={btn}>Save answers</button>
+              </form>
+              <form action={deleteQuestionnaire.bind(null, clientId, q.id)} className="mt-2"><button className={danger}>Delete response</button></form>
+            </Row>
+          );
+        })}
+      </Section>
+
+      <Section title="Social media intake" hint="The client's social onboarding answers.">
+        <Row summary={<span>{socialIntake?.submittedAt ? "Submitted" : "Not submitted yet"}</span>}>
+          <form action={saveSocialIntake.bind(null, clientId)} className="space-y-3">
+            {([["primaryPlatform", "Primary platform"], ["currentFollowers", "Current followers"], ["contentGoal", "Content goal"], ["targetAudience", "Target audience"], ["topPerformingContent", "Top performing content"], ["contentChallenges", "Content challenges"], ["brandVoice", "Brand voice"], ["competitorAccounts", "Competitor accounts"], ["postingFrequency", "Posting frequency"], ["contentCreationTime", "Time available for content"]] as const).map(([n, l]) => (
+              <div key={n}><label className={label}>{l}</label><textarea name={n} rows={2} defaultValue={socialIntake?.[n] ?? ""} className={input} /></div>
+            ))}
+            <button className={btn}>Save intake</button>
+          </form>
+        </Row>
+      </Section>
+
+      <Section title="Content ideas" hint="The client's idea bank.">
+        {ideas.map((i) => (
+          <Row key={i.id} summary={<><span className="truncate">{i.idea}</span><span className="text-[#8A8578]">{i.format ?? ""}</span></>}>
+            <form action={saveIdea.bind(null, clientId, i.id)} className="space-y-3">
+              <div><label className={label}>Idea</label><textarea name="idea" rows={2} required defaultValue={i.idea} className={input} /></div>
+              <div><label className={label}>Format</label>
+                <select name="format" defaultValue={i.format ?? ""} className={input}>
+                  <option value="">None</option>
+                  {["reel", "carousel", "story_sequence", "talking_head"].map((f) => <option key={f}>{f}</option>)}
+                </select></div>
+              <button className={btn}>Save idea</button>
+            </form>
+            <form action={deleteIdea.bind(null, clientId, i.id)} className="mt-2"><button className={danger}>Delete idea</button></form>
+          </Row>
+        ))}
+        <Row summary={<span className="text-[#8A8578]">+ Add idea</span>}>
+          <form action={saveIdea.bind(null, clientId, null)} className="space-y-3">
+            <div><label className={label}>Idea</label><textarea name="idea" rows={2} required className={input} /></div>
+            <div><label className={label}>Format</label>
+              <select name="format" className={input}><option value="">None</option>{["reel", "carousel", "story_sequence", "talking_head"].map((f) => <option key={f}>{f}</option>)}</select></div>
+            <button className={btn}>Add idea</button>
+          </form>
+        </Row>
+      </Section>
+
+      <Section title="Content analytics" hint="Weekly analytics entries.">
+        {analytics.length === 0 && <p className="text-sm text-[#8A8578]">No analytics entries yet.</p>}
+        {analytics.map((a) => (
+          <Row key={a.id} summary={<><span>Week of {a.weekOf.toLocaleDateString("en-AU", { timeZone: "UTC" })} · {a.platform}</span><span className="text-[#8A8578]">Reach {a.reach}</span></>}>
+            <form action={saveAnalytics.bind(null, clientId, a.id)} className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div><label className={label}>Platform</label><input name="platform" defaultValue={a.platform} className={input} /></div>
+                <div><label className={label}>Reach</label><input name="reach" type="number" defaultValue={a.reach} className={input} /></div>
+                <div><label className={label}>Engagement rate %</label><input name="engagementRate" type="number" step="any" defaultValue={a.engagementRate} className={input} /></div>
+                <div><label className={label}>Follower growth</label><input name="followerGrowth" type="number" defaultValue={a.followerGrowth} className={input} /></div>
+                <div><label className={label}>Top post</label><input name="topPost" defaultValue={a.topPost} className={input} /></div>
+                <div><label className={label}>Top format</label><input name="topFormat" defaultValue={a.topFormat} className={input} /></div>
+              </div>
+              <div><label className={label}>Insights</label><textarea name="insights" rows={3} defaultValue={a.insights} className={input} /></div>
+              <button className={btn}>Save analytics</button>
+            </form>
+            <form action={deleteAnalytics.bind(null, clientId, a.id)} className="mt-2"><button className={danger}>Delete entry</button></form>
+          </Row>
+        ))}
+      </Section>
+
+      <Section title="Monthly expenses" hint="The client's own recurring expenses.">
+        {expenses.map((e) => (
+          <Row key={e.id} summary={<><span>{e.name}</span><span className="text-[#8A8578]">${e.amount}</span></>}>
+            <form action={saveExpense.bind(null, clientId, e.id)} className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div><label className={label}>Name</label><input name="name" required defaultValue={e.name} className={input} /></div>
+                <div><label className={label}>Amount ($)</label><input name="amount" type="number" step="any" defaultValue={e.amount} className={input} /></div>
+              </div>
+              <button className={btn}>Save expense</button>
+            </form>
+            <form action={deleteExpense.bind(null, clientId, e.id)} className="mt-2"><button className={danger}>Delete expense</button></form>
+          </Row>
+        ))}
+        <Row summary={<span className="text-[#8A8578]">+ Add expense</span>}>
+          <form action={saveExpense.bind(null, clientId, null)} className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div><label className={label}>Name</label><input name="name" required className={input} /></div>
+              <div><label className={label}>Amount ($)</label><input name="amount" type="number" step="any" className={input} /></div>
+            </div>
+            <button className={btn}>Add expense</button>
+          </form>
+        </Row>
+      </Section>
+
+      {sms && (
+        <Section title="Instagram" hint="Handle and connection for this social client.">
+          <Row summary={<><span>@{sms.igHandle ?? "not set"}</span><span className="text-[#8A8578]">{sms.instagramConnection?.connected ? "Connected" : "Not connected"}</span></>}>
+            <form action={saveIgHandle.bind(null, clientId)} className="space-y-3">
+              <div><label className={label}>Instagram handle</label><input name="igHandle" defaultValue={sms.igHandle ?? ""} className={input} /></div>
+              <button className={btn}>Save handle</button>
+            </form>
+            {sms.instagramConnection?.connected && (
+              <form action={disconnectInstagram.bind(null, clientId)} className="mt-2"><button className={danger}>Disconnect Instagram</button></form>
+            )}
+          </Row>
+        </Section>
+      )}
     </div>
   );
 }
