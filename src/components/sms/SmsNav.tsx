@@ -5,23 +5,22 @@ import { usePathname } from "next/navigation";
 
 const sections = [
   {
-    label: null,
+    label: "Overview",
     items: [
-      { href: "/social/overview", label: "Overview", icon: IconOverview },
+      { href: "/social/overview", label: "Home", icon: IconOverview },
+      { href: "/social/messages", label: "Messages", icon: IconMessages },
+      { href: "/social/check-in", label: "Check-in", icon: IconCheckIn },
+      { href: "/social/tasks", label: "Tasks", icon: IconTasks },
     ],
   },
   {
-    label: "Content",
+    label: "Social",
     items: [
       { href: "/social/plan", label: "Social Plan", icon: IconPlan },
-      { href: "/social/stories", label: "Stories", icon: IconStories },
-    ],
-  },
-  {
-    label: "Insights",
-    items: [
-      { href: "/social/audit", label: "Audit", icon: IconAudit },
-      { href: "/social/analytics", label: "Analytic Report", icon: IconAnalytics },
+      { href: "/social/stories", label: "Story Outlines", icon: IconStories },
+      { href: "/social/ig-analytics", label: "Analytics", icon: IconAnalytics },
+      { href: "/social/audit", label: "Account Audit", icon: IconAudit },
+      { href: "/social/ig-connect", label: "Connect Instagram", icon: IconInstagram },
     ],
   },
   {
@@ -31,39 +30,12 @@ const sections = [
       { href: "/social/goals", label: "Goals", icon: IconGoals },
     ],
   },
-  {
-    label: "My Work",
-    items: [
-      { href: "/social/tasks", label: "Tasks", icon: IconTasks },
-    ],
-  },
-  {
-    label: "Meetings",
-    items: [
-      { href: "/social/meetings", label: "Strategy Calls", icon: IconMeetings },
-    ],
-  },
-  {
-    label: "Connect",
-    items: [
-      { href: "/social/check-in", label: "Check-in", icon: IconCheckIn },
-      { href: "/social/messages", label: "Messages", icon: IconMessages },
-    ],
-  },
-  {
-    label: "Instagram",
-    items: [
-      { href: "/social/ig-analytics", label: "IG Analytics", icon: IconInstagram },
-      { href: "/social/ig-connect", label: "Connect IG", icon: IconConnect },
-    ],
-  },
 ];
 
 const mobileLinks = [
   { href: "/social/overview", label: "Overview", icon: IconOverview },
   { href: "/social/plan", label: "Plan", icon: IconPlan },
-  { href: "/social/analytics", label: "Analytics", icon: IconAnalytics },
-  { href: "/social/ig-analytics", label: "Instagram", icon: IconInstagram },
+  { href: "/social/ig-analytics", label: "Analytics", icon: IconAnalytics },
   { href: "/social/messages", label: "Messages", icon: IconMessages },
 ];
 

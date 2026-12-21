@@ -2,8 +2,22 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { AnalyticsReportSection } from "@/components/client/AnalyticsReportSection";
 
 export default async function SmsIgAnalyticsPage() {
+  const session = await requireAuth("client");
+  if (!session.clientProfileId) redirect("/login");
+  return (
+    <div className="space-y-14">
+      <SmsIgAnalyticsInner />
+      <div className="border-t border-[#EDEBE6] pt-10">
+        <AnalyticsReportSection clientProfileId={session.clientProfileId} />
+      </div>
+    </div>
+  );
+}
+
+async function SmsIgAnalyticsInner() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
 
