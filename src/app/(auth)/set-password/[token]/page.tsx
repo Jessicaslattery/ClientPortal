@@ -20,9 +20,9 @@ export default async function SetPasswordPage({
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F2EDE4] px-4">
         <div className="w-full max-w-sm text-center space-y-4">
-          <h1 className="font-display text-3xl font-light tracking-widest text-[#1A1714] uppercase">
-            Pivot Co.
-          </h1>
+          <div className="flex items-center justify-center">
+            <img src="/logo.svg" alt="Pivot Co." className="h-12 w-auto" />
+          </div>
           <div className="rounded-3xl border border-[#DDD5C8] bg-[#FFFFFF] px-8 py-10"
             style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}
           >
@@ -50,10 +50,10 @@ export default async function SetPasswordPage({
       <div className="w-full max-w-sm space-y-8">
         {/* Wordmark */}
         <div className="text-center">
-          <h1 className="font-display text-4xl font-light tracking-[0.2em] text-[#1A1714] uppercase">
-            Pivot Co.
-          </h1>
-          <p className="mt-2 text-xs tracking-[0.15em] text-[#8C8277] uppercase">
+          <div className="flex items-center justify-center">
+            <img src="/logo.svg" alt="Pivot Co." className="h-14 w-auto" />
+          </div>
+          <p className="mt-3 text-xs tracking-[0.15em] text-[#8C8277] uppercase">
             Client Portal
           </p>
         </div>
