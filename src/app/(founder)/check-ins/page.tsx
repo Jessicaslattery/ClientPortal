@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getWeekStart } from "@/lib/healthScore";
 import Link from "next/link";
 import { NotifyButton } from "./NotifyButton";
+import { CheckInRespond } from "./CheckInRespond";
 
 function initials(name: string) {
   return name
@@ -45,6 +46,11 @@ export default async function CheckInsDashboardPage() {
         select: {
           id: true,
           completed: true,
+          notCompleted: true,
+          shifted: true,
+          energyNote: true,
+          bottleneck: true,
+          clientExperience: true,
           stuck: true,
           energyScore: true,
           callNotes: true,
@@ -56,6 +62,8 @@ export default async function CheckInsDashboardPage() {
     },
     orderBy: { founderName: "asc" },
   });
+  const noteRows = await prisma.clientNote.findMany({ orderBy: { createdAt: "desc" }, take: 500 });
+  const notesFor = (id: string) => noteRows.filter((n) => n.clientProfileId === id).slice(0, 10).map((n) => ({ id: n.id, body: n.body, createdAt: n.createdAt.toISOString() }));
 
   const submitted = clients.filter((c) => {
     const last = c.checkIns[0];
@@ -118,7 +126,7 @@ export default async function CheckInsDashboardPage() {
             {submitted.map((c) => {
               const ci = c.checkIns[0]!;
               return (
-                <div key={c.id} className="flex items-center gap-4 px-6 py-4 hover:bg-[#FDFCF9] transition-colors">
+                <div key={c.id} className="flex flex-wrap items-center gap-4 px-6 py-4 hover:bg-[#FDFCF9] transition-colors">
                   {/* Avatar */}
                   <div className="w-9 h-9 rounded-full bg-[#EDE8E0] flex items-center justify-center flex-shrink-0">
                     <span className="text-[11px] font-[500] text-[#8C735A]">{initials(c.founderName)}</span>
@@ -159,6 +167,23 @@ export default async function CheckInsDashboardPage() {
                     >
                       View
                     </Link>
+                  </div>
+                  <div className="w-full">
+                    <CheckInRespond
+                      clientId={c.id}
+                      notes={notesFor(c.id)}
+                      checkIn={{
+                        id: ci.id,
+                        completed: ci.completed,
+                        notCompleted: ci.notCompleted,
+                        shifted: ci.shifted,
+                        stuck: ci.stuck,
+                        energyScore: ci.energyScore,
+                        energyNote: ci.energyNote,
+                        bottleneck: ci.bottleneck,
+                        clientExperience: ci.clientExperience,
+                      }}
+                    />
                   </div>
                 </div>
               );

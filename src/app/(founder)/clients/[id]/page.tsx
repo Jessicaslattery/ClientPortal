@@ -66,6 +66,7 @@ export default async function ClientProfilePage({
 
   if (!client) notFound();
   const activity = await prisma.activityLog.findMany({ where: { clientProfileId: id }, orderBy: { createdAt: "desc" }, take: 200 }).catch(() => []);
+  const myNotes = await prisma.clientNote.findMany({ where: { clientProfileId: id }, orderBy: { createdAt: "desc" }, take: 50 }).catch(() => []);
   if (await syncOnboardingSteps(id).catch(() => false)) {
     client.onboardingSteps = await prisma.onboardingStep.findMany({ where: { clientProfileId: id }, orderBy: { step: "asc" } });
   }
@@ -85,6 +86,21 @@ export default async function ClientProfilePage({
   const profileContent = (
     <div className="grid grid-cols-3 gap-6">
       <div className="space-y-6">
+        <div className="rounded-2xl border border-[#EDEBE6] p-5">
+          <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-4">My notes (private)</h3>
+          {myNotes.length === 0 ? (
+            <p className="text-xs text-[#b0a89e]">No notes yet. Add them from the Check-ins screen.</p>
+          ) : (
+            <div className="space-y-3">
+              {myNotes.map((n) => (
+                <div key={n.id} className="text-sm text-[#1A1917] whitespace-pre-wrap">
+                  {n.body}
+                  <span className="block text-[10px] text-[#b0a89e]">{new Date(n.createdAt).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
         <div className="rounded-2xl border border-[#EDEBE6] p-5">
           <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-4">Contact</h3>
           <div className="space-y-3">

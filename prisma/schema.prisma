@@ -1229,3 +1229,14 @@ model ActivityLog {
 
   @@index([clientProfileId, createdAt])
 }
+
+// Private notes the founder keeps about a client (never shown to the client)
+model ClientNote {
+  id              String   @id @default(cuid())
+  clientProfileId String
+  checkInId       String?
+  body            String
+  createdAt       DateTime @default(now())
+
+  @@index([clientProfileId, createdAt])
+}
