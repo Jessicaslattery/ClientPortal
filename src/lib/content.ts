@@ -31,3 +31,12 @@ export async function getContent(keys: ContentKey[]): Promise<Record<string, str
 export function escapeHtml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+
+export async function getLabelOverrides(): Promise<Record<string, string>> {
+  try {
+    const row = await prisma.appContent.findUnique({ where: { key: "labels" } });
+    return row ? (JSON.parse(row.value) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/lib/labels";
+
 import { useState, useActionState } from "react";
 import { submitCheckIn } from "@/app/(client)/check-in/actions";
 
@@ -18,7 +20,7 @@ function Section({ number, title, children }: { number: number; title: string; c
         <span className="w-5 h-5 rounded-full border border-[#EDEBE6] flex items-center justify-center text-[9px] text-[#b0a89e] tabular-nums shrink-0">
           {number}
         </span>
-        <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{title}</h2>
+        <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{t(title)}</h2>
       </div>
       {children}
     </div>
@@ -29,7 +31,7 @@ function LongField({ name, label, placeholder, required = true }: { name: string
   return (
     <div>
       <label htmlFor={name} className="block text-xs text-[#1A1917] mb-2 leading-5">
-        {label}
+        {t(label)}
         {!required && <span className="ml-1.5 text-[#b0a89e]">(optional)</span>}
       </label>
       <textarea
@@ -37,7 +39,7 @@ function LongField({ name, label, placeholder, required = true }: { name: string
         name={name}
         required={required}
         rows={4}
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : undefined}
         className="w-full rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 transition-colors resize-none leading-6"
       />
     </div>
@@ -48,7 +50,7 @@ function ShortField({ name, label, placeholder, required = true }: { name: strin
   return (
     <div>
       <label htmlFor={name} className="block text-xs text-[#1A1917] mb-2 leading-5">
-        {label}
+        {t(label)}
         {!required && <span className="ml-1.5 text-[#b0a89e]">(optional)</span>}
       </label>
       <textarea
@@ -56,7 +58,7 @@ function ShortField({ name, label, placeholder, required = true }: { name: strin
         name={name}
         required={required}
         rows={2}
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : undefined}
         className="w-full rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 transition-colors resize-none leading-6"
       />
     </div>

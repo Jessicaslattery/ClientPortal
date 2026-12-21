@@ -30,3 +30,18 @@ export async function saveContentAction(formData: FormData) {
   revalidatePath("/terms/consulting");
   revalidatePath("/terms/social");
 }
+
+export async function saveLabelsAction(labels: Record<string, string>) {
+  await requireAuth("founder");
+  const clean: Record<string, string> = {};
+  for (const [orig, next] of Object.entries(labels)) {
+    if (typeof next === "string" && next.trim() && next.trim() !== orig) clean[orig] = next.trim();
+  }
+  if (Object.keys(clean).length === 0) {
+    await prisma.appContent.deleteMany({ where: { key: "labels" } });
+  } else {
+    const value = JSON.stringify(clean);
+    await prisma.appContent.upsert({ where: { key: "labels" }, create: { key: "labels", value }, update: { value } });
+  }
+  revalidatePath("/", "layout");
+}
