@@ -50,7 +50,7 @@ export async function sendInviteEmail({
   to: string;
   firstName: string;
   inviteUrl: string;
-}): Promise<void> {
+}): Promise<boolean> {
   if (!resend) {
     // Dev fallback — log to console so the flow still works without an API key
     console.log("\n──────────────────────────────────────────");
@@ -58,7 +58,7 @@ export async function sendInviteEmail({
     console.log(`    To:  ${to}`);
     console.log(`    URL: ${inviteUrl}`);
     console.log("──────────────────────────────────────────\n");
-    return;
+    return false;
   }
 
   const c = await getContent(["email:invite:subject", "email:invite:body", "email:invite:after", "email:invite:signoff"]);
@@ -75,6 +75,7 @@ export async function sendInviteEmail({
       signoff: sub(c["email:invite:signoff"]),
     }),
   });
+  return true;
 }
 
 const P = (t: string, mb: number) =>
