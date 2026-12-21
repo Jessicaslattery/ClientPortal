@@ -745,7 +745,7 @@ export function FounderTaskList({
         </div>
       )}
 
-      {/* Completed tasks — always visible, collapsed by default */}
+      {/* Completed tasks, always visible, collapsed by default */}
       {recentlyCompleted.length > 0 && (
         <div className="rounded-3xl border border-[#DDD5C8] bg-[#FFFFFF] overflow-hidden" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
           <button

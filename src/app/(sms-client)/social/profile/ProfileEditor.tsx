@@ -135,7 +135,7 @@ export function ProfileEditor({
             ))}
             {!b.whatTheyDo && !b.whoTheyServe && (
               <p className="text-xs text-[#b0a89e]">
-                Nothing added yet — click <button onClick={() => setEditing("business")} className="text-[#8C735A] underline underline-offset-2">Edit</button> to fill in your profile.
+                Nothing added yet, click <button onClick={() => setEditing("business")} className="text-[#8C735A] underline underline-offset-2">Edit</button> to fill in your profile.
               </p>
             )}
           </div>
@@ -200,7 +200,7 @@ export function ProfileEditor({
             ))}
             {!s.primaryPlatform && !s.contentGoal && (
               <p className="text-xs text-[#b0a89e]">
-                Nothing added yet — click <button onClick={() => setEditing("social")} className="text-[#8C735A] underline underline-offset-2">Edit</button> to fill in your social context.
+                Nothing added yet, click <button onClick={() => setEditing("social")} className="text-[#8C735A] underline underline-offset-2">Edit</button> to fill in your social context.
               </p>
             )}
           </div>

@@ -304,7 +304,7 @@ function PieceModal({ piece, igHandle, onClose }: { piece: Piece | null; igHandl
           {/* Next actions */}
           <div>
             <p className="text-[11px] font-[500] text-[#1A1917] mb-0.5">Next actions</p>
-            <p className="text-[11px] text-[#b0a89e] mb-3">Real production steps for this piece. Ticking one doesn't move the piece — that's your call.</p>
+            <p className="text-[11px] text-[#b0a89e] mb-3">Real production steps for this piece. Ticking one doesn't move the piece, that's your call.</p>
             {nextActions.length > 0 && (
               <ul className="space-y-1.5 mb-3">
                 {nextActions.map(a => (

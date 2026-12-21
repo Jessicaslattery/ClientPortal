@@ -53,7 +53,7 @@ function BillingRow({ client }: { client: Client }) {
               {billingDate.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
             </span>
           ) : (
-            <span className="text-xs text-[#b0a89e]">—</span>
+            <span className="text-xs text-[#b0a89e]">-</span>
           )}
         </div>
         <div className="flex items-center justify-between">

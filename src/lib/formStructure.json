@@ -40,7 +40,7 @@
             "kind": "label"
           },
           {
-            "text": "e.g. 1 pause — client had a family emergency",
+            "text": "e.g. 1 pause, client had a family emergency",
             "kind": "placeholder"
           }
         ]
@@ -111,7 +111,7 @@
             "kind": "label"
           },
           {
-            "text": "Done, partly done, not started — be honest",
+            "text": "Done, partly done, not started, be honest",
             "kind": "placeholder"
           },
           {
@@ -171,7 +171,7 @@
             "kind": "label"
           },
           {
-            "text": "Link it, screenshot it, or describe it — and what made it work",
+            "text": "Link it, screenshot it, or describe it, and what made it work",
             "kind": "placeholder"
           },
           {
@@ -221,7 +221,7 @@
             "kind": "label"
           },
           {
-            "text": "Anything good that happened this week — big or small",
+            "text": "Anything good that happened this week, big or small",
             "kind": "placeholder"
           },
           {
@@ -499,7 +499,7 @@
             "kind": "label"
           },
           {
-            "text": "Be honest — it helps us show up the right way",
+            "text": "Be honest, it helps us show up the right way",
             "kind": "placeholder"
           },
           {
@@ -569,7 +569,7 @@
             "kind": "label"
           },
           {
-            "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person&#10;Monthly membership — $97/month",
+            "text": "e.g. 12-week coaching, $250/week, online&#10;Day retreat, $450, in person&#10;Monthly membership, $97/month",
             "kind": "placeholder"
           },
           {
@@ -883,7 +883,7 @@
             "kind": "label"
           },
           {
-            "text": "@handle — what you love about them",
+            "text": "@handle, what you love about them",
             "kind": "placeholder"
           },
           {
@@ -1014,7 +1014,7 @@
         "title": "Access checklist",
         "items": [
           {
-            "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
+            "text": "Tick these off as you complete them. Never share passwords, use partner or team access wherever the platform offers it.",
             "kind": "description"
           }
         ]
@@ -1184,7 +1184,7 @@
             "kind": "label"
           },
           {
-            "text": "Be honest — it helps us show up the right way",
+            "text": "Be honest, it helps us show up the right way",
             "kind": "placeholder"
           },
           {
@@ -1246,7 +1246,7 @@
             "kind": "label"
           },
           {
-            "text": "e.g. 12-week coaching — $250/week — online&#10;Day retreat — $450 — in person",
+            "text": "e.g. 12-week coaching, $250/week, online&#10;Day retreat, $450, in person",
             "kind": "placeholder"
           },
           {
@@ -1475,7 +1475,7 @@
             "kind": "label"
           },
           {
-            "text": "Words, phrases or slang you always use — and any you never want used",
+            "text": "Words, phrases or slang you always use, and any you never want used",
             "kind": "label"
           },
           {
@@ -1524,7 +1524,7 @@
             "kind": "label"
           },
           {
-            "text": "@handle — what you love about them",
+            "text": "@handle, what you love about them",
             "kind": "placeholder"
           },
           {
@@ -1581,11 +1581,11 @@
             "kind": "hint"
           },
           {
-            "text": "5 feed posts and 5 Stories a week — how realistic is that right now?",
+            "text": "5 feed posts and 5 Stories a week, how realistic is that right now?",
             "kind": "label"
           },
           {
-            "text": "Captions add-on ($99/week) — or will you write your own?",
+            "text": "Captions add-on ($99/week), or will you write your own?",
             "kind": "label"
           },
           {
@@ -1655,7 +1655,7 @@
             "kind": "label"
           },
           {
-            "text": "Courses, hiring, coaches, software — what worked and what didn't",
+            "text": "Courses, hiring, coaches, software, what worked and what didn't",
             "kind": "placeholder"
           },
           {
@@ -1859,7 +1859,7 @@
             "kind": "label"
           },
           {
-            "text": "e.g. Sarah — VA — 10hrs/week — contractor",
+            "text": "e.g. Sarah, VA, 10hrs/week, contractor",
             "kind": "placeholder"
           },
           {
@@ -2039,7 +2039,7 @@
         "title": "Access checklist",
         "items": [
           {
-            "text": "Tick these off as you complete them. Never share passwords — use partner or team access wherever the platform offers it.",
+            "text": "Tick these off as you complete them. Never share passwords, use partner or team access wherever the platform offers it.",
             "kind": "description"
           }
         ]

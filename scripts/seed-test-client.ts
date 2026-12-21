@@ -33,11 +33,11 @@ async function main() {
           businessContext:
             "Sophie runs a boutique brand strategy consultancy helping mid-size fashion and lifestyle brands build distinctive market positioning. She works with 4–6 retainer clients at a time and is looking to scale to 8 clients without adding headcount.",
           personalityNotes:
-            "Highly analytical but also deeply creative. Likes to see the data before committing to a direction. Responds well to frameworks and structured thinking. Can be perfectionistic — sometimes needs a nudge to ship.",
+            "Highly analytical but also deeply creative. Likes to see the data before committing to a direction. Responds well to frameworks and structured thinking. Can be perfectionistic, sometimes needs a nudge to ship.",
           communicationStyle:
             "Prefers concise written updates over long calls. Loves a good Loom video for complex concepts. Direct, no small talk.",
           nextSessionFocus:
-            "Packaging her offer suite — turning one-off brand audits into a recurring retainer product.",
+            "Packaging her offer suite, turning one-off brand audits into a recurring retainer product.",
         },
       },
     },
@@ -56,10 +56,10 @@ async function main() {
       currentRevenue: "$18,000/month",
       revenueGoal: "$30,000/month",
       biggestChallenge: "Scaling beyond founder-led delivery without diluting quality",
-      whatIsWorking: "LinkedIn content — consistent inbound from ideal clients",
+      whatIsWorking: "LinkedIn content, consistent inbound from ideal clients",
       whatIsNot: "Instagram is inconsistent and low ROI for her audience",
       contentPlatforms: "LinkedIn, Instagram",
-      biggestPersonalBlock: "Letting go of control — struggles to delegate creative work",
+      biggestPersonalBlock: "Letting go of control, struggles to delegate creative work",
       goalOne: "Build a scalable offer that doesn't require her in every delivery",
       goalTwo: "Grow to 8 retainer clients by December 2026",
       goalThree: "Take 4 weeks off in January 2027 without the business stalling",
@@ -69,7 +69,7 @@ async function main() {
     },
   });
 
-  // Onboarding steps — all complete
+  // Onboarding steps, all complete
   await prisma.onboardingStep.createMany({
     data: [1, 2, 3, 4].map((step) => ({
       clientProfileId: clientId,
@@ -122,7 +122,7 @@ async function main() {
       },
       {
         clientProfileId: clientId,
-        title: "Write case study — Fashion Week client",
+        title: "Write case study, Fashion Week client",
         category: "content",
         priority: "medium",
         assignedTo: "client",
@@ -139,7 +139,7 @@ async function main() {
     ],
   });
 
-  // Check-in — createdAt set to a past date so it's NOT detected as "this week"
+  // Check-in, createdAt set to a past date so it's NOT detected as "this week"
   await prisma.checkIn.create({
     data: {
       clientProfileId: clientId,
@@ -148,7 +148,7 @@ async function main() {
       energyScore: 7,
       completed: "Finished the brand audit for my biggest client, sent proposals to two new prospects",
       notCompleted: "Did not get to the productised offer framework this week",
-      shifted: "Deprioritised Instagram strategy — will revisit next month",
+      shifted: "Deprioritised Instagram strategy, will revisit next month",
       stuck: "Unsure how to price the new productised tier without undercutting existing clients",
       energyNote: "Busy but motivated. Big client win this week gave me a boost.",
       createdAt: new Date("2026-06-10"),
@@ -173,11 +173,11 @@ async function main() {
       year: 2026,
       status: "published",
       contentPillars:
-        "Authority (35%) — Position Sophie as the go-to brand strategist for fashion & lifestyle\nPersonal Story (25%) — Behind-the-scenes of building a consultancy\nClient Results (25%) — Showcase transformations and wins from client work\nBehind the Business (15%) — Process, tools, and day-to-day reality",
+        "Authority (35%), Position Sophie as the go-to brand strategist for fashion & lifestyle\nPersonal Story (25%), Behind-the-scenes of building a consultancy\nClient Results (25%), Showcase transformations and wins from client work\nBehind the Business (15%), Process, tools, and day-to-day reality",
       brandVoiceNotes:
-        "Sophie's voice is confident, direct, and occasionally vulnerable. She positions herself as the straight-talking strategist — no fluff, just results. Tone: warm expertise. Never jargon-heavy. Always practical.",
+        "Sophie's voice is confident, direct, and occasionally vulnerable. She positions herself as the straight-talking strategist, no fluff, just results. Tone: warm expertise. Never jargon-heavy. Always practical.",
       socialAudit:
-        "May was the best month for LinkedIn — 3 posts hit 1,000+ impressions. Instagram remains inconsistent. Reels performed 40% better than static posts. Stories drove most DMs.",
+        "May was the best month for LinkedIn, 3 posts hit 1,000+ impressions. Instagram remains inconsistent. Reels performed 40% better than static posts. Stories drove most DMs.",
       publishedAt: new Date("2026-06-01"),
     },
   });
@@ -195,7 +195,7 @@ async function main() {
         hook: "5 brand mistakes costing you clients right now",
         hookType: "visual",
         planDetails:
-          "I've audited 40+ fashion brands this year. These 5 mistakes show up every single time — and they're all fixable. Swipe to see if your brand is making them. Mistake #3 cost one of my clients $80K last year.",
+          "I've audited 40+ fashion brands this year. These 5 mistakes show up every single time, and they're all fixable. Swipe to see if your brand is making them. Mistake #3 cost one of my clients $80K last year.",
         desiredOutcome: "save",
         status: "complete",
         createdBy: "founder",
@@ -207,7 +207,7 @@ async function main() {
         postDate: new Date("2026-06-04"),
         contentType: "reel",
         funnel: "top",
-        topic: "Personal story — the dip",
+        topic: "Personal story, the dip",
         hook: "I almost gave up on my consultancy 18 months ago",
         hookType: "audio",
         planDetails:
@@ -259,7 +259,7 @@ async function main() {
         hook: "Why your brand feels inconsistent (and it's not the designer's fault)",
         hookType: "audio",
         planDetails:
-          "Every time I hear 'we just need a brand refresh' I know what's really happening. The problem isn't visual — it's strategic. Here's how to fix it.",
+          "Every time I hear 'we just need a brand refresh' I know what's really happening. The problem isn't visual, it's strategic. Here's how to fix it.",
         desiredOutcome: "share",
         status: "working_on_it",
         createdBy: "founder",

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { sendNotificationEmail } from "@/lib/email";
+import { sendPushToUsers } from "@/lib/push";
 
 const appUrl = () => process.env.APP_URL ?? "";
 
@@ -25,6 +26,8 @@ export async function notifyClientOfMessage(clientProfileId: string, content: st
     });
     if (!c?.email) return;
     const path = c.package === "sms" ? "/social/messages" : "/messages";
+    const u = await prisma.user.findUnique({ where: { email: c.email }, select: { id: true } });
+    if (u) await sendPushToUsers([u.id], "Jess", preview(content, 160), path);
     await sendNotificationEmail({
       to: c.email,
       subject: "New message from Jess",
@@ -44,6 +47,8 @@ export async function notifyFounderOfMessage(clientProfileId: string, content: s
       prisma.user.findMany({ where: { role: "founder" }, select: { email: true } }),
     ]);
     if (!c) return;
+    const fu = await prisma.user.findMany({ where: { role: "founder" }, select: { id: true } });
+    await sendPushToUsers(fu.map((x) => x.id), c.founderName, preview(content, 160), "/inbox");
     for (const f of founders) {
       await sendNotificationEmail({
         to: f.email,
@@ -66,6 +71,8 @@ export async function notifyClientOfTask(clientProfileId: string, title: string)
     });
     if (!c?.email) return;
     const path = c.package === "sms" ? "/social/tasks" : "/tasks";
+    const u = await prisma.user.findUnique({ where: { email: c.email }, select: { id: true } });
+    if (u) await sendPushToUsers([u.id], "New task from Jess", preview(title, 160), path);
     await sendNotificationEmail({
       to: c.email,
       subject: "New task in your portal",

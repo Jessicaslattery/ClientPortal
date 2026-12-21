@@ -2,7 +2,7 @@
  * One-off import: reads clients.json and upserts WeeklyScorecard rows for every client.
  * Run with: npx tsx scripts/import-client-stats.ts
  *
- * Safe to re-run — uses upsert so existing rows won't be duplicated.
+ * Safe to re-run, uses upsert so existing rows won't be duplicated.
  */
 
 import { config } from "dotenv";
@@ -80,7 +80,7 @@ async function main() {
     );
 
     if (!match) {
-      console.log(`⚠️   No match in DB for "${jsonClient.name}" — skipping`);
+      console.log(`⚠️   No match in DB for "${jsonClient.name}", skipping`);
       totalSkipped += jsonClient.weekly.length;
       continue;
     }
@@ -135,7 +135,7 @@ async function main() {
     }
   }
 
-  console.log(`\n✅  Done — ${totalInserted} rows upserted, ${totalSkipped} skipped (no matching profile)`);
+  console.log(`\n✅  Done, ${totalInserted} rows upserted, ${totalSkipped} skipped (no matching profile)`);
   console.log("   Refresh /client-stats in the founder portal to see the data.\n");
 }
 

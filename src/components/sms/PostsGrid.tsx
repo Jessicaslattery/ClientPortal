@@ -30,7 +30,7 @@ const PILLAR_DOT: Record<string, string> = {
 };
 
 function fmt(n: number | null) {
-  if (n == null) return "—";
+  if (n == null) return "-";
   return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
 }
 

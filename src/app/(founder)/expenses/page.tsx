@@ -29,7 +29,7 @@ export default async function ExpensesPage() {
 
   const totalMRR = clients.reduce((sum, c) => sum + (c.monthlyInvestment ?? 0), 0);
 
-  // Group actual income received (e.g. Stripe payouts, net of fees) by month —
+  // Group actual income received (e.g. Stripe payouts, net of fees) by month.
   // this is Pivot Co's own revenue, not to be confused with MRR (contracted,
   // gross) or clients' own self-reported business revenue in their check-ins.
   const revenueByMonth: Record<string, number> = {};

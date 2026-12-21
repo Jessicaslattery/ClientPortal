@@ -30,9 +30,9 @@ function parsePillars(text: string): { name: string; pct: number; rationale: str
   for (const line of lines) {
     const pctMatch = line.match(/(\d+)%/);
     const pct = pctMatch ? parseInt(pctMatch[1]) : 25;
-    const cleanLine = line.replace(/^\W+/, "").replace(/\d+%/, "").replace(/^[-–—\s]+/, "").trim();
+    const cleanLine = line.replace(/^\W+/, "").replace(/\d+%/, "").replace(/^[-–\u2014\s]+/, "").trim();
     if (cleanLine.length > 2) {
-      const parts = cleanLine.split(/[—:]/);
+      const parts = cleanLine.split(/[\u2014:]/);
       results.push({ name: parts[0]?.trim() ?? cleanLine, pct, rationale: parts.slice(1).join(" ").trim() });
     }
   }

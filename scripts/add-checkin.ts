@@ -27,7 +27,7 @@ async function main() {
       contentPieces:      5,
       contentEnquiries:   null,
       followerGrowth:     270,
-      bestPerformingPost: "Atlas cat post — 389,558 views | 1,400 saves | 39.2k likes",
+      bestPerformingPost: "Atlas cat post, 389,558 views | 1,400 saves | 39.2k likes",
       hoursWorked:        49,    // 39h PT + 3h online + 7h teaching
       energyScore:        6,
       biggestWin:         "Viral post with Atlas",
@@ -42,7 +42,7 @@ async function main() {
       cancellations:      1,
       contentPieces:      5,
       followerGrowth:     270,
-      bestPerformingPost: "Atlas cat post — 389,558 views | 1,400 saves | 39.2k likes",
+      bestPerformingPost: "Atlas cat post, 389,558 views | 1,400 saves | 39.2k likes",
       hoursWorked:        49,
       energyScore:        6,
       biggestWin:         "Viral post with Atlas",
@@ -50,7 +50,7 @@ async function main() {
     },
   });
 
-  console.log("✅  Laura Perks — week of 2026-09-14 saved ($3,550 revenue, 270 follower growth, viral Atlas post)");
+  console.log("✅  Laura Perks, week of 2026-09-14 saved ($3,550 revenue, 270 follower growth, viral Atlas post)");
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect());

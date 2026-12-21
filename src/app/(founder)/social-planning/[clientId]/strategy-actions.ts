@@ -43,7 +43,7 @@ export async function publishStrategyAction(
     create: { clientProfileId, monthNumber, year, status: "published", publishedAt: new Date() },
   });
 
-  // Auto-create client tasks from the published plan — delete existing ones for this month first
+  // Auto-create client tasks from the published plan, delete existing ones for this month first
   await prisma.task.deleteMany({
     where: { clientProfileId, source: "social-plan", monthNumber, weekNumber: year },
   });
@@ -56,10 +56,10 @@ export async function publishStrategyAction(
     { title: `Review your ${monthName} social plan`, category: "Social" },
   ];
   if (plan.storyOutlines) {
-    tasksToCreate.push({ title: `Create your stories — ${monthName}`, category: "Social" });
+    tasksToCreate.push({ title: `Create your stories, ${monthName}`, category: "Social" });
   }
   if (plan.dailyPostingGuide) {
-    tasksToCreate.push({ title: `Follow your daily posting guide — ${monthName}`, category: "Social" });
+    tasksToCreate.push({ title: `Follow your daily posting guide, ${monthName}`, category: "Social" });
   }
 
   for (const t of tasksToCreate) {

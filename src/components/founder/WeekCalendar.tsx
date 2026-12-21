@@ -126,7 +126,7 @@ export function WeekCalendar({ calls, weekOffset, clients = [] }: { calls: Calen
                 >
                   {clients.length === 0 && <option value="">No active clients</option>}
                   {clients.map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}{c.businessName ? ` — ${c.businessName}` : ""}</option>
+                    <option key={c.id} value={c.id}>{c.name}{c.businessName ? `, ${c.businessName}` : ""}</option>
                   ))}
                 </select>
               </div>
@@ -136,7 +136,7 @@ export function WeekCalendar({ calls, weekOffset, clients = [] }: { calls: Calen
                   type="text"
                   value={modalTitle}
                   onChange={(e) => setModalTitle(e.target.value)}
-                  placeholder="e.g. Month 1, Week 2 — Strategy Call"
+                  placeholder="e.g. Month 1, Week 2, Strategy Call"
                   className="w-full border border-[#EDEBE6] rounded-lg px-3 py-2.5 text-sm text-[#1A1917] focus:outline-none focus:border-[#8C735A]/50"
                 />
               </div>
@@ -222,7 +222,7 @@ export function WeekCalendar({ calls, weekOffset, clients = [] }: { calls: Calen
         </div>
       </div>
 
-      {/* Calendar grid — desktop only */}
+      {/* Calendar grid, desktop only */}
       <div className="hidden md:block rounded-2xl border border-[#EDEBE6] overflow-hidden bg-white">
         {/* Day header row */}
         <div className="flex border-b border-[#EDEBE6]">
@@ -322,7 +322,7 @@ export function WeekCalendar({ calls, weekOffset, clients = [] }: { calls: Calen
         </div>
       </div>
 
-      {/* Mobile list view — hidden on desktop */}
+      {/* Mobile list view, hidden on desktop */}
       <div className="md:hidden space-y-3">
         {weekDates.map((date, dayIdx) => {
           const dayStart = new Date(date);

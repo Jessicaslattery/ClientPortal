@@ -27,7 +27,7 @@ const STRATEGY_SECTIONS = [
     key: "contentPillars" as const,
     label: "Content Pillars",
     group: "strategy",
-    placeholder: "Define the 3–5 content pillars for this month. What topics will anchor the strategy?\n\nExample:\nPILLAR 1: The Work (40%) — behind-the-scenes, process, finished work\nPILLAR 2: The Founder Lens (30%) — perspective, educational, positioning\nPILLAR 3: Social Proof (20%) — client results, testimonials\nPILLAR 4: Inspiration (10%) — curated, what's influencing creative direction",
+    placeholder: "Define the 3–5 content pillars for this month. What topics will anchor the strategy?\n\nExample:\nPILLAR 1: The Work (40%), behind-the-scenes, process, finished work\nPILLAR 2: The Founder Lens (30%), perspective, educational, positioning\nPILLAR 3: Social Proof (20%), client results, testimonials\nPILLAR 4: Inspiration (10%), curated, what's influencing creative direction",
   },
   {
     key: "brandVoiceNotes" as const,
@@ -39,7 +39,7 @@ const STRATEGY_SECTIONS = [
     key: "storyOutlines" as const,
     label: "Story Outlines",
     group: "strategy",
-    placeholder: "Week-by-week story ideas. Keep them short — single frames with clear intent.\n\nExample:\nWEEK 1\nMon: Morning setup from today's shoot\nTue: Poll — what do you think makes a photo feel premium?\nWed: Quote from client feedback\n...",
+    placeholder: "Week-by-week story ideas. Keep them short, single frames with clear intent.\n\nExample:\nWEEK 1\nMon: Morning setup from today's shoot\nTue: Poll, what do you think makes a photo feel premium?\nWed: Quote from client feedback\n...",
   },
   {
     key: "dailyPostingGuide" as const,
@@ -51,13 +51,13 @@ const STRATEGY_SECTIONS = [
     key: "socialAudit" as const,
     label: "Last Month Audit",
     group: "strategy",
-    placeholder: "What worked, what didn't, follower growth, top post, key insight.\n\nExample:\nTop post: the overhead flat lay — 847 impressions, 12 saves, 4 enquiry DMs\nWhat worked: process content\nWhat didn't: motivational quote reposts — off-brand\nGrowth: +47 followers\nEnquiry quality: 2 of 3 converted",
+    placeholder: "What worked, what didn't, follower growth, top post, key insight.\n\nExample:\nTop post: the overhead flat lay, 847 impressions, 12 saves, 4 enquiry DMs\nWhat worked: process content\nWhat didn't: motivational quote reposts, off-brand\nGrowth: +47 followers\nEnquiry quality: 2 of 3 converted",
   },
   {
     key: "analyticReport" as const,
     label: "Analytic Report",
     group: "insights",
-    placeholder: "Monthly analytics summary: reach, engagement rate, follower growth, top-performing content, conversion highlights.\n\nExample:\nTotal reach: 42,100 (+18% MoM)\nEngagement rate: 2.1% (industry avg: 1.4%)\nFollowers: 3,247 (+142)\nTop post: Transformation reel — 8,400 reach, 4.3% ER\nStory views avg: 410\nLink clicks: 184",
+    placeholder: "Monthly analytics summary: reach, engagement rate, follower growth, top-performing content, conversion highlights.\n\nExample:\nTotal reach: 42,100 (+18% MoM)\nEngagement rate: 2.1% (industry avg: 1.4%)\nFollowers: 3,247 (+142)\nTop post: Transformation reel, 8,400 reach, 4.3% ER\nStory views avg: 410\nLink clicks: 184",
   },
   {
     key: "businessAudit" as const,
@@ -69,7 +69,7 @@ const STRATEGY_SECTIONS = [
     key: "competitorAudit" as const,
     label: "Competitor Audit",
     group: "insights",
-    placeholder: "What are competitors doing? Gaps, opportunities, differentiation notes.\n\nExample:\nCompetitor A: Heavy reels, 3x/week, mostly repurposed TikTok. Weak captions, no brand voice.\nCompetitor B: Heavy carousel, educational. Strong saves but low reach — not reaching new audiences.\nOpportunity: We're the only brand with strong POV content. Double down on opinion pieces.",
+    placeholder: "What are competitors doing? Gaps, opportunities, differentiation notes.\n\nExample:\nCompetitor A: Heavy reels, 3x/week, mostly repurposed TikTok. Weak captions, no brand voice.\nCompetitor B: Heavy carousel, educational. Strong saves but low reach, not reaching new audiences.\nOpportunity: We're the only brand with strong POV content. Double down on opinion pieces.",
   },
 ];
 
@@ -289,7 +289,7 @@ export function StrategyEditor({
       {/* Brand & Goals sections (permanent, not month-specific) */}
       {activeGroup === "profile" && (
         <>
-          <p className="text-[11px] text-[#b0a89e]">These are saved to the client's profile — not month-specific. They appear in the client's Brand Profile and Goals sections.</p>
+          <p className="text-[11px] text-[#b0a89e]">These are saved to the client's profile, not month-specific. They appear in the client's Brand Profile and Goals sections.</p>
           {PROFILE_SECTIONS.map((section) => (
             <div key={section.key} className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] overflow-hidden">
               <div className="px-5 pt-4 pb-2 border-b border-[#EDEBE6]/60">

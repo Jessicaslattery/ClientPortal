@@ -103,7 +103,7 @@ function ClientRow({
             <p className="text-[10px] text-[#b0a89e]">{formatMoney(client.monthlyInvestment)}/mo</p>
           </>
         ) : (
-          <p className="text-sm text-[#b0a89e]">{client.tier ?? "—"}</p>
+          <p className="text-sm text-[#b0a89e]">{client.tier ?? "-"}</p>
         )}
       </div>
 

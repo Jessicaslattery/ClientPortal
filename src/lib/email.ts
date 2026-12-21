@@ -52,7 +52,7 @@ export async function sendInviteEmail({
   inviteUrl: string;
 }): Promise<boolean> {
   if (!resend) {
-    // Dev fallback — log to console so the flow still works without an API key
+    // Dev fallback, log to console so the flow still works without an API key
     console.log("\n──────────────────────────────────────────");
     console.log("📧  INVITE EMAIL (Resend not configured)");
     console.log(`    To:  ${to}`);

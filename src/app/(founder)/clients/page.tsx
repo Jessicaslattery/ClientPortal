@@ -42,7 +42,7 @@ export default async function ClientsListPage() {
         <div>
           <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">Clients</h1>
           <p className="mt-1.5 text-sm text-[#7a7268]">
-            {activeCount} active · {pastCount} past — drag to move between stages
+            {activeCount} active · {pastCount} past, drag to move between stages
           </p>
         </div>
         <Link

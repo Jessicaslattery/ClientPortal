@@ -184,12 +184,12 @@ export default async function HealthPage() {
             {currentWeekForForm ? (
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { label: "Revenue", value: currentWeekForForm.revenue != null ? `$${currentWeekForForm.revenue.toLocaleString("en-AU")}` : "—" },
-                  { label: "Leads", value: currentWeekForForm.leads ?? "—" },
-                  { label: "Calls booked", value: currentWeekForForm.callsBooked ?? "—" },
-                  { label: "Converted", value: currentWeekForForm.callsConverted ?? "—" },
-                  { label: "Content pieces", value: currentWeekForForm.contentPieces ?? "—" },
-                  { label: "Energy", value: currentWeekForForm.energyScore ? `${currentWeekForForm.energyScore}/10` : "—" },
+                  { label: "Revenue", value: currentWeekForForm.revenue != null ? `$${currentWeekForForm.revenue.toLocaleString("en-AU")}` : "-" },
+                  { label: "Leads", value: currentWeekForForm.leads ?? "-" },
+                  { label: "Calls booked", value: currentWeekForForm.callsBooked ?? "-" },
+                  { label: "Converted", value: currentWeekForForm.callsConverted ?? "-" },
+                  { label: "Content pieces", value: currentWeekForForm.contentPieces ?? "-" },
+                  { label: "Energy", value: currentWeekForForm.energyScore ? `${currentWeekForForm.energyScore}/10` : "-" },
                 ].map((s) => (
                   <div key={s.label} className="border-t border-[#EDEBE6] pt-3">
                     <p className="text-[9px] tracking-[0.15em] uppercase text-[#b0a89e] mb-1">{s.label}</p>
