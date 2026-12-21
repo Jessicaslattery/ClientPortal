@@ -24,17 +24,29 @@ export const DEFAULT_STEPS = [
   "First call booked",
 ];
 
+export const SOCIAL_DEFAULT_STEPS = [
+  "Welcome video sent",
+  "App walkthrough sent",
+  "Social media questionnaire sent",
+  "Questionnaire received",
+  "Social goals questionnaire sent",
+  "Social goals received",
+  "Instagram connected",
+  "First monthly call booked",
+];
+
 // Wording of the 8 onboarding steps. Order and count are fixed because automations use the step numbers.
 export async function getStepLabels(pkg?: string | null): Promise<string[]> {
   const key = pkg === "social" || pkg === "sms" ? "onboarding:steps:social" : "onboarding:steps:consulting";
+  const base = key.endsWith("social") ? SOCIAL_DEFAULT_STEPS : DEFAULT_STEPS;
   try {
     const row = await prisma.appContent.findUnique({ where: { key } });
     if (row) {
       const lines = row.value.split("\n").map((l) => l.trim());
-      return DEFAULT_STEPS.map((d, i) => lines[i] || d);
+      return base.map((d, i) => lines[i] || d);
     }
   } catch {}
-  return DEFAULT_STEPS;
+  return base;
 }
 
 export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social";

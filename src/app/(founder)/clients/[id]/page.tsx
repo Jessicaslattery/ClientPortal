@@ -15,6 +15,7 @@ import Link from "next/link";
 import { DeleteClientButton, CancelClientButton } from "@/components/founder/DeleteClientButton";
 import { ClientDataTab } from "@/components/founder/ClientDataTab";
 import { getStepLabels } from "@/lib/content";
+import { syncOnboardingSteps } from "@/lib/onboarding";
 import { makeIntakeToken } from "@/lib/intakeToken";
 import { ClientCredentials } from "@/components/founder/ClientCredentials";
 
@@ -63,6 +64,9 @@ export default async function ClientProfilePage({
   ]);
 
   if (!client) notFound();
+  if (await syncOnboardingSteps(id).catch(() => false)) {
+    client.onboardingSteps = await prisma.onboardingStep.findMany({ where: { clientProfileId: id }, orderBy: { step: "asc" } });
+  }
 
   const openTasks = client.tasks.filter((t) => !t.completed);
   const intake = client.businessContext_ ?? null;

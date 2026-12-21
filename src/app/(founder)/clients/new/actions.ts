@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { sendInviteEmail } from "@/lib/email";
+import { completeOnboardingStep } from "@/lib/onboarding";
 import crypto from "crypto";
 import { packageTypeFor } from "@/lib/content";
 import { ALL_FEATURE_KEYS } from "@/lib/features";
@@ -143,6 +144,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
       const appUrl = process.env.APP_URL ?? "http://localhost:3000";
       const inviteUrl = `${appUrl}/set-password/${inviteToken}`;
       await sendInviteEmail({ to: email, firstName: founderName.split(" ")[0], inviteUrl });
+      await completeOnboardingStep(clientId, 3);
     } catch (err) {
       console.error("Invite email failed:", err);
     }

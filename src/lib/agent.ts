@@ -426,22 +426,5 @@ ${fields.join("\n")}`;
     },
   });
 
-  // Mark step 1 complete
-  const existingStep = await prisma.onboardingStep.findFirst({
-    where: { clientProfileId, step: 1 },
-    select: { id: true },
-  });
-
-  if (existingStep) {
-    await prisma.onboardingStep.update({
-      where: { id: existingStep.id },
-      data: { status: "complete", completedAt: new Date() },
-    });
-  } else {
-    await prisma.onboardingStep.create({
-      data: { clientProfileId, step: 1, status: "complete", completedAt: new Date() },
-    });
-  }
-
   return content;
 }
