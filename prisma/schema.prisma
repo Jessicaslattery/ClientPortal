@@ -1187,3 +1187,17 @@ model AppContent {
   value     String   @db.Text
   updatedAt DateTime @updatedAt
 }
+
+// Founder notification feed (client did something worth knowing about)
+model Notification {
+  id              String   @id @default(cuid())
+  kind            String
+  title           String
+  body            String?
+  link            String?
+  clientProfileId String?
+  readAt          DateTime?
+  createdAt       DateTime @default(now())
+
+  @@index([readAt, createdAt])
+}

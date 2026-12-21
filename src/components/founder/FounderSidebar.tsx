@@ -37,6 +37,13 @@ const NAV_SECTIONS = [
         ),
       },
       {
+        label: "Notifications",
+        href: "/notifications",
+        icon: (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3.5 10V6.5a3.5 3.5 0 017 0V10l1 1.5h-9l1-1.5zM5.8 12.5a1.3 1.3 0 002.4 0" /></svg>
+        ),
+      },
+      {
         label: "Messages",
         href: "/inbox",
         icon: (
@@ -214,7 +221,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-export function FounderSidebar({ role = "founder" }: { role?: "founder" | "staff" }) {
+export function FounderSidebar({ role = "founder", unread = 0 }: { role?: "founder" | "staff"; unread?: number }) {
   const pathname = usePathname();
 
   const visibleSections = NAV_SECTIONS
@@ -260,6 +267,9 @@ export function FounderSidebar({ role = "founder" }: { role?: "founder" | "staff
                   >
                     <span className={active ? "opacity-80" : "opacity-60"}>{item.icon}</span>
                     {item.label}
+                    {item.href === "/notifications" && unread > 0 && (
+                      <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{unread}</span>
+                    )}
                   </Link>
                 );
               })}

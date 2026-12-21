@@ -1,3 +1,4 @@
+import { notifyIgConnected } from "@/lib/onboarding";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -90,6 +91,8 @@ export async function GET(req: NextRequest) {
         connected: true,
       },
     });
+
+    await notifyIgConnected(smsProfile.clientProfileId, userData.username).catch(() => {});
 
     // Pull the first batch of data straight away so the client sees numbers immediately
     const conn = await prisma.instagramConnection.findUnique({ where: { smsClientId: smsProfile.id }, select: { id: true } });

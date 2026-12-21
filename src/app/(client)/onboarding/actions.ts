@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { generateOnboardingContext } from "@/lib/agent";
+import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
 
 // Collect all form fields into a JSON object
 function collectFormData(formData: FormData): Record<string, string | boolean> {
@@ -191,6 +192,7 @@ export async function submitOnboardingAction(
     data: { onboardingComplete: true },
   });
 
+  await afterOnboardingQuestionnaire(cid, "onboarding");
   redirect("/home");
 }
 

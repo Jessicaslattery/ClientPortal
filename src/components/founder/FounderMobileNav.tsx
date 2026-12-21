@@ -17,6 +17,7 @@ const NAV_SECTIONS = [
     section: "Clients",
     items: [
       { label: "Client Dashboard", href: "/clients", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="4.5" r="2.5" /><path d="M1.5 13c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" /></svg> },
+      { label: "Notifications", href: "/notifications", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3.5 10V6.5a3.5 3.5 0 017 0V10l1 1.5h-9l1-1.5zM5.8 12.5a1.3 1.3 0 002.4 0" /></svg> },
       { label: "Messages", href: "/inbox", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 1C3.69 1 1 3.35 1 6.25c0 1.57.74 2.98 1.93 3.96L2.5 13l2.87-1.44A6.4 6.4 0 007 11.5c3.31 0 6-2.35 6-5.25S10.31 1 7 1z" /></svg> },
       { label: "Deliverable Tracker", href: "/content-tracker", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2 2.5h10M2 5.5h10M2 8.5h6" /><path d="M9 10l1.5 1.5L13 9" /></svg> },
       { label: "Check-ins", href: "/check-ins", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2 3.5h10M2 7h10M2 10.5h6" /><circle cx="11.5" cy="10.5" r="2" /><path d="M10.5 10.5l.75.75 1.5-1.5" /></svg> },
@@ -51,7 +52,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-export function FounderMobileNav({ role = "founder" }: { role?: "founder" | "staff" }) {
+export function FounderMobileNav({ role = "founder", unread = 0 }: { role?: "founder" | "staff"; unread?: number }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -138,6 +139,9 @@ export function FounderMobileNav({ role = "founder" }: { role?: "founder" | "sta
                     >
                       <span className={active ? "opacity-80" : "opacity-60"}>{item.icon}</span>
                       {item.label}
+                      {item.href === "/notifications" && unread > 0 && (
+                        <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{unread}</span>
+                      )}
                     </Link>
                   );
                 })}

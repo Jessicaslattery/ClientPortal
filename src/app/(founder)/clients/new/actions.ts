@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { sendInviteEmail } from "@/lib/email";
-import { completeOnboardingStep } from "@/lib/onboarding";
+import { stepCountFor } from "@/lib/onboarding";
 import crypto from "crypto";
 import { packageTypeFor } from "@/lib/content";
 import { ALL_FEATURE_KEYS } from "@/lib/features";
@@ -33,6 +33,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
   const communicationStyle = formData.get("communicationStyle") as string;
   const welcomeVideoUrl = (formData.get("welcomeVideoUrl") as string)?.trim() || null;
   const kickoffCallUrl = (formData.get("kickoffCallUrl") as string)?.trim() || null;
+  const pkgType = await packageTypeFor(packageName);
   const sendInviteNow = formData.get("sendInviteNow") === "on";
   const allFeatureKeys = ALL_FEATURE_KEYS;
   const enabledFeatures = formData.getAll("enabledFeatures") as string[];
@@ -74,7 +75,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
           leadSource,
           birthday: birthdayStr ? new Date(birthdayStr) : null,
           tier: packageName || "GROWTH",
-          package: await packageTypeFor(packageName),
+          package: pkgType,
           startDate,
           endDate: endDateStr ? new Date(endDateStr) : null,
           isActive: endDateStr ? false : true,
@@ -102,7 +103,7 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
   });
 
   await prisma.onboardingStep.createMany({
-    data: [1, 2, 3, 4, 5, 6, 7, 8].map((step) => ({
+    data: Array.from({ length: stepCountFor(pkgType) }, (_, i) => i + 1).map((step) => ({
       clientProfileId: clientId,
       step,
       status: "pending",
@@ -144,7 +145,6 @@ export async function createClient(_prev: State, formData: FormData): Promise<St
       const appUrl = process.env.APP_URL ?? "http://localhost:3000";
       const inviteUrl = `${appUrl}/set-password/${inviteToken}`;
       await sendInviteEmail({ to: email, firstName: founderName.split(" ")[0], inviteUrl });
-      await completeOnboardingStep(clientId, 3);
     } catch (err) {
       console.error("Invite email failed:", err);
     }

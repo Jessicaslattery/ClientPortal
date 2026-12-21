@@ -14,12 +14,10 @@ If anything doesn't make sense or you get stuck, just message me through the por
 } as const;
 
 export const DEFAULT_STEPS = [
-  "Welcome video sent",
-  "App walkthrough sent",
-  "Onboarding questionnaire sent",
-  "Questionnaire received",
-  "Goal setting questionnaire sent",
-  "Goals received",
+  "Welcome video",
+  "App walkthrough",
+  "Onboarding questionnaire",
+  "Goal setting questionnaire",
   "Instagram connected",
   "First call booked",
 ];
@@ -49,7 +47,7 @@ export async function getStepLabels(pkg?: string | null): Promise<string[]> {
   return base;
 }
 
-export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social";
+export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social" | "onboarding:welcomeVideoUrl" | "onboarding:walkthroughUrl" | "onboarding:bookingUrl";
 
 export async function getContent(keys: ContentKey[]): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
@@ -105,4 +103,25 @@ export async function getIntakeExtraQuestions(): Promise<IntakeExtraQuestion[]> 
     }
   } catch {}
   return [];
+}
+
+
+export const DEFAULT_BOOKING_URL = "https://calendar.app.google/dJtAeocXfshGJdNp6";
+
+// Links used by the client's "Getting started" checklist (set in Settings)
+export async function getOnboardingLinks(): Promise<{ welcomeVideoUrl: string; walkthroughUrl: string; bookingUrl: string }> {
+  const out = { welcomeVideoUrl: "", walkthroughUrl: "", bookingUrl: DEFAULT_BOOKING_URL };
+  try {
+    const rows = await prisma.appContent.findMany({
+      where: { key: { in: ["onboarding:welcomeVideoUrl", "onboarding:walkthroughUrl", "onboarding:bookingUrl"] } },
+    });
+    for (const r of rows) {
+      const v = r.value.trim();
+      if (!v) continue;
+      if (r.key.endsWith("welcomeVideoUrl")) out.welcomeVideoUrl = v;
+      else if (r.key.endsWith("walkthroughUrl")) out.walkthroughUrl = v;
+      else if (r.key.endsWith("bookingUrl")) out.bookingUrl = v;
+    }
+  } catch {}
+  return out;
 }

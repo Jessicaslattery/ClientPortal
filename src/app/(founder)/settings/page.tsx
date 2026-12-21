@@ -21,6 +21,9 @@ export default async function SettingsPage() {
     "legal:terms-social",
     "onboarding:steps:consulting",
     "onboarding:steps:social",
+    "onboarding:welcomeVideoUrl",
+    "onboarding:walkthroughUrl",
+    "onboarding:bookingUrl",
   ];
   const c = await getContent(keys);
   const packages = await getPackages();
@@ -97,7 +100,10 @@ export default async function SettingsPage() {
           <p className="text-xs text-[#7a7268]">
             One step per line, in order. The 8 steps stay in this order because automations tick them off by number, so edit the wording only. Blank lines keep the built-in wording.
           </p>
-          {field("onboarding:steps:consulting", "Consulting clients", 8)}
+          {field("onboarding:welcomeVideoUrl", "Welcome video link (shown to every new client)", 1, "Paste a YouTube, Loom or Vimeo link. A client's own link on their profile overrides this.")}
+          {field("onboarding:walkthroughUrl", "App walkthrough link", 1)}
+          {field("onboarding:bookingUrl", "Calendar link for booking the first call", 1, "Leave blank to use the built-in link.")}
+          {field("onboarding:steps:consulting", "Consulting clients (6 steps, one per line)", 6)}
           {field("onboarding:steps:social", "Social clients", 8)}
           <p className="text-xs text-[#7a7268]">Built-in: {DEFAULT_STEPS.join(" / ")}</p>
         </section>
