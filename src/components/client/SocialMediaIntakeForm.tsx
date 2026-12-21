@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/lib/labels";
+
 import { useActionState } from "react";
 import { submitSocialMediaIntake } from "@/app/(client)/onboarding/actions";
 
@@ -34,12 +36,12 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs tracking-[0.1em] text-[#7a7268] mb-1.5">{label}</label>
+      <label className="block text-xs tracking-[0.1em] text-[#7a7268] mb-1.5">{t(label)}</label>
       <textarea
         name={name}
         rows={rows}
         defaultValue={defaultValue ?? ""}
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : undefined}
         className="w-full rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A] transition-colors resize-none"
       />
     </div>

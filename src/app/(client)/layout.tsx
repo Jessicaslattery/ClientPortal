@@ -2,6 +2,8 @@ import { requireAuth } from "@/lib/auth";
 import { ClientSidebar } from "@/components/client/ClientSidebar";
 import { MobileNav } from "@/components/client/MobileNav";
 import { prisma } from "@/lib/db";
+import { LabelProvider } from "@/components/LabelProvider";
+import { getLabelOverrides } from "@/lib/content";
 import { redirect } from "next/navigation";
 
 export default async function ClientLayout({
@@ -10,6 +12,7 @@ export default async function ClientLayout({
   children: React.ReactNode;
 }) {
   const session = await requireAuth("client");
+  const labels = await getLabelOverrides();
 
   // SMS-only clients don't belong in this portal
   if (session.package === "sms") redirect("/social/overview");
@@ -50,7 +53,7 @@ export default async function ClientLayout({
 
       <main className="flex-1 min-w-0 md:ml-60">
         <div className="max-w-4xl mx-auto px-4 md:px-8 pt-20 pb-24 md:py-8 page-enter">
-          {children}
+          <LabelProvider labels={labels}>{children}</LabelProvider>
         </div>
       </main>
     </div>

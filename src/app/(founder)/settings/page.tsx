@@ -1,6 +1,9 @@
+import { DEFAULT_STEPS } from "@/lib/content";
 import { requireAuth } from "@/lib/auth";
-import { getContent, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
+import { getContent, getLabelOverrides, INVITE_DEFAULTS, type ContentKey } from "@/lib/content";
 import { saveContentAction } from "./actions";
+import { FormWordingEditor } from "./FormWordingEditor";
+import formStrings from "@/lib/formStrings.json";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +20,14 @@ export default async function SettingsPage() {
     "legal:privacy",
     "legal:terms-consulting",
     "legal:terms-social",
+    "onboarding:steps:consulting",
+    "onboarding:steps:social",
   ];
   const c = await getContent(keys);
+  const labels = await getLabelOverrides();
+  for (const k of ["onboarding:steps:consulting", "onboarding:steps:social"] as const) {
+    if (!c[k]) c[k] = DEFAULT_STEPS.join("\n");
+  }
 
   const field = (key: ContentKey, label: string, rows: number, hint?: string) => (
     <div key={key}>
@@ -39,6 +48,14 @@ export default async function SettingsPage() {
         <p className="mt-1.5 text-sm text-[#7a7268]">Edit wording used across the portal. Clear a box and save to go back to the built-in version.</p>
       </div>
 
+      <section className="space-y-3">
+        <h2 className="text-lg text-[#1A1917]">Form wording</h2>
+        <p className="text-xs text-[#7a7268]">
+          Change the wording of questions, section titles, hints and placeholders on the client onboarding and check-in forms. Only the wording changes. The answers are saved the same way.
+        </p>
+        <FormWordingEditor forms={formStrings as Record<string, string[]>} initial={labels} />
+      </section>
+
       <form action={saveContentAction} className="space-y-10">
         <section className="space-y-4">
           <h2 className="text-lg text-[#1A1917]">Welcome email (sent when you invite a client)</h2>
@@ -47,6 +64,16 @@ export default async function SettingsPage() {
           {field("email:invite:after", "After the button", 6)}
           {field("email:invite:signoff", "Sign-off line", 1)}
           <p className="text-xs text-[#7a7268]">Built-in subject: {INVITE_DEFAULTS["email:invite:subject"]}</p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-lg text-[#1A1917]">Onboarding checklist wording</h2>
+          <p className="text-xs text-[#7a7268]">
+            One step per line, in order. The 8 steps stay in this order because automations tick them off by number, so edit the wording only. Blank lines keep the built-in wording.
+          </p>
+          {field("onboarding:steps:consulting", "Consulting clients", 8)}
+          {field("onboarding:steps:social", "Social clients", 8)}
+          <p className="text-xs text-[#7a7268]">Built-in: {DEFAULT_STEPS.join(" / ")}</p>
         </section>
 
         <section className="space-y-4">

@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/lib/labels";
+
 import { useActionState } from "react";
 import { submitOnboardingAction } from "@/app/(client)/onboarding/actions";
 
@@ -36,7 +38,7 @@ const initial: { error?: string; success?: string } = {};
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6 space-y-5">
-      <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{title}</p>
+      <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{t(title)}</p>
       {children}
     </div>
   );
@@ -66,7 +68,7 @@ function Field({
         <input
           name={name}
           defaultValue={defaultValue ?? ""}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : undefined}
           required={required}
           className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-4 py-2.5 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40"
         />
@@ -74,7 +76,7 @@ function Field({
         <textarea
           name={name}
           defaultValue={defaultValue ?? ""}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : undefined}
           required={required}
           rows={rows}
           className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-4 py-3 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-y"

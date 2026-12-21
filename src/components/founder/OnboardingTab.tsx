@@ -96,9 +96,10 @@ type Props = {
   kickoffCallUrl?: string | null;
   packageType?: string;
   socialMediaIntake?: SocialMediaIntakeSummary;
+  stepLabels?: string[];
 };
 
-const stepLabels: Record<number, string> = {
+const defaultStepLabels: Record<number, string> = {
   1: "Welcome video sent",
   2: "App walkthrough sent",
   3: "Onboarding questionnaire sent",
@@ -115,7 +116,8 @@ function stepStatusColour(status: string) {
   return "text-[#C8B89A] bg-[#C8B89A]/10";
 }
 
-function StepRow({ clientId, stepNum, stepData }: {
+function StepRow({ clientId, stepNum, stepData, label }: {
+  label?: string;
   clientId: string;
   stepNum: number;
   stepData?: OnboardingStep;
@@ -146,7 +148,7 @@ function StepRow({ clientId, stepNum, stepData }: {
       </button>
       <div className="flex-1 min-w-0">
         <p className={`text-sm ${isComplete ? "text-[#b0a89e] line-through" : "text-[#1A1917]"}`}>
-          {stepLabels[stepNum]}
+          {label || defaultStepLabels[stepNum]}
         </p>
         {stepData?.completedAt && isComplete && (
           <p className="text-xs text-[#b0a89e] mt-0.5">
@@ -165,7 +167,7 @@ function StepRow({ clientId, stepNum, stepData }: {
   );
 }
 
-export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake }: Props) {
+export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels }: Props) {
   const intakeUrl = `/onboarding/${clientId}`;
   const completedCount = [1,2,3,4,5,6,7,8].filter(n => steps.find(s => s.step === n)?.status === "complete").length;
 
@@ -189,6 +191,7 @@ export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcome
               key={stepNum}
               clientId={clientId}
               stepNum={stepNum}
+              label={stepLabels?.[stepNum - 1]}
               stepData={steps.find((s) => s.step === stepNum)}
             />
           ))}

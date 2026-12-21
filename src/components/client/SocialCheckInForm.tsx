@@ -1,5 +1,7 @@
 "use client";
 
+import { t } from "@/lib/labels";
+
 import { useState, useActionState } from "react";
 import { submitSocialCheckIn } from "@/app/(client)/check-in/actions";
 
@@ -13,7 +15,7 @@ function Section({ number, title, children }: { number: number; title: string; c
         <span className="w-5 h-5 rounded-full border border-[#EDEBE6] flex items-center justify-center text-[9px] text-[#b0a89e] tabular-nums shrink-0">
           {number}
         </span>
-        <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{title}</h2>
+        <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{t(title)}</h2>
       </div>
       {children}
     </div>
@@ -24,7 +26,7 @@ function NumberField({ label, name }: { label: string; name: string }) {
   const [v, setV] = useState("");
   return (
     <div className="space-y-1.5">
-      <label className="text-xs text-[#1A1917]">{label}</label>
+      <label className="text-xs text-[#1A1917]">{t(label)}</label>
       <input
         type="number"
         name={name}
@@ -42,14 +44,14 @@ function TextField({ label, name, placeholder, rows = 3, required = false }: { l
   return (
     <div className="space-y-1.5">
       <label className="text-xs text-[#1A1917] leading-5">
-        {label}
+        {t(label)}
         {!required && <span className="ml-1.5 text-[#b0a89e]">(optional)</span>}
       </label>
       <textarea
         name={name}
         rows={rows}
         required={required}
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : undefined}
         className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-4 py-3 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-none leading-6"
       />
     </div>
