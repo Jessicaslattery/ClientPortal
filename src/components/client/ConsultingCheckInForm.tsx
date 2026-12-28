@@ -7,7 +7,7 @@ import { t } from "@/lib/labels";
 import { useState, useActionState } from "react";
 import { submitConsultingCheckIn } from "@/app/(client)/check-in/actions";
 
-type Props = { clientProfileId: string };
+type Props = { clientProfileId: string; socials?: boolean };
 const initialState = { error: "" };
 
 function Section({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
@@ -65,7 +65,7 @@ function TextField({ label, name, placeholder, rows = 3, required = false }: { l
   );
 }
 
-export function ConsultingCheckInForm({ clientProfileId }: Props) {
+export function ConsultingCheckInForm({ clientProfileId, socials = false }: Props) {
   const [energy, setEnergy] = useState(7);
   const submitWithId = submitConsultingCheckIn.bind(null, clientProfileId);
   const [state, formAction, pending] = useActionState(submitWithId, initialState);
@@ -102,7 +102,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
         />
       </Section>
 
-      {/* Section 2 · Content and visibility */}
+      {socials && (
       <Section number={2} title="Content and visibility">
         <div className="grid grid-cols-2 gap-4">
           <NumberField label="Feed posts published this week" name="contentPieces" />
@@ -118,9 +118,10 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
           required
         />
       </Section>
+      )}
 
       {/* Section 3 · Operations and energy */}
-      <Section number={3} title="Operations and energy">
+      <Section number={socials ? 3 : 2} title="Operations and energy">
         <div className="grid grid-cols-2 gap-4">
           <NumberField label="Hours on client delivery" name="deliveryHours" />
           <NumberField label="Hours on admin, content and sales" name="adminHours" />
@@ -173,7 +174,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
       </Section>
 
       {/* Section 4 · Roadmap and call */}
-      <Section number={4} title="Roadmap and call">
+      <Section number={socials ? 4 : 3} title="Roadmap and call">
         <TextField
           label="Which tasks from last week's call did you finish?"
           name="tasksCompleted"

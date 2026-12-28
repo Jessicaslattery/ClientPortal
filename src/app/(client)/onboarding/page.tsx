@@ -5,7 +5,8 @@ import { SocialOnboardingForm } from "@/components/client/SocialOnboardingForm";
 import { ConsultingOnboardingForm } from "@/components/client/ConsultingOnboardingForm";
 import Link from "next/link";
 import { isSocialPkg } from "@/lib/onboarding";
-import { ONBOARDING_PARTS, partType } from "@/lib/onboardingParts";
+import { partsFor, partType } from "@/lib/onboardingParts";
+import { clientHasSocials } from "@/lib/content";
 import { ClientWelcomeSection } from "@/components/client/ClientWelcomeSection";
 
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ part?: string }> }) {
@@ -36,6 +37,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   // Consulting clients: a short checklist of sections, each done on its own
   if (!isSocial) {
+    const ONBOARDING_PARTS = partsFor(await clientHasSocials(session.clientProfileId));
     const saved = await prisma.questionnaireResponse.findMany({
       where: { clientProfileId: session.clientProfileId, type: { startsWith: "consulting_onboarding" } },
     });

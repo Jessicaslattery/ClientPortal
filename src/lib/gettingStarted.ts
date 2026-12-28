@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
-import { getOnboardingLinks } from "@/lib/content";
+import { getOnboardingLinks, clientHasSocials } from "@/lib/content";
 import { syncOnboardingSteps, isSocialPkg, stepNumber } from "@/lib/onboarding";
-import { ONBOARDING_PARTS } from "@/lib/onboardingParts";
+import { partsFor } from "@/lib/onboardingParts";
 // Set to true to show "Connect your Instagram" on the client checklist again (needs the Meta app approved first).
 export const SHOW_IG_STEP = false;
 
@@ -35,7 +35,7 @@ export async function getStartSteps(clientProfileId: string): Promise<StartStep[
 
   const legacy = saved.some((r) => r.type === "consulting_onboarding");
   const doneIds = new Set(saved.map((r) => r.type.replace("consulting_onboarding_", "")));
-  const subs = ONBOARDING_PARTS.map((p) => ({ id: p.id, title: p.title, mins: p.mins, done: legacy || doneIds.has(p.id), href: `/onboarding?part=${p.id}` }));
+  const subs = partsFor(await clientHasSocials(clientProfileId)).map((p) => ({ id: p.id, title: p.title, mins: p.mins, done: legacy || doneIds.has(p.id), href: `/onboarding?part=${p.id}` }));
   return [
     video, walk,
     { step: 3, title: "Onboarding questionnaire", desc: "Short sections, do one at a time. Save and come back whenever.", done: done(3), cta: "Open", href: "/onboarding", kind: "link", subs },

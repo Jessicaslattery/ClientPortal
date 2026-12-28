@@ -11,4 +11,7 @@ export const ONBOARDING_PARTS: OnboardingPart[] = [
   { id: "founder", title: "You as the founder", blurb: "How you work, and how you want Jess to show up for you.", mins: 10 },
 ];
 
+// The Social media part only applies to clients whose package includes socials.
+export const partsFor = (hasSocials: boolean) => ONBOARDING_PARTS.filter((p) => hasSocials || p.id !== "social");
+
 export const partType = (id: string) => `consulting_onboarding_${id}`;
