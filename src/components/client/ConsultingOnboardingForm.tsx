@@ -363,43 +363,6 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
       </Section>
         </>
       )}
-      {part === "access" && (
-        <>
-      <Section title="Access checklist" description="Tick these off as you complete them. Never share passwords, use partner or team access wherever the platform offers it.">
-        <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">Social media</p>
-        {[
-          { name: "accessMetaBusiness", label: "Instagram and Facebook: partner access through Meta Business Suite, with permission to view insights" },
-          { name: "accessTikTok", label: "TikTok: analytics screenshots from the last 90 days (or Business Center access if you have it)" },
-          { name: "accessLinkedIn", label: "LinkedIn: admin access to the company page (if used)" },
-          { name: "accessIgInsights", label: "Screenshots of the last 90 days of Instagram insights: accounts reached, engaged, followers, top posts" },
-          { name: "accessLogo", label: "Logo files (PNG and SVG if available)" },
-          { name: "accessBrandColors", label: "Brand colours (hex codes) and fonts" },
-          { name: "accessTestimonials", label: "Client testimonials and results screenshots" },
-        ].map((item) => (
-          <label key={item.name} className="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" name={item.name} value="true" defaultChecked={answers[item.name] === "true"} className="mt-0.5 accent-[#C8B89A]" />
-            <span className="text-xs text-[#1A1917] leading-5">{item.label}</span>
-          </label>
-        ))}
-        <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] pt-2">Business tools</p>
-        {[
-          { name: "accessCrm", label: "Viewer access to the CRM or client management system" },
-          { name: "accessEmail", label: "Viewer access to the email marketing platform" },
-          { name: "accessAnalytics", label: "Viewer access to website analytics (Google Analytics or similar)" },
-          { name: "accessRevenue", label: "Revenue report for the last 12 months (Stripe, Xero or a spreadsheet export)" },
-          { name: "accessPricing", label: "Current price list and offer descriptions" },
-          { name: "accessSops", label: "Any existing SOPs, onboarding documents or client journey maps" },
-          { name: "accessSalesScripts", label: "Current sales call script or enquiry reply templates" },
-          { name: "accessOrgChart", label: "Org chart or team list" },
-        ].map((item) => (
-          <label key={item.name} className="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" name={item.name} value="true" defaultChecked={answers[item.name] === "true"} className="mt-0.5 accent-[#C8B89A]" />
-            <span className="text-xs text-[#1A1917] leading-5">{item.label}</span>
-          </label>
-        ))}
-      </Section>
-        </>
-      )}
 
       {state?.error && <p className="text-sm text-[#9B2335]">{state.error}</p>}
 
