@@ -47,7 +47,7 @@ export async function register() {
         ["Test Instagram: add yourself as a tester and connect", "Check numbers appear in the Analytics page the next morning."],
         ["Record screencast and submit Meta App Review", "Answers and screencast steps are ready from Claude. Once approved, ask Claude to turn the Instagram checklist step back on."],
         ["Create Consulting Partnership welcome video", "Upload to YouTube as Unlisted, paste the link in Settings."],
-        ["Create Consulting Partnership app walkthrough video", "Cover Business Health, Goals, Roadmap, Business Audit, Session Notes and the Social items."],
+        ["Create Consulting Partnership app walkthrough video", "Cover Business Health, Goals, Roadmap, Session Notes and the Social items."],
         ["Create Social Strategy welcome video", "Upload to YouTube as Unlisted, paste the link in Settings."],
         ["Create Social Strategy app walkthrough video", "Cover Social Plan, Story Outlines, Analytics, Account Audit and Brand Profile."],
       ];

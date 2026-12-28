@@ -22,7 +22,6 @@ export type ClientRow = {
   weeklyCall3Status: S;
   weeklyCall4Status: S;
   roadmap90Status: S;
-  businessAuditStatus: S;
   healthCheckStatus: S;
   notes: string;
   completedAt: Record<string, string>;

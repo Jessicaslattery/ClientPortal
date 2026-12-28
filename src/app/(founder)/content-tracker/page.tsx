@@ -66,7 +66,6 @@ export default async function ContentTrackerPage({
       weeklyCall3Status:     call(e?.weeklyCall3Status),
       weeklyCall4Status:     call(e?.weeklyCall4Status),
       roadmap90Status:       (e?.roadmap90Status       ?? "not_started") as S,
-      businessAuditStatus:   (e?.businessAuditStatus   ?? "not_started") as S,
       healthCheckStatus:     (e?.healthCheckStatus     ?? "not_started") as S,
       notes: e?.notes ?? "",
       completedAt,

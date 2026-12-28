@@ -50,7 +50,7 @@ export default async function ClientProfilePage({
       orderBy: [{ year: "desc" }, { monthNumber: "desc" }],
       select: {
         id: true, monthNumber: true, year: true,
-        storyOutlines: true, businessAudit: true, socialAudit: true,
+        storyOutlines: true, socialAudit: true,
         competitorAudit: true, analyticReport: true, contentPillars: true,
       },
     }),
@@ -382,19 +382,13 @@ export default async function ClientProfilePage({
                   <p className="text-sm text-[#7a7268] leading-7 whitespace-pre-wrap">{plan.competitorAudit}</p>
                 </div>
               )}
-              {plan.businessAudit && (
-                <div>
-                  <p className="text-[9px] tracking-[0.18em] uppercase text-[#b0a89e] mb-2">Business Audit</p>
-                  <p className="text-sm text-[#7a7268] leading-7 whitespace-pre-wrap">{plan.businessAudit}</p>
-                </div>
-              )}
               {plan.analyticReport && (
                 <div>
                   <p className="text-[9px] tracking-[0.18em] uppercase text-[#b0a89e] mb-2">Analytics Report</p>
                   <p className="text-sm text-[#7a7268] leading-7 whitespace-pre-wrap">{plan.analyticReport}</p>
                 </div>
               )}
-              {!plan.storyOutlines && !plan.businessAudit && !plan.analyticReport && (
+              {!plan.storyOutlines && !plan.analyticReport && (
                 <p className="text-sm text-[#b0a89e] italic">No content added for this month yet.</p>
               )}
             </div>
@@ -504,7 +498,6 @@ export default async function ClientProfilePage({
           { label: "Account Audit", cycle: "Quarterly", show: true },
           { label: "Competitor Audit", cycle: "Quarterly", show: true },
           { label: "90 Day Roadmap", cycle: "Quarterly", show: isConsulting },
-          { label: "Business Audit", cycle: "Quarterly", show: isConsulting },
         ].filter(d => d.show);
 
         const cycleColor: Record<string, string> = {

@@ -20,7 +20,6 @@ export default async function ConsultingTermsPage() {
       <ul>
         <li>Weekly 30 minute strategy call via video</li>
         <li>90 day roadmap, rebuilt every quarter</li>
-        <li>Quarterly business audit</li>
         <li>Weekly Business Health Check scorecard</li>
         <li>Initial social media audit and market research</li>
         <li>Monthly social media post plan (approximately 20 posts, each with a topic, hook and post inspiration)</li>
