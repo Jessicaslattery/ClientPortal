@@ -167,7 +167,7 @@ export default async function ClientProfilePage({
         </div>
         <div className="rounded-2xl border border-[#EDEBE6] p-5">
           <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-1">Portal Features</h3>
-          <p className="text-[11px] text-[#b0a89e] mb-5">Control what this client can see in their portal.</p>
+          <p className="text-[11px] text-[#b0a89e] mb-5">One portal for everyone. Switch sections on or off for this client.</p>
           <FeatureToggles
             clientProfileId={client.id}
             hiddenTabs={client.hiddenTabs}
@@ -570,52 +570,33 @@ export default async function ClientProfilePage({
           </h1>
           <p className="mt-1 text-sm text-[#7a7268]">{client.businessName}</p>
         </div>
-        <div className="flex items-center gap-3 flex-wrap justify-end">
-          {client.package !== "sms" && (
-            <Link
-              href={`/clients/${client.id}/roadmap`}
-              className="px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
-            >
-              Roadmap
-            </Link>
-          )}
-          <Link
-            href={`/social-planning/${client.id}`}
-            className="px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
-          >
-            Content Calendar
-          </Link>
-          <Link
-            href={`/clients/${client.id}/questionnaires`}
-            className="px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
-          >
-            Questionnaires
-          </Link>
-          <Link
-            href={`/clients/${client.id}/edit`}
-            className="px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
-          >
-            Edit details
-          </Link>
-          <CancelClientButton clientProfileId={client.id} clientName={client.founderName} isActive={client.isActive} />
-          <DeleteClientButton clientProfileId={client.id} clientName={client.founderName} />
-          <a
-            href={`/api/founder/preview-client/${client.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
-          >
-            View portal ↗
-          </a>
-          <span
-            className="px-3 py-1.5 rounded-xl text-[10px] tracking-[0.12em] font-medium"
-            style={{ color: health.color, background: health.color + "15", border: `1px solid ${health.color}30` }}
-          >
-            {health.label} · {health.total}
-          </span>
+        <div className="flex flex-col items-end gap-2">
           <StatusBadge label={client.tier === "GROWTH" ? "Consulting Partnership" : client.tier} status="gold" />
           <StatusBadge label={`Month ${client.currentMonth}, Week ${client.currentWeek}`} status="active" />
         </div>
+      </div>
+
+      <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap pb-1 -mt-4">
+        <Link
+          href={`/clients/${client.id}/edit`}
+          className="shrink-0 px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
+        >
+          Edit details
+        </Link>
+        <a
+          href={`/api/founder/preview-client/${client.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 px-4 py-2 rounded-xl border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] hover:border-[#8C735A]/40 transition-colors"
+        >
+          View portal ↗
+        </a>
+        <span
+          className="shrink-0 px-3 py-1.5 rounded-xl text-[10px] tracking-[0.12em] font-medium"
+          style={{ color: health.color, background: health.color + "15", border: `1px solid ${health.color}30` }}
+        >
+          {health.label} · {health.total}
+        </span>
       </div>
 
       <ClientProfileTabs
@@ -629,6 +610,11 @@ export default async function ClientProfilePage({
           { key: "activity", label: "Activity", content: <ClientActivityTab entries={activity} /> },
         ]}
       />
+
+      <div className="flex items-center justify-end gap-3 border-t border-[#EDEBE6] pt-6">
+        <CancelClientButton clientProfileId={client.id} clientName={client.founderName} isActive={client.isActive} />
+        <DeleteClientButton clientProfileId={client.id} clientName={client.founderName} />
+      </div>
     </div>
   );
 }
