@@ -42,6 +42,12 @@ export async function register() {
     );
     await run(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
     // One-time: put Jess's setup to-dos on her My Tasks list (marker stops them coming back if she deletes them)
+    // Everything else in the schema: add any table, column or index the live database is missing.
+    const { SCHEMA_SYNC_STATEMENTS } = await import("@/lib/schemaSync.generated");
+    for (const sql of SCHEMA_SYNC_STATEMENTS) {
+      try { await prisma.$executeRawUnsafe(sql); } catch { /* already fine or needs a manual change */ }
+    }
+
     const seeded = await prisma.appContent.findUnique({ where: { key: "seed:setup-todos-1" } });
     if (!seeded) {
       const todos: [string, string][] = [
