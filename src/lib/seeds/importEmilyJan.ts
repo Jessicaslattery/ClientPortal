@@ -2,15 +2,13 @@ import { prisma } from "@/lib/db";
 import { EMILY_JAN_POSTS, EMILY_JAN_STORIES } from "@/lib/seeds/emilyJan";
 
 // Runs once on server start. Puts Emily Gray's January 2027 posts and stories (from monday.com) into her content calendar.
-export async function importEmilyJanuary() {
-  const KEY = "seed:emily-jan-2027";
-  const done = await prisma.appContent.findUnique({ where: { key: KEY } });
-  if (done) return;
+export async function importEmilyJanuary(): Promise<string> {
   const emily = await prisma.clientProfile.findFirst({ where: { founderName: { equals: "Emily Gray", mode: "insensitive" } }, select: { id: true } });
-  if (!emily) return; // try again on the next start, once she exists
+  if (!emily) return "Emily Gray is not in the portal yet.";
   const month = "2027-01";
   const existing = await prisma.contentPost.count({ where: { clientProfileId: emily.id, month } });
-  if (existing === 0) {
+  if (existing > 0) return `Emily already has ${existing} items in January, so nothing was added.`;
+  {
     const day = (d: string) => new Date(`${d}T12:00:00Z`);
     await prisma.contentPost.createMany({
       data: [
@@ -25,5 +23,5 @@ export async function importEmilyJanuary() {
       ],
     });
   }
-  await prisma.appContent.create({ data: { key: KEY, value: "done" } });
+  return `Added ${EMILY_JAN_POSTS.length} posts and ${EMILY_JAN_STORIES.length} stories to Emily's January.`;
 }
