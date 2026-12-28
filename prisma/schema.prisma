@@ -1256,3 +1256,14 @@ model AnnouncementDismissal {
 
   @@unique([announcementId, clientProfileId])
 }
+
+// Year plan split into four quarters. The client sees it once it is published, and both sides can edit.
+model YearRoadmap {
+  id              String   @id @default(cuid())
+  clientProfileId String   @unique
+  year            Int
+  published       Boolean  @default(false)
+  quartersJson    String   @default("[]") // [{q:1,theme:"",items:[{id,text,done}]}]
+  updatedAt       DateTime @updatedAt
+  createdAt       DateTime @default(now())
+}

@@ -1,6 +1,9 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { QuarterRoadmap } from "@/components/QuarterRoadmap";
+import { parseQuarters } from "@/lib/yearRoadmap";
+import { saveMyYearRoadmapAction } from "./year-actions";
 
 type RoadmapWeek = { week: number; acquireFocus?: string; retainFocus?: string; scaleFocus?: string; focus?: string; priority: string; milestone: string };
 
@@ -18,19 +21,38 @@ export default async function RoadmapPage() {
     select: { founderName: true, startDate: true },
   });
 
+  const yearRow = await prisma.yearRoadmap.findUnique({ where: { clientProfileId: session.clientProfileId } });
+  const yearPlan = yearRow?.published ? (
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-2xl font-[200] text-[#1A1917]">Your {yearRow.year} roadmap</h2>
+        <p className="mt-1 text-sm text-[#7a7268]">Your goals for each quarter. You can change anything here and tick milestones off as you go.</p>
+      </div>
+      <QuarterRoadmap initial={parseQuarters(yearRow.quartersJson)} year={yearRow.year} onSave={saveMyYearRoadmapAction} />
+    </div>
+  ) : null;
+
   if (!roadmap) {
+    if (yearPlan) {
+      return (
+        <div className="space-y-8 pb-16">
+          <h1 className="text-4xl font-[200] text-[#1A1917]">Roadmap</h1>
+          {yearPlan}
+        </div>
+      );
+    }
     return (
       <div className="space-y-8">
         <div>
           <h1 className="text-4xl font-[200] text-[#1A1917]">
-            90-Day Roadmap
+            Roadmap
           </h1>
-          <p className="mt-1.5 text-sm text-[#7a7268]">Your personalised 90-day business plan</p>
+          <p className="mt-1.5 text-sm text-[#7a7268]">Your personalised business plan, quarter by quarter</p>
         </div>
         <div className="rounded-2xl border border-[#EDEBE6] px-8 py-16 text-center">
           <p className="text-2xl font-[200] text-[#1A1917]">Roadmap coming soon</p>
           <p className="mt-2 text-sm text-[#7a7268]">
-            Jess will build your 90-day roadmap in your first session.
+            Jess will build your roadmap in your first session. It will appear here, split into Q1 to Q4.
           </p>
         </div>
       </div>
@@ -52,6 +74,7 @@ export default async function RoadmapPage() {
 
   return (
     <div className="space-y-8 pb-16">
+      {yearPlan && <div className="pb-8 border-b border-[#EDEBE6]">{yearPlan}</div>}
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">
           {roadmap.title}

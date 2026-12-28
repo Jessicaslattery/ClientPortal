@@ -2,6 +2,10 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { QuarterRoadmap } from "@/components/QuarterRoadmap";
+import { YearRoadmapPublish } from "@/components/founder/YearRoadmapPublish";
+import { parseQuarters } from "@/lib/yearRoadmap";
+import { saveYearRoadmapAction } from "./year-actions";
 import { RoadmapEditor } from "@/components/founder/RoadmapEditor";
 
 export default async function ClientRoadmapPage({
@@ -23,6 +27,8 @@ export default async function ClientRoadmapPage({
     orderBy: { createdAt: "desc" },
   });
 
+  const yearRow = await prisma.yearRoadmap.findUnique({ where: { clientProfileId: id } });
+  const yearNum = yearRow?.year ?? new Date().getFullYear();
   type RoadmapWeek = { week: number; focus: string; priority: string; milestone: string };
   let weeks: RoadmapWeek[] = [];
   if (roadmap?.weeksJson) {
@@ -49,6 +55,17 @@ export default async function ClientRoadmapPage({
         </h1>
         <p className="mt-1 text-sm text-[#7a7268]">{client.founderName} · {client.businessName}</p>
       </div>
+
+      <section className="space-y-4 rounded-2xl border border-[#EDEBE6] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-[300] text-[#1A1917]">Year roadmap by quarter ({yearNum})</h2>
+            <p className="text-xs text-[#7a7268] mt-0.5">Q1 to Q4 goals and milestones. Once you publish it, the client sees it on their Roadmap page and can edit it too.</p>
+          </div>
+          <YearRoadmapPublish clientId={id} published={yearRow?.published ?? false} />
+        </div>
+        <QuarterRoadmap initial={parseQuarters(yearRow?.quartersJson)} year={yearNum} onSave={saveYearRoadmapAction.bind(null, id, yearNum)} />
+      </section>
 
       <RoadmapEditor
         clientProfileId={id}
