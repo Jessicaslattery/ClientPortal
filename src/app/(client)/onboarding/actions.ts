@@ -6,7 +6,8 @@ import { redirect } from "next/navigation";
 import { generateOnboardingContext } from "@/lib/agent";
 import { logActivity } from "@/lib/activity";
 import { afterOnboardingQuestionnaire } from "@/lib/onboarding";
-import { ONBOARDING_PARTS, partType } from "@/lib/onboardingParts";
+import { ONBOARDING_PARTS, partsFor, partType } from "@/lib/onboardingParts";
+import { clientHasSocials } from "@/lib/content";
 
 // Collect all form fields into a JSON object
 function collectFormData(formData: FormData): Record<string, string | boolean> {
@@ -113,7 +114,7 @@ export async function submitConsultingOnboarding(
     try { Object.assign(merged, JSON.parse(r.answersJson)); } catch { /* skip bad row */ }
   }
   const donePartIds = new Set(rows.map((r) => r.type.replace("consulting_onboarding_", "")));
-  const complete = ONBOARDING_PARTS.every((p) => donePartIds.has(p.id));
+  const complete = partsFor(await clientHasSocials(cid)).every((p) => donePartIds.has(p.id));
 
   const str = (key: string) => (merged[key] as string) ?? "";
   const data = {

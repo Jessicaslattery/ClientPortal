@@ -84,6 +84,15 @@ export async function getPackages(): Promise<PackageDef[]> {
   return DEFAULT_PACKAGES;
 }
 
+// A full-portal client has socials when their package includes them and the Social Strategy section is on.
+export async function clientHasSocials(clientProfileId: string): Promise<boolean> {
+  const c = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { tier: true, hiddenTabs: true } });
+  if (!c) return false;
+  if (c.hiddenTabs.includes("social-strategy")) return false;
+  const list = await getPackages();
+  return list.find((p) => p.name === c.tier)?.socials === true;
+}
+
 export async function packageTypeFor(name: string | null | undefined) {
   const list = await getPackages();
   return list.find((p) => p.name === name)?.type ?? "consulting";

@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { SocialCheckInForm } from "@/components/client/SocialCheckInForm";
+import { clientHasSocials } from "@/lib/content";
 import { currentWeekStart } from "@/lib/week";
 import { labelCheckInAnswers } from "@/lib/checkinLabels";
 import { ConsultingCheckInForm } from "@/components/client/ConsultingCheckInForm";
@@ -79,7 +80,7 @@ export default async function CheckInPage() {
       ) : profile.package === "social" ? (
         <SocialCheckInForm clientProfileId={session.clientProfileId} />
       ) : (
-        <ConsultingCheckInForm clientProfileId={session.clientProfileId} />
+        <ConsultingCheckInForm clientProfileId={session.clientProfileId} socials={await clientHasSocials(session.clientProfileId)} />
       )}
 
       {/* Previous submissions log */}
