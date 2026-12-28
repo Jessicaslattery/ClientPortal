@@ -1,5 +1,6 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getPackages } from "@/lib/content";
 import { ContentTrackerWrapper } from "@/components/founder/ContentTrackerWrapper";
 
 export default async function ContentTrackerPage({
@@ -20,6 +21,7 @@ export default async function ContentTrackerPage({
   const prevMonthNum = m === 1 ? 12 : m - 1;
   const prevMonth = `${prevYear}-${String(prevMonthNum).padStart(2, "0")}`;
 
+  const packageDefs = await getPackages();
   const clients = await prisma.clientProfile.findMany({
     where: { package: { in: ["sms", "consulting"] }, isActive: true },
     select: {
@@ -27,6 +29,8 @@ export default async function ContentTrackerPage({
       founderName: true,
       businessName: true,
       package: true,
+      tier: true,
+      hiddenTabs: true,
       startDate: true,
       socialTrackerEntries: { where: { month } },
     },
@@ -69,7 +73,14 @@ export default async function ContentTrackerPage({
     };
   });
 
-  const socialRows = allRows.filter((r) => r.package === "sms");
+  // Consulting + Socials clients (a full-portal package ticked "Includes socials", Social Strategy switched on)
+  // are tracked in both lists.
+  const alsoSocial = new Set(
+    clients
+      .filter((c) => c.package === "consulting" && packageDefs.find((p) => p.name === c.tier)?.socials === true && !(c.hiddenTabs ?? []).includes("social-strategy"))
+      .map((c) => c.id)
+  );
+  const socialRows = allRows.filter((r) => r.package === "sms" || alsoSocial.has(r.clientProfileId));
   const consultingRows = allRows.filter((r) => r.package === "consulting");
 
   const [year, monthNum] = month.split("-");
