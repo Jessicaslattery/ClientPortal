@@ -27,6 +27,7 @@ type Message = {
   attachmentUrl: string | null;
   attachmentName: string | null;
   reactions: Record<string, string[]>;
+  editedAt?: Date | string | null;
 };
 
 export function MessageThread({
@@ -225,7 +226,7 @@ export function MessageThread({
                           )}
                         </div>
                       </ReactableMessage>
-                      <span className="text-[10px] text-[#b0a89e]">{formatTime(msg.createdAt)}</span>
+                      <span className="text-[10px] text-[#b0a89e]">{formatTime(msg.createdAt)}{msg.editedAt ? " · edited" : ""}</span>
                     </div>
                   </div>
                 );

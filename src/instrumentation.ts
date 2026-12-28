@@ -41,6 +41,7 @@ export async function register() {
       `CREATE TABLE IF NOT EXISTS "ClientNote" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "checkInId" TEXT, "body" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ClientNote_pkey" PRIMARY KEY ("id"))`
     );
     await run(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
+    await run(`ALTER TABLE "Message" ADD COLUMN IF NOT EXISTS "editedAt" TIMESTAMP(3)`);
     // One-time: put Jess's setup to-dos on her My Tasks list (marker stops them coming back if she deletes them)
     // Everything else in the schema: add any table, column or index the live database is missing.
     const { SCHEMA_SYNC_STATEMENTS } = await import("@/lib/schemaSync.generated");

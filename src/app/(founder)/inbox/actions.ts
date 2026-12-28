@@ -55,6 +55,19 @@ export async function scheduleMessageAction(
   return { success: true };
 }
 
+export async function editFounderMessageAction(messageId: string, content: string): Promise<{ ok: boolean; editedAt?: string }> {
+  await requireAuth("founder");
+  const text = content.trim();
+  if (!text) return { ok: false };
+  const m = await prisma.message.findUnique({ where: { id: messageId }, select: { senderRole: true, attachmentName: true } });
+  if (!m || m.senderRole !== "founder" || m.attachmentName === "voice-memo") return { ok: false };
+  const updated = await prisma.message.update({ where: { id: messageId }, data: { content: text, editedAt: new Date() }, select: { editedAt: true, clientProfileId: true } });
+  revalidatePath("/inbox");
+  revalidatePath("/messages");
+  revalidatePath("/social/messages");
+  return { ok: true, editedAt: updated.editedAt?.toISOString() };
+}
+
 export async function deleteMessageForEveryoneAction(messageId: string): Promise<void> {
   await requireAuth("founder");
   await prisma.message.delete({ where: { id: messageId } });

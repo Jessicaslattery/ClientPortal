@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useActionState, useTransition } from "reac
 import { useRouter } from "next/navigation";
 import { toggleFounderReactionAction } from "@/app/(founder)/inbox/react-action";
 import { ReactableMessage, applyToggle } from "@/components/MessageReactions";
-import { sendFounderMessageAction, scheduleMessageAction, markConversationUnreadAction, deleteMessageForEveryoneAction } from "@/app/(founder)/inbox/actions";
+import { sendFounderMessageAction, scheduleMessageAction, markConversationUnreadAction, deleteMessageForEveryoneAction, editFounderMessageAction } from "@/app/(founder)/inbox/actions";
 
 const EMOJI_CATEGORIES: { label: string; emojis: string[] }[] = [
   { label: "Recent", emojis: ["😊","😂","🙏","❤️","🔥","✅","👍","🎉","😍","🤔","💪","🙌"] },
@@ -34,6 +34,7 @@ type Message = {
   attachmentName?: string | null;
   read: boolean;
   reactions?: Record<string, string[]>;
+  editedAt?: string | null;
 };
 
 function formatLastActive(iso: string | null): string | null {
@@ -190,6 +191,8 @@ export function FounderMessagesView({
   const [scheduledDateTime, setScheduledDateTime] = useState("");
   const [scheduledConfirm, setScheduledConfirm] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; msgId: string | null; clientId: string } | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editText, setEditText] = useState("");
   const [, startTransition] = useTransition();
 
   // Voice memo
@@ -555,6 +558,32 @@ export function FounderMessagesView({
                             }`}>
                               {isVoice ? (
                                 <audio controls src={msg.attachmentUrl!} className="h-8 max-w-[200px]" style={{ minWidth: 160 }} />
+                              ) : editingId === msg.id ? (
+                                <div className="space-y-2 min-w-[240px]">
+                                  <textarea
+                                    value={editText}
+                                    onChange={(e) => setEditText(e.target.value)}
+                                    rows={3}
+                                    autoFocus
+                                    className="w-full rounded-xl bg-white text-[#1A1917] px-3 py-2 text-sm focus:outline-none resize-none"
+                                  />
+                                  <div className="flex justify-end gap-2">
+                                    <button type="button" onClick={() => setEditingId(null)} className="text-xs text-[#b0a89e] hover:text-white">Cancel</button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const id = msg.id; const text = editText.trim();
+                                        if (!text) return;
+                                        startTransition(async () => {
+                                          const r = await editFounderMessageAction(id, text);
+                                          if (r.ok) setMessages((prev) => prev.map((x) => (x.id === id ? { ...x, content: text, editedAt: r.editedAt ?? new Date().toISOString() } : x)));
+                                        });
+                                        setEditingId(null);
+                                      }}
+                                      className="text-xs px-3 py-1 rounded-full bg-[#C8B89A] text-[#1A1917]"
+                                    >Save</button>
+                                  </div>
+                                </div>
                               ) : (
                                 msg.content
                               )}
@@ -562,6 +591,10 @@ export function FounderMessagesView({
                             </ReactableMessage>
                             <div className="flex items-center gap-1">
                               <span className="text-[10px] text-[#b0a89e]">{formatTime(msg.createdAt)}</span>
+                              {msg.editedAt && <span className="text-[10px] text-[#b0a89e]">edited</span>}
+                              {isFounder && !isVoice && !msg.id.startsWith("temp-") && editingId !== msg.id && (
+                                <button type="button" onClick={() => { setEditingId(msg.id); setEditText(msg.content); }} className="text-[10px] text-[#b0a89e] hover:text-[#8C735A]">Edit</button>
+                              )}
                               {/* Read receipt: only show on founder messages */}
                               {isFounder && (
                                 <span className={`text-[10px] ${msg.read ? "text-[#2D6A4F]" : "text-[#b0a89e]"}`} title={msg.read ? "Read" : "Sent"}>
