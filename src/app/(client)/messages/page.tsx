@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { MarkMessagesRead } from "@/components/client/MarkMessagesRead";
 import { MessageThread } from "@/components/client/MessageThread";
 
 export default async function MessagesPage() {
@@ -11,6 +12,8 @@ export default async function MessagesPage() {
     where: { clientProfileId: session.clientProfileId },
     orderBy: { createdAt: "asc" },
   });
+
+  const hadUnread = messages.some((m) => m.senderRole === "founder" && !m.read);
 
   // Mark all founder messages as read
   await prisma.message.updateMany({
@@ -26,9 +29,7 @@ export default async function MessagesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">Messages</h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">
-          Private conversation with your consultant
-        </p>
+        <MarkMessagesRead hasUnread={hadUnread} />
       </div>
 
       <MessageThread
