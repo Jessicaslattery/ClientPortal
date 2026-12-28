@@ -61,9 +61,8 @@ function GoalFields({ g }: { g?: { title: string; description: string | null; ba
 }
 
 export async function ClientDataTab({ clientId }: { clientId: string }) {
-  const [questionnaires, socialIntake, ideas, analytics, expenses, sms] = await Promise.all([
+  const [questionnaires, ideas, analytics, expenses, sms] = await Promise.all([
     prisma.questionnaireResponse.findMany({ where: { clientProfileId: clientId }, orderBy: { submittedAt: "desc" } }),
-    prisma.socialMediaContextIntake.findUnique({ where: { clientProfileId: clientId } }),
     prisma.contentIdea.findMany({ where: { clientProfileId: clientId }, orderBy: { createdAt: "desc" } }),
     prisma.contentAnalytics.findMany({ where: { clientProfileId: clientId }, orderBy: { weekOf: "desc" }, take: 20 }),
     prisma.monthlyExpense.findMany({ where: { clientProfileId: clientId }, orderBy: { createdAt: "asc" } }),
@@ -180,17 +179,6 @@ export async function ClientDataTab({ clientId }: { clientId: string }) {
             </Row>
           );
         })}
-      </Section>
-
-      <Section title="Social media intake" hint="The client's social onboarding answers.">
-        <Row summary={<span>{socialIntake?.submittedAt ? "Submitted" : "Not submitted yet"}</span>}>
-          <form action={saveSocialIntake.bind(null, clientId)} className="space-y-3">
-            {([["primaryPlatform", "Primary platform"], ["currentFollowers", "Current followers"], ["contentGoal", "Content goal"], ["targetAudience", "Target audience"], ["topPerformingContent", "Top performing content"], ["contentChallenges", "Content challenges"], ["brandVoice", "Brand voice"], ["competitorAccounts", "Competitor accounts"], ["postingFrequency", "Posting frequency"], ["contentCreationTime", "Time available for content"]] as const).map(([n, l]) => (
-              <div key={n}><label className={label}>{l}</label><textarea name={n} rows={2} defaultValue={socialIntake?.[n] ?? ""} className={input} /></div>
-            ))}
-            <button className={btn}>Save intake</button>
-          </form>
-        </Row>
       </Section>
 
       <Section title="Content ideas" hint="The client's idea bank.">

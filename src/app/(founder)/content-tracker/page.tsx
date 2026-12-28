@@ -73,14 +73,15 @@ export default async function ContentTrackerPage({
   });
 
   // Consulting + Socials clients (a full-portal package ticked "Includes socials", Social Strategy switched on)
-  // are tracked in both lists.
+  // get their own list with both sets of deliverables.
   const alsoSocial = new Set(
     clients
       .filter((c) => c.package === "consulting" && packageDefs.find((p) => p.name === c.tier)?.socials === true && !(c.hiddenTabs ?? []).includes("social-strategy"))
       .map((c) => c.id)
   );
-  const socialRows = allRows.filter((r) => r.package === "sms" || alsoSocial.has(r.clientProfileId));
-  const consultingRows = allRows.filter((r) => r.package === "consulting");
+  const socialRows = allRows.filter((r) => r.package === "sms");
+  const comboRows = allRows.filter((r) => r.package === "consulting" && alsoSocial.has(r.clientProfileId));
+  const consultingRows = allRows.filter((r) => r.package === "consulting" && !alsoSocial.has(r.clientProfileId));
 
   const [year, monthNum] = month.split("-");
   const monthLabel = new Date(Number(year), Number(monthNum) - 1).toLocaleDateString("en-AU", {
@@ -98,6 +99,7 @@ export default async function ContentTrackerPage({
 
       <ContentTrackerWrapper
         socialRows={socialRows}
+        comboRows={comboRows}
         consultingRows={consultingRows}
         month={month}
         prevMonth={prevMonth}

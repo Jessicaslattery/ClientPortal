@@ -404,8 +404,9 @@ function Section({ title, rows, month, deliverables, emptyLabel, filter }: {
 
 // ─── Main board ───────────────────────────────────────────────────────────────
 
-export function ContentTrackerBoard({ socialRows, consultingRows, month, prevMonth, hasPrevData, onMonthChange }: {
+export function ContentTrackerBoard({ socialRows, comboRows, consultingRows, month, prevMonth, hasPrevData, onMonthChange }: {
   socialRows: ClientRow[];
+  comboRows: ClientRow[];
   consultingRows: ClientRow[];
   month: string;
   prevMonth: string;
@@ -421,7 +422,7 @@ export function ContentTrackerBoard({ socialRows, consultingRows, month, prevMon
     { value: "done",        label: "Done" },
   ];
 
-  const allRows = [...socialRows, ...consultingRows];
+  const allRows = [...socialRows, ...comboRows, ...consultingRows];
   const hasAnyData = allRows.some((r) =>
     r.planStatus !== "not_started" || r.storiesStatus !== "not_started" || r.analyticsStatus !== "not_started"
   );
@@ -486,6 +487,7 @@ export function ContentTrackerBoard({ socialRows, consultingRows, month, prevMon
       </div>
 
       <Section title="Social Strategy Clients" rows={socialRows} month={month} deliverables={SOCIAL_DELIVERABLES} emptyLabel="No active social strategy clients." filter={filter} />
+      <Section title="Consulting + Socials Clients" rows={comboRows} month={month} deliverables={[...CONSULTING_DELIVERABLES, ...SOCIAL_DELIVERABLES]} emptyLabel="No active consulting + socials clients." filter={filter} />
       <Section title="Consulting Clients" rows={consultingRows} month={month} deliverables={CONSULTING_DELIVERABLES} emptyLabel="No active consulting clients." filter={filter} />
     </div>
   );

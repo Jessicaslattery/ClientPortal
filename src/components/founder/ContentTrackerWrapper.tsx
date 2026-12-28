@@ -29,12 +29,14 @@ export type ClientRow = {
 
 export function ContentTrackerWrapper({
   socialRows,
+  comboRows,
   consultingRows,
   month,
   prevMonth,
   hasPrevData,
 }: {
   socialRows: ClientRow[];
+  comboRows: ClientRow[];
   consultingRows: ClientRow[];
   month: string;
   prevMonth: string;
@@ -49,6 +51,7 @@ export function ContentTrackerWrapper({
   return (
     <ContentTrackerBoard
       socialRows={socialRows}
+      comboRows={comboRows}
       consultingRows={consultingRows}
       month={month}
       prevMonth={prevMonth}
