@@ -198,6 +198,7 @@ model CheckIn {
   clientExperience String?
   callNotes    String?
   preCallNote  String?
+  reviewedAt   DateTime?
 
   createdAt DateTime @default(now())
 

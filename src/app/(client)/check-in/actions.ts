@@ -17,6 +17,13 @@ function getCurrentWeekStart() {
   return weekStart;
 }
 
+
+async function winFromCheckIn(clientProfileId: string, text: string) {
+  const t = text.trim();
+  if (!t) return;
+  await prisma.clientWin.create({ data: { clientProfileId, title: t.slice(0, 200), description: t.length > 200 ? t : null, category: "check-in" } }).catch(() => {});
+}
+
 export async function submitSocialCheckIn(
   clientProfileId: string,
   _prev: State,
@@ -82,6 +89,7 @@ export async function submitSocialCheckIn(
     }),
   ]);
 
+  await winFromCheckIn(clientProfileId, str("contentWins"));
   revalidatePath("/check-in");
   revalidatePath("/home");
   redirect("/check-in");
@@ -198,6 +206,7 @@ export async function submitConsultingCheckIn(
     }),
   ]);
 
+  await winFromCheckIn(clientProfileId, str("biggestWin"));
   revalidatePath("/check-in");
   revalidatePath("/home");
   redirect("/check-in");

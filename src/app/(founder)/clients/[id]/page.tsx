@@ -241,15 +241,16 @@ export default async function ClientProfilePage({
           tasks={client.tasks.map((t) => ({ completed: t.completed, completedAt: t.completedAt, monthNumber: t.monthNumber }))}
         />
 
-        {client.wins.length > 0 && (
+        {(
           <div className="rounded-2xl border border-[#EDEBE6] p-5">
-            <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-4">Win Log</h3>
+            <h3 className="text-[10px] tracking-[0.15em] text-[#b0a89e] mb-4">Client wins</h3>
+            {client.wins.length === 0 && <p className="text-xs text-[#b0a89e]">No wins yet. Wins from their check-ins and anything they log show up here.</p>}
             <div className="space-y-2">
-              {client.wins.slice(0, 6).map((win) => (
+              {client.wins.slice(0, 20).map((win) => (
                 <div key={win.id} className="flex items-start gap-2">
                   <span className="text-[10px] mt-0.5 text-[#8C735A]">✦</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-[#1A1917]">{win.title}</p>
+                    <p className="text-xs text-[#1A1917]">{win.title}{win.category === "check-in" && <span className="ml-1.5 text-[9px] text-[#b0a89e]">from check-in</span>}</p>
                     {win.description && <p className="text-[10px] text-[#b0a89e] mt-0.5">{win.description}</p>}
                   </div>
                   <span className="text-[10px] text-[#b0a89e] shrink-0">
