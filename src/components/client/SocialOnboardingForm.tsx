@@ -9,7 +9,7 @@ const initial: { error?: string } = {};
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6 space-y-5">
+    <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-6 sm:p-8 space-y-8">
       <div>
         <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">{t(title)}</p>
         {description && <p className="mt-1.5 text-xs text-[#b0a89e] leading-5">{t(description)}</p>}
@@ -37,8 +37,8 @@ function Field({
   defaultValue?: string;
 }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs text-[#1A1917] leading-5">
+    <div className="space-y-3">
+      <label className="block text-sm text-[#1A1917] leading-6">
         {t(label)}
         {required && <span className="text-[#9B2335] ml-1">*</span>}
         {hint && <span className="ml-1.5 text-[#b0a89e]">({t(hint)})</span>}
@@ -58,7 +58,7 @@ function Field({
           placeholder={placeholder ? t(placeholder) : undefined}
           required={required}
           rows={rows}
-          className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-4 py-3 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-y"
+          className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-5 py-4 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-y"
         />
       )}
     </div>
