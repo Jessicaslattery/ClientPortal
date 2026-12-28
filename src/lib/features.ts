@@ -2,30 +2,30 @@
 export const FEATURE_GROUPS = [
   {
     id: "consulting",
-    title: "Consulting",
-    note: "Business consulting sections",
+    title: "Business (Consulting)",
+    note: "The business consulting sections",
     items: [
       { key: "health", label: "Business Health", desc: "Weekly scorecards and check-ins" },
-      { key: "goals", label: "Goals", desc: "Goal tracking and progress" },
-      { key: "roadmap", label: "Roadmap", desc: "Phase-by-phase business roadmap" },
+      { key: "roadmap", label: "Roadmap", desc: "Quarter by quarter business roadmap" },
       { key: "session-notes", label: "Session Notes", desc: "Notes from your sessions together" },
       { key: "meetings", label: "Meetings", desc: "Upcoming and past calls" },
-      { key: "check-in", label: "Check-in", desc: "Weekly check-in form" },
     ],
   },
   {
     id: "socials",
-    title: "Socials Strategy",
-    note: "Included for every client, consulting or socials-only",
+    title: "Socials",
+    note: "The social strategy sections",
     items: [
-      { key: "social-strategy", label: "Social Strategy", desc: "Social plan with content calendar, story outlines, audit and analytics" },
+      { key: "social-strategy", label: "Social Strategy", desc: "Social plan, story outlines, account audit and Instagram analytics" },
     ],
   },
   {
     id: "both",
-    title: "Both",
-    note: "Used across consulting and socials",
+    title: "Everyone",
+    note: "Same for every package",
     items: [
+      { key: "goals", label: "Goals", desc: "Goal tracking and progress" },
+      { key: "check-in", label: "Check-in", desc: "Weekly check-in form" },
       { key: "tasks", label: "Tasks", desc: "Action items and to-dos" },
       { key: "messages", label: "Messages", desc: "Direct messaging with you" },
     ],
