@@ -76,16 +76,16 @@ export async function saveFormWordingAction(edits: Record<string, string>) {
   revalidatePath("/", "layout");
 }
 
-export async function savePackagesAction(list: { name: string; type: string }[]): Promise<{ error?: string }> {
+export async function savePackagesAction(list: { name: string; type: string; socials?: boolean }[]): Promise<{ error?: string }> {
   await requireAuth("founder");
   const seen = new Set<string>();
-  const clean: { name: string; type: "consulting" | "sms" }[] = [];
+  const clean: { name: string; type: "consulting" | "sms"; socials?: boolean }[] = [];
   for (const p of list) {
     const name = (p.name ?? "").trim();
     if (!name) continue;
     if (seen.has(name.toLowerCase())) return { error: `"${name}" is listed twice.` };
     seen.add(name.toLowerCase());
-    clean.push({ name, type: p.type === "sms" ? "sms" : "consulting" });
+    clean.push(p.type === "sms" ? { name, type: "sms" } : { name, type: "consulting", socials: p.socials !== false });
   }
   if (clean.length === 0) return { error: "Keep at least one package." };
   const value = JSON.stringify(clean);

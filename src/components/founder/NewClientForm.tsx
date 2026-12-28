@@ -13,8 +13,11 @@ export function NewClientForm({ packages }: { packages: PackageDef[] }) {
 
   // Picking a package sets sensible defaults: consulting gets everything, socials-only drops the consulting section.
   function onPackageChange(name: string) {
-    const type = packages.find((p) => p.name === name)?.type ?? "consulting";
-    setEnabled(type === "sms" ? ALL_FEATURE_KEYS.filter((k) => !CONSULTING_FEATURE_KEYS.includes(k)) : ALL_FEATURE_KEYS);
+    const pkg = packages.find((p) => p.name === name);
+    const type = pkg?.type ?? "consulting";
+    if (type === "sms") setEnabled(ALL_FEATURE_KEYS.filter((k) => !CONSULTING_FEATURE_KEYS.includes(k)));
+    else if (pkg?.socials === false) setEnabled(ALL_FEATURE_KEYS.filter((k) => k !== "social-strategy"));
+    else setEnabled(ALL_FEATURE_KEYS);
   }
   const toggle = (key: string) =>
     setEnabled((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
