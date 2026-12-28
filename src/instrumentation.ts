@@ -64,6 +64,10 @@ export async function register() {
     for (const [c, t] of [["unit", "TEXT"], ["startValue", "DOUBLE PRECISION"], ["currentValue", "DOUBLE PRECISION"], ["targetValue", "DOUBLE PRECISION"]]) {
       await prisma.$executeRawUnsafe(`ALTER TABLE "Goal" ADD COLUMN IF NOT EXISTS "${c}" ${t}`);
     }
+    await prisma.$executeRawUnsafe(
+      `CREATE TABLE IF NOT EXISTS "YearRoadmap" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "year" INTEGER NOT NULL, "published" BOOLEAN NOT NULL DEFAULT false, "quartersJson" TEXT NOT NULL DEFAULT '[]', "updatedAt" TIMESTAMP(3) NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "YearRoadmap_pkey" PRIMARY KEY ("id"))`
+    );
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "YearRoadmap_clientProfileId_key" ON "YearRoadmap"("clientProfileId")`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
