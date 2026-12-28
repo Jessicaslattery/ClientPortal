@@ -1,5 +1,6 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { IgWeeklyOverview } from "@/components/founder/IgWeeklyOverview";
 import { getWeekStart, getPreviousWeekStarts } from "@/lib/healthScore";
 
 function engagementScore(p: { likes: number | null; comments: number | null; shares: number | null; saves: number | null }) {
@@ -78,6 +79,7 @@ export default async function FounderAnalyticsPage() {
 
   return (
     <div className="space-y-10">
+      <IgWeeklyOverview />
       <div>
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">Analytics</h1>
         <p className="mt-1.5 text-sm text-[#7a7268]">{monthName}: performance across all clients</p>
