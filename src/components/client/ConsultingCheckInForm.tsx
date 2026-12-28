@@ -10,7 +10,7 @@ const initialState = { error: "" };
 
 function Section({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-[#EDEBE6] p-6 space-y-5">
+    <div className="rounded-2xl border border-[#EDEBE6] p-6 sm:p-8 space-y-8">
       <div className="flex items-center gap-3">
         <span className="w-5 h-5 rounded-full border border-[#EDEBE6] flex items-center justify-center text-[9px] text-[#b0a89e] tabular-nums shrink-0">
           {number}
@@ -25,8 +25,8 @@ function Section({ number, title, children }: { number: number; title: string; c
 function NumberField({ label, name, prefix }: { label: string; name: string; prefix?: string }) {
   const [v, setV] = useState("");
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs text-[#1A1917]">{t(label)}</label>
+    <div className="space-y-3">
+      <label className="block text-sm text-[#1A1917] leading-6">{t(label)}</label>
       <div className="relative">
         {prefix && (
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#b0a89e]">{prefix}</span>
@@ -47,8 +47,8 @@ function NumberField({ label, name, prefix }: { label: string; name: string; pre
 
 function TextField({ label, name, placeholder, rows = 3, required = false }: { label: string; name: string; placeholder?: string; rows?: number; required?: boolean }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs text-[#1A1917] leading-5">
+    <div className="space-y-3">
+      <label className="block text-sm text-[#1A1917] leading-6">
         {t(label)}
         {!required && <span className="ml-1.5 text-[#b0a89e]">(optional)</span>}
       </label>
@@ -57,7 +57,7 @@ function TextField({ label, name, placeholder, rows = 3, required = false }: { l
         rows={rows}
         required={required}
         placeholder={placeholder ? t(placeholder) : undefined}
-        className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-4 py-3 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-none leading-6"
+        className="w-full bg-[#FFFFFF] border border-[#EDEBE6] rounded-2xl px-5 py-4 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/40 resize-none leading-6"
       />
     </div>
   );
@@ -69,7 +69,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
   const [state, formAction, pending] = useActionState(submitWithId, initialState);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-8">
       <input type="hidden" name="energyScore" value={energy} />
 
       {/* Section 1 · Revenue and sales */}
@@ -130,7 +130,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
             .pivot-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #8C735A; cursor: pointer; border: none; }
           `}</style>
           <div className="flex items-center justify-between mb-3">
-            <label className="text-xs text-[#1A1917]">Energy score this week</label>
+            <label className="block text-sm text-[#1A1917] leading-6">Energy score this week</label>
             <span className="text-2xl font-[300] tracking-wide text-[#C8B89A] tabular-nums w-6 text-right">
               {energy}
             </span>

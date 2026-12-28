@@ -15,7 +15,7 @@ const initialState = { error: "" };
 
 function Section({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-[#EDEBE6] p-6 space-y-5">
+    <div className="rounded-2xl border border-[#EDEBE6] p-6 sm:p-8 space-y-8">
       <div className="flex items-center gap-3">
         <span className="w-5 h-5 rounded-full border border-[#EDEBE6] flex items-center justify-center text-[9px] text-[#b0a89e] tabular-nums shrink-0">
           {number}
@@ -106,7 +106,7 @@ export function CheckInForm({ clientProfileId, currentMonth, currentWeek }: Prop
       <Section number={3} title="Energy">
         <div>
           <div className="flex items-center justify-between mb-3">
-            <label className="text-xs text-[#1A1917]">
+            <label className="block text-sm text-[#1A1917] leading-6">
               How is your energy and momentum this week?
             </label>
             <span className="text-2xl font-[300] tracking-wide text-[#C8B89A] tabular-nums w-6 text-right">
