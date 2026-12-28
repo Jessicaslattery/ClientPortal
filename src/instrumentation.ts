@@ -37,6 +37,25 @@ export async function register() {
       `CREATE TABLE IF NOT EXISTS "ClientNote" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "checkInId" TEXT, "body" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ClientNote_pkey" PRIMARY KEY ("id"))`
     );
     await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
+    // One-time: put Jess's setup to-dos on her My Tasks list (marker stops them coming back if she deletes them)
+    const seeded = await prisma.appContent.findUnique({ where: { key: "seed:setup-todos-1" } });
+    if (!seeded) {
+      const todos: [string, string][] = [
+        ["Create a Facebook account (needed for the Meta developer account)", "Use your normal details. Meta developer accounts are logged into with a Facebook login."],
+        ["Create the Meta developer account and app (Instagram login)", "developers.facebook.com, Create app, Business type, add Instagram, API setup with Instagram login. Add the redirect link and privacy link."],
+        ["Add META_APP_ID, META_APP_SECRET and CRON_SECRET in Vercel", "Settings, Environment Variables. Redeploy afterwards."],
+        ["Test Instagram: add yourself as a tester and connect", "Check numbers appear in the Analytics page the next morning."],
+        ["Record screencast and submit Meta App Review", "Answers and screencast steps are ready from Claude. Once approved, ask Claude to turn the Instagram checklist step back on."],
+        ["Create Consulting Partnership welcome video", "Upload to YouTube as Unlisted, paste the link in Settings."],
+        ["Create Consulting Partnership app walkthrough video", "Cover Business Health, Goals, Roadmap, Business Audit, Session Notes and the Social items."],
+        ["Create Social Strategy welcome video", "Upload to YouTube as Unlisted, paste the link in Settings."],
+        ["Create Social Strategy app walkthrough video", "Cover Social Plan, Story Outlines, Analytics, Account Audit and Brand Profile."],
+      ];
+      for (const [title, description] of todos) {
+        await prisma.task.create({ data: { title, description, assignedTo: "founder", owner: "Jess", category: "Operations", priority: "medium", source: "setup-todo" } });
+      }
+      await prisma.appContent.create({ data: { key: "seed:setup-todos-1", value: "done" } });
+    }
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
