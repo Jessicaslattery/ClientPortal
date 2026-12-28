@@ -11,8 +11,8 @@ type Seed = { name: string; business: string; email: string; pkg: string; start:
 
 const CLIENTS: Seed[] = [
   { name: "Britt Niven", business: "Cielo House", email: "britt@cielohouse.com.au", pkg: "Consulting Partnership", start: "2025-12-03", weekly: 140 },
-  { name: "Jeremy Leslie", business: "Excel Training and Nutrition", email: "exceltrainingnutrition@gmail.com", pkg: "Socials Strategy", start: "2025-12-04", weekly: 98 },
-  { name: "Laura Perks", business: "Off duty Fitness", email: "lm.perks@gmail.com", pkg: "Socials Strategy", start: "2025-12-02", weekly: 87 },
+  { name: "Jeremy Leslie", business: "Excel Training and Nutrition", email: "exceltrainingnutrition@gmail.com", pkg: "Consulting + Socials", start: "2025-12-04", weekly: 98 },
+  { name: "Laura Perks", business: "Off duty Fitness", email: "lm.perks@gmail.com", pkg: "Consulting + Socials", start: "2025-12-02", weekly: 87 },
   { name: "Cara Jones", business: "Coached by Caz", email: "carafriel13@gmail.com", pkg: "Consulting + Socials", start: "2025-12-03", weekly: 240 },
   { name: "Lillie Hawkes", business: "Lillie Hawkes Fitness", email: "enquiries@lilliehawkesfitness.com", pkg: "Consulting + Socials", start: "2026-07-13", weekly: 210 },
   { name: "Hanga Csenge", business: "Girl Got Results", email: "girlgotresults@gmail.com", pkg: "Consulting + Socials", start: "2026-07-20", weekly: 294 },
