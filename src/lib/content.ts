@@ -44,7 +44,7 @@ export async function getStepLabels(pkg?: string | null): Promise<string[]> {
   return base;
 }
 
-export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social" | "onboarding:welcomeVideoUrl" | "onboarding:walkthroughUrl" | "onboarding:bookingUrl";
+export type ContentKey = keyof typeof INVITE_DEFAULTS | "legal:privacy" | "legal:terms-consulting" | "legal:terms-social" | "onboarding:steps:consulting" | "onboarding:steps:social" | "onboarding:welcomeVideoUrl" | "onboarding:walkthroughUrl" | "onboarding:welcomeVideoUrl:consulting" | "onboarding:welcomeVideoUrl:social" | "onboarding:walkthroughUrl:consulting" | "onboarding:walkthroughUrl:social" | "onboarding:bookingUrl";
 
 export async function getContent(keys: ContentKey[]): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
@@ -106,19 +106,29 @@ export async function getIntakeExtraQuestions(): Promise<IntakeExtraQuestion[]> 
 export const DEFAULT_BOOKING_URL = "https://calendar.app.google/dJtAeocXfshGJdNp6";
 
 // Links used by the client's "Getting started" checklist (set in Settings)
-export async function getOnboardingLinks(): Promise<{ welcomeVideoUrl: string; walkthroughUrl: string; bookingUrl: string }> {
+export async function getOnboardingLinks(pkg?: string | null): Promise<{ welcomeVideoUrl: string; walkthroughUrl: string; bookingUrl: string }> {
   const out = { welcomeVideoUrl: "", walkthroughUrl: "", bookingUrl: DEFAULT_BOOKING_URL };
+  const kind = pkg === "sms" || pkg === "social" ? "social" : "consulting";
   try {
     const rows = await prisma.appContent.findMany({
-      where: { key: { in: ["onboarding:welcomeVideoUrl", "onboarding:walkthroughUrl", "onboarding:bookingUrl"] } },
+      where: {
+        key: {
+          in: [
+            "onboarding:welcomeVideoUrl",
+            "onboarding:walkthroughUrl",
+            "onboarding:bookingUrl",
+            `onboarding:welcomeVideoUrl:${kind}`,
+            `onboarding:walkthroughUrl:${kind}`,
+          ],
+        },
+      },
     });
-    for (const r of rows) {
-      const v = r.value.trim();
-      if (!v) continue;
-      if (r.key.endsWith("welcomeVideoUrl")) out.welcomeVideoUrl = v;
-      else if (r.key.endsWith("walkthroughUrl")) out.walkthroughUrl = v;
-      else if (r.key.endsWith("bookingUrl")) out.bookingUrl = v;
-    }
+    const m: Record<string, string> = {};
+    for (const r of rows) if (r.value.trim()) m[r.key] = r.value.trim();
+    // package-specific link wins, the old shared link is the fallback
+    out.welcomeVideoUrl = m[`onboarding:welcomeVideoUrl:${kind}`] || m["onboarding:welcomeVideoUrl"] || "";
+    out.walkthroughUrl = m[`onboarding:walkthroughUrl:${kind}`] || m["onboarding:walkthroughUrl"] || "";
+    if (m["onboarding:bookingUrl"]) out.bookingUrl = m["onboarding:bookingUrl"];
   } catch {}
   return out;
 }
