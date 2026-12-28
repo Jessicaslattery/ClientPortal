@@ -2,11 +2,10 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { QuarterRoadmap } from "@/components/QuarterRoadmap";
-import { YearRoadmapPublish } from "@/components/founder/YearRoadmapPublish";
-import { parseQuarters } from "@/lib/yearRoadmap";
-import { saveYearRoadmapAction } from "./year-actions";
-import { RoadmapEditor } from "@/components/founder/RoadmapEditor";
+import { RoadmapQuarters } from "@/components/RoadmapQuarters";
+import { RoadmapPublish } from "@/components/founder/RoadmapPublish";
+import { parseRoadmap } from "@/lib/roadmap";
+import { saveRoadmapDataAction } from "./actions";
 
 export default async function ClientRoadmapPage({
   params,
@@ -23,22 +22,10 @@ export default async function ClientRoadmapPage({
   if (!client) notFound();
 
   const roadmap = await prisma.clientRoadmap.findFirst({
-    where: { clientProfileId: id, status: "active" },
+    where: { clientProfileId: id },
     orderBy: { createdAt: "desc" },
   });
-
-  const yearRow = await prisma.yearRoadmap.findUnique({ where: { clientProfileId: id } });
-  const yearNum = yearRow?.year ?? new Date().getFullYear();
-  type RoadmapWeek = { week: number; focus: string; priority: string; milestone: string };
-  let weeks: RoadmapWeek[] = [];
-  if (roadmap?.weeksJson) {
-    try { weeks = JSON.parse(roadmap.weeksJson); } catch { weeks = []; }
-  }
-  if (weeks.length < 12) {
-    for (let w = weeks.length + 1; w <= 12; w++) {
-      weeks.push({ week: w, focus: "", priority: "", milestone: "" });
-    }
-  }
+  const parsed = parseRoadmap(roadmap);
 
   return (
     <div className="space-y-8">
@@ -48,38 +35,26 @@ export default async function ClientRoadmapPage({
           <span className="text-[#EDEBE6]">/</span>
           <Link href={`/clients/${id}`} className="text-xs text-[#b0a89e] hover:text-[#7a7268] transition-colors">{client.founderName}</Link>
           <span className="text-[#EDEBE6]">/</span>
-          <span className="text-xs text-[#7a7268]">90-Day Roadmap</span>
+          <span className="text-xs text-[#7a7268]">Roadmap</span>
         </div>
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917] mt-1">
-          90-Day Roadmap
+          Roadmap
         </h1>
         <p className="mt-1 text-sm text-[#7a7268]">{client.founderName} · {client.businessName}</p>
       </div>
 
-      <section className="space-y-4 rounded-2xl border border-[#EDEBE6] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-[300] text-[#1A1917]">Year roadmap by quarter ({yearNum})</h2>
-            <p className="text-xs text-[#7a7268] mt-0.5">Q1 to Q4 goals and milestones. Once you publish it, the client sees it on their Roadmap page and can edit it too.</p>
-          </div>
-          <YearRoadmapPublish clientId={id} published={yearRow?.published ?? false} />
-        </div>
-        <QuarterRoadmap initial={parseQuarters(yearRow?.quartersJson)} year={yearNum} onSave={saveYearRoadmapAction.bind(null, id, yearNum)} />
-      </section>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[#7a7268]">Open a quarter to fill in each month and week. Publish it when it is ready and the client can see and edit it too.</p>
+        <RoadmapPublish clientId={id} published={roadmap?.status === "active"} exists={!!roadmap} />
+      </div>
 
-      <RoadmapEditor
-        clientProfileId={id}
-        roadmapId={roadmap?.id ?? null}
-        defaultTitle={roadmap?.title ?? "90-Day Roadmap"}
-        defaultStartDate={
-          roadmap?.startDate
-            ? new Date(roadmap.startDate).toISOString().slice(0, 10)
-            : new Date(client.startDate).toISOString().slice(0, 10)
-        }
-        defaultPhase1={roadmap?.phase1Focus ?? ""}
-        defaultPhase2={roadmap?.phase2Focus ?? ""}
-        defaultPhase3={roadmap?.phase3Focus ?? ""}
-        weeks={weeks}
+      <RoadmapQuarters
+        initialMonths={parsed.months}
+        initialWeeks={parsed.weeks}
+        title={roadmap?.title ?? "Roadmap"}
+        startDate={(roadmap?.startDate ? new Date(roadmap.startDate) : new Date(client.startDate)).toISOString().slice(0, 10)}
+        editMeta
+        onSave={saveRoadmapDataAction.bind(null, id)}
       />
     </div>
   );
