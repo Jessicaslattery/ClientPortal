@@ -24,7 +24,7 @@ export async function WinsSection({ clientProfileId }: { clientProfileId: string
   }
 
   return (
-    <div className="max-w-2xl space-y-10">
+    <div className="w-full space-y-10">
       <div className="border-b border-[#EDEBE6] pb-6">
         <h2 id="wins" className="text-3xl font-[200] text-[#1A1917] leading-tight">Wins</h2>
         <p className="mt-1.5 text-sm text-[#7B746B]">Every win counts. Log it here.</p>

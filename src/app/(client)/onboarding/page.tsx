@@ -53,7 +53,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
       const idx = ONBOARDING_PARTS.findIndex((p) => p.id === current.id);
       const isLast = ONBOARDING_PARTS.every((p) => p.id === current.id || isDone(p.id));
       return (
-        <div className="max-w-2xl mx-auto space-y-8 pb-20">
+        <div className="w-full space-y-8 pb-20">
           <div>
             <Link href="/onboarding" className="text-xs text-[#b0a89e] hover:text-[#7a7268]">← All sections</Link>
             <p className="mt-4 text-[10px] tracking-[0.15em] uppercase text-[#b0a89e]">Section {idx + 1} of {ONBOARDING_PARTS.length} · about {current.mins} minutes</p>
@@ -67,7 +67,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
     const doneCount = ONBOARDING_PARTS.filter((p) => isDone(p.id)).length;
     return (
-      <div className="max-w-2xl mx-auto space-y-8 pb-20">
+      <div className="w-full space-y-8 pb-20">
         <div>
           <h1 className="text-2xl md:text-4xl font-[300] text-[#1A1917] uppercase leading-tight">Welcome, {firstName}</h1>
           <p className="mt-2 text-sm text-[#7a7268]">
@@ -94,7 +94,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-10 pb-20">
+    <div className="w-full space-y-10 pb-20">
       <div>
         <h1 className="text-2xl md:text-4xl font-[300] text-[#1A1917] uppercase leading-tight">
           <span className="block md:inline">Welcome,</span>{" "}

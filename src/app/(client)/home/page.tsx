@@ -89,7 +89,7 @@ export default async function ClientHomePage() {
   const recentMessages = profile.messages;
 
   return (
-    <div className="max-w-4xl space-y-12">
+    <div className="w-full space-y-12">
       {/* Welcome header */}
       <div className="border-b border-[#EDEBE6] pb-6">
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-1">

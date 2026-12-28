@@ -24,7 +24,7 @@ export default async function FounderLayout({
       {/* Mobile header + drawer */}
       <FounderMobileNav role={role} unread={unread} />
       <main className="flex-1 min-w-0 md:ml-60">
-        <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 pb-8 md:py-10 page-enter"><><AutoRefresh /><PushRegistrar />{children}</></div>
+        <div className="w-full px-4 md:px-10 xl:px-14 pt-20 pb-8 md:py-10 page-enter"><><AutoRefresh /><PushRegistrar />{children}</></div>
       </main>
     </div>
   );

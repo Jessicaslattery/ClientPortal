@@ -125,7 +125,7 @@ export default async function QuestionnaireFormPage({
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="w-full space-y-6">
       <div>
         <a href="/questionnaires" className="text-xs text-[#b0a89e] hover:text-[#7a7268] transition-colors">
           ← Back to questionnaires
