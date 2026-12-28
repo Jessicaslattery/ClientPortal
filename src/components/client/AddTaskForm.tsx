@@ -3,7 +3,7 @@
 import { useActionState, useRef, useEffect, useState } from "react";
 import { createClientTask } from "@/app/(client)/tasks/actions";
 
-export function AddTaskForm() {
+export function AddTaskForm({ folders = [] }: { folders?: string[] }) {
   const [state, formAction, pending] = useActionState(createClientTask, {});
   const formRef = useRef<HTMLFormElement>(null);
   const [showExtra, setShowExtra] = useState(false);
@@ -31,6 +31,24 @@ export function AddTaskForm() {
             placeholder="Task title"
             className="w-full bg-[#F5F2ED] border border-[#EDEBE6] rounded-2xl px-4 py-3 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/60 transition-colors"
           />
+
+          <div className="flex items-center gap-3">
+            <label className="text-[10px] tracking-[0.12em] uppercase text-[#b0a89e] flex-shrink-0">Folder</label>
+            <input
+              name="folder"
+              list="task-folders"
+              defaultValue="General"
+              maxLength={40}
+              placeholder="General, Socials, Business…"
+              className="flex-1 bg-[#F5F2ED] border border-[#EDEBE6] rounded-xl px-3 py-1.5 text-xs text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/60 transition-colors"
+            />
+            <datalist id="task-folders">
+              {Array.from(new Set(["General", "Socials", "Business", ...folders])).map((f) => (
+                <option key={f} value={f} />
+              ))}
+            </datalist>
+          </div>
+          <p className="text-[10px] text-[#b0a89e] -mt-1">Type a new folder name to make one, or pick an existing folder.</p>
 
           {showExtra && (
             <div className="space-y-3 pt-1">

@@ -5,17 +5,14 @@ import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { getWeekStart } from "@/lib/healthScore";
 import { revalidatePath } from "next/cache";
+import { currentWeekStart } from "@/lib/week";
 import { notifyWin } from "@/lib/onboarding";
 import { redirect } from "next/navigation";
 
 type State = { error: string };
 
 function getCurrentWeekStart() {
-  const now = new Date();
-  const weekStart = new Date(now);
-  weekStart.setDate(now.getDate() - now.getDay() + 1);
-  weekStart.setHours(0, 0, 0, 0);
-  return weekStart;
+  return currentWeekStart();
 }
 
 

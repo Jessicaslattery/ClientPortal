@@ -5,8 +5,6 @@ import { TaskList } from "@/components/client/TaskList";
 import { AddTaskForm } from "@/components/client/AddTaskForm";
 import { CompletedTasksSection } from "@/components/client/CompletedTasksSection";
 
-const CATEGORIES = ["Operations", "Client Experience", "Retention", "Content", "Brand"] as const;
-
 export default async function TasksPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
@@ -19,18 +17,14 @@ export default async function TasksPage() {
   const openTasks = tasks.filter((t) => !t.completed);
   const completedTasks = tasks.filter((t) => t.completed);
 
-  const tasksByCategory = CATEGORIES.reduce<Record<string, typeof openTasks>>(
-    (acc, cat) => {
-      const catTasks = openTasks.filter((t) => t.category === cat);
-      if (catTasks.length > 0) acc[cat] = catTasks;
-      return acc;
-    },
-    {}
-  );
-
-  // Tasks with categories not in the fixed list (e.g. "General" added by founder)
-  const uncategorised = openTasks.filter((t) => !CATEGORIES.includes(t.category as typeof CATEGORIES[number]));
-  if (uncategorised.length > 0) tasksByCategory["General"] = uncategorised;
+  // Folders: whatever names are on the tasks, General first
+  const folderNames = Array.from(new Set(tasks.map((t) => t.category || "General")));
+  const orderedFolders = ["General", ...folderNames.filter((f) => f !== "General").sort((a, b) => a.localeCompare(b))].filter((f) => folderNames.includes(f));
+  const tasksByCategory: Record<string, typeof openTasks> = {};
+  for (const f of orderedFolders) {
+    const list = openTasks.filter((t) => (t.category || "General") === f);
+    if (list.length > 0) tasksByCategory[f] = list;
+  }
 
   return (
     <div className="space-y-8">
@@ -44,7 +38,7 @@ export default async function TasksPage() {
       </div>
 
       {/* Add task */}
-      <AddTaskForm />
+      <AddTaskForm folders={folderNames} />
 
       {/* Open tasks by category */}
       {openTasks.length === 0 ? (

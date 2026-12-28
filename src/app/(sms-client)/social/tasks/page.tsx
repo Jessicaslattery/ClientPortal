@@ -25,7 +25,7 @@ export default async function SmsTasksPage() {
         </p>
       </div>
 
-      <AddTaskForm />
+      <AddTaskForm folders={Array.from(new Set(tasks.map((t) => t.category || "General")))} />
 
       {open.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#EDEBE6] px-8 py-10 text-center">
@@ -33,7 +33,16 @@ export default async function SmsTasksPage() {
           <p className="text-xs text-[#b0a89e]/70 mt-1">Your strategist may add tasks for you, or add your own above.</p>
         </div>
       ) : (
-        <TaskList tasks={open} />
+        <div className="space-y-6">
+          {["General", ...Array.from(new Set(open.map((t) => t.category || "General"))).filter((f) => f !== "General").sort()]
+            .filter((f) => open.some((t) => (t.category || "General") === f))
+            .map((f) => (
+              <div key={f}>
+                <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-3">{f}</h2>
+                <TaskList tasks={open.filter((t) => (t.category || "General") === f)} />
+              </div>
+            ))}
+        </div>
       )}
 
       {done.length > 0 && (

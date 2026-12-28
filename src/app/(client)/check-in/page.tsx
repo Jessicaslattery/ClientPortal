@@ -2,6 +2,8 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { SocialCheckInForm } from "@/components/client/SocialCheckInForm";
+import { currentWeekStart } from "@/lib/week";
+import { labelCheckInAnswers } from "@/lib/checkinLabels";
 import { ConsultingCheckInForm } from "@/components/client/ConsultingCheckInForm";
 
 export default async function CheckInPage() {
@@ -15,27 +17,32 @@ export default async function CheckInPage() {
 
   if (!profile) redirect("/login");
 
-  const now = new Date();
-  const weekStart = new Date(now);
-  weekStart.setDate(now.getDate() - now.getDay() + 1);
-  weekStart.setHours(0, 0, 0, 0);
+  const weekStart = currentWeekStart();
 
   const thisWeek = await prisma.checkIn.findFirst({
     where: { clientProfileId: session.clientProfileId, createdAt: { gte: weekStart } },
   });
 
-  const previous = await prisma.checkIn.findMany({
-    where: {
-      clientProfileId: session.clientProfileId,
-      ...(thisWeek ? { id: { not: thisWeek.id } } : {}),
-    },
+  const all = await prisma.checkIn.findMany({
+    where: { clientProfileId: session.clientProfileId },
     orderBy: { createdAt: "desc" },
   });
+  const qrs = await prisma.questionnaireResponse.findMany({
+    where: { clientProfileId: session.clientProfileId, type: { in: ["consulting_check_in", "social_check_in"] } },
+    orderBy: { createdAt: "desc" },
+    select: { type: true, answersJson: true, createdAt: true },
+  });
 
-  type CheckInRow = NonNullable<typeof thisWeek>;
+  type CheckInRow = (typeof all)[number];
 
-  const buildSections = (ci: CheckInRow) =>
-    [
+  // Every answer from the full form when we have it, otherwise the summary saved with the check-in
+  const buildSections = (ci: CheckInRow) => {
+    const q = qrs.find((r) => Math.abs(new Date(r.createdAt).getTime() - new Date(ci.createdAt).getTime()) < 5 * 60 * 1000);
+    if (q) {
+      const full = labelCheckInAnswers(q.type, q.answersJson as string);
+      if (full.length > 0) return full;
+    }
+    return [
       { label: "What you completed", value: ci.completed },
       { label: "What didn't get done", value: ci.notCompleted },
       { label: "What has shifted", value: ci.shifted },
@@ -47,6 +54,7 @@ export default async function CheckInPage() {
       ci.callNotes ? { label: "For your next call", value: ci.callNotes } : null,
       ci.preCallNote ? { label: "Before we speak", value: ci.preCallNote } : null,
     ].filter((x): x is { label: string; value: string } => x !== null && Boolean(x.value));
+  };
 
   return (
     <div className="space-y-10 w-full">
@@ -64,23 +72,9 @@ export default async function CheckInPage() {
 
       {/* This week */}
       {thisWeek ? (
-        <div className="space-y-4">
-          <div className="rounded-2xl border border-[#2D6A4F]/25 bg-[#2D6A4F]/5 px-5 py-4 flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F] shrink-0" />
-            <p className="text-sm text-[#2D6A4F]">
-              Check-in submitted this week
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
-            {buildSections(thisWeek).map((item) => (
-              <div key={item.label} className="px-5 py-4">
-                <p className="text-[10px] tracking-[0.12em] uppercase text-[#b0a89e] mb-1.5">
-                  {item.label}
-                </p>
-                <p className="text-sm text-[#1A1917] leading-6">{item.value}</p>
-              </div>
-            ))}
-          </div>
+        <div className="rounded-2xl border border-[#2D6A4F]/25 bg-[#2D6A4F]/5 px-5 py-4 flex items-center gap-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F] shrink-0" />
+          <p className="text-sm text-[#2D6A4F]">Check-in submitted this week. A fresh one opens on Monday.</p>
         </div>
       ) : profile.package === "social" ? (
         <SocialCheckInForm clientProfileId={session.clientProfileId} />
@@ -89,21 +83,22 @@ export default async function CheckInPage() {
       )}
 
       {/* Previous submissions log */}
-      {previous.length > 0 && (
+      {all.length > 0 && (
         <div>
           <h2 className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-4">
-            Previous check-ins
+            Your check-ins
           </h2>
           <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
-            {previous.map((ci) => (
+            {all.map((ci) => (
               <details key={ci.id} className="group">
                 <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none hover:bg-[#F5F2ED] transition-colors">
                   <div>
                     <span className="text-sm text-[#1A1917]">
                       {new Date(ci.createdAt).toLocaleDateString("en-AU", {
+                        weekday: "long",
                         day: "numeric",
                         month: "long",
-                        year: "numeric",
+                        timeZone: "Australia/Brisbane",
                       })}
                     </span>
                   </div>
@@ -130,7 +125,7 @@ export default async function CheckInPage() {
                       <p className="text-[10px] tracking-[0.12em] uppercase text-[#b0a89e] mb-1.5">
                         {item.label}
                       </p>
-                      <p className="text-xs text-[#7a7268] leading-5">{item.value}</p>
+                      <p className="text-sm text-[#1A1917] leading-6 whitespace-pre-wrap">{item.value}</p>
                     </div>
                   ))}
                 </div>
