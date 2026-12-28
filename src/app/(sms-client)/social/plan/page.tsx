@@ -11,7 +11,6 @@ const SECTION_LABELS: Record<string, string> = {
   dailyPostingGuide: "Daily Posting Guide",
   socialAudit: "Social Audit",
   analyticReport: "Analytic Report",
-  businessAudit: "Business Audit",
   competitorAudit: "Competitor Audit",
 };
 
@@ -37,7 +36,6 @@ export default async function SocialPlanPage() {
       dailyPostingGuide: true,
       socialAudit: true,
       analyticReport: true,
-      businessAudit: true,
       competitorAudit: true,
     },
   });

@@ -9,7 +9,7 @@ const CORE_MONTHS = [
     title: "Diagnose",
     theme: "Understanding your business from the inside",
     weeks: [
-      "Business audit & context setting",
+      "Business context setting",
       "Friction mapping & bottleneck identification",
       "Priority sequencing",
       "Content direction framework",

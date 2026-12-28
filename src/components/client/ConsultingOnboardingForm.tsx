@@ -243,14 +243,14 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="What's your personal goal behind the business?" name="personalGoal" rows={2} placeholder="Time freedom, income, impact, an exit…" />
         <Field label="How many hours a week do you work now, and how many would you like to work?" name="workingHoursGoal" rows={1} />
       </Section>
-      <Section title="Where you are now" description="Feeds the business audit.">
+      <Section title="Where you are now" description="Helps us understand where you are now.">
         <Field label="What's your biggest bottleneck right now? The one thing that, if fixed, would change everything." name="biggestBottleneck" rows={2} required />
         <Field label="What feels messy, manual or stressful every week? Anything you suspect could be automated?" name="messyProcesses" rows={3} />
         <Field label="What have you already tried to fix this? What happened?" name="whatTried" rows={3} placeholder="Courses, hiring, coaches, software, what worked and what didn't" />
         <Field label="What parts of the business only work because you personally do them?" name="founderDependencies" rows={3} />
         <Field label="If you stepped away for 2 weeks, what would break first?" name="firstToBreak" rows={2} />
       </Section>
-      <Section title="Numbers" description="Feeds the business audit and Business Health Check scorecard. Ballpark is completely fine.">
+      <Section title="Numbers" description="Feeds the Business Health Check scorecard. Ballpark is completely fine.">
         <Field label="Average monthly revenue over the last 6 months" name="avgMonthlyRevenue" rows={1} placeholder="e.g. $12,000/month" required />
         <Field label="Revenue over the last 12 months" name="revenue12Months" rows={1} placeholder="e.g. $130,000" />
         <Field label="Revenue split by offer (roughly, as percentages)" name="revenueSplit" rows={2} placeholder="e.g. 60% coaching, 30% courses, 10% products" />
@@ -264,7 +264,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
       )}
       {part === "acquire" && (
         <>
-      <Section title="Acquire: getting new clients" description="Feeds the business audit and 90-day roadmap.">
+      <Section title="Acquire: getting new clients" description="Feeds the roadmap.">
         <Field label="Where do new clients come from? Rank your top sources." name="leadSources" rows={2} required placeholder="Referrals, Instagram, Google, ads, networking, partnerships…" />
         <Field label="Roughly how many enquiries or leads do you get per month?" name="monthlyEnquiries" rows={1} />
         <Field label="What happens from first enquiry to paid client? Walk us through every step." name="salesJourney" rows={4} required />
@@ -279,7 +279,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
       )}
       {part === "retain" && (
         <>
-      <Section title="Retain: keeping clients" description="Feeds the business audit and 90-day roadmap.">
+      <Section title="Retain: keeping clients" description="Feeds the roadmap.">
         <Field label="Walk us through what happens after someone pays, from onboarding to their last day." name="clientJourney" rows={4} required />
         <Field label="How do you deliver your service?" name="deliveryMethod" placeholder="Calls, app, in person, group, done for you…" />
         <Field label="On average, how long does a client stay with you?" name="avgClientLength" rows={1} />
@@ -293,7 +293,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
       )}
       {part === "scale" && (
         <>
-      <Section title="Scale: team, systems and tools" description="Feeds the business audit and 90-day roadmap.">
+      <Section title="Scale: team, systems and tools" description="Feeds the roadmap.">
         <Field label="Who's on your team? List each person, their role, hours, and whether they're employed or contracted." name="teamList" rows={4} placeholder="e.g. Sarah, VA, 10hrs/week, contractor" />
         <Field label="What roles are you planning to hire in the next 12 months?" name="hiringPlan" hint="optional" />
         <Field label="Which tasks would you hand off first if you could?" name="firstToDelegate" rows={2} />

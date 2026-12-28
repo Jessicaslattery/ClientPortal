@@ -15,7 +15,6 @@ export async function saveStrategyAction(
     dailyPostingGuide?: string;
     socialAudit?: string;
     analyticReport?: string;
-    businessAudit?: string;
     competitorAudit?: string;
   }
 ) {

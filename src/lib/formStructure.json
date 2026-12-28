@@ -1639,7 +1639,7 @@
         "title": "Where you are now",
         "items": [
           {
-            "text": "Feeds the business audit.",
+            "text": "Helps us understand where you are now.",
             "kind": "description"
           },
           {
@@ -1672,7 +1672,7 @@
         "title": "Numbers",
         "items": [
           {
-            "text": "Feeds the business audit and Business Health Check scorecard. Ballpark is completely fine.",
+            "text": "Feeds the Business Health Check scorecard. Ballpark is completely fine.",
             "kind": "description"
           },
           {
@@ -1737,7 +1737,7 @@
         "title": "Acquire: getting new clients",
         "items": [
           {
-            "text": "Feeds the business audit and 90-day roadmap.",
+            "text": "Feeds the roadmap.",
             "kind": "description"
           },
           {
@@ -1794,7 +1794,7 @@
         "title": "Retain: keeping clients",
         "items": [
           {
-            "text": "Feeds the business audit and 90-day roadmap.",
+            "text": "Feeds the roadmap.",
             "kind": "description"
           },
           {
@@ -1851,7 +1851,7 @@
         "title": "Scale: team, systems and tools",
         "items": [
           {
-            "text": "Feeds the business audit and 90-day roadmap.",
+            "text": "Feeds the roadmap.",
             "kind": "description"
           },
           {

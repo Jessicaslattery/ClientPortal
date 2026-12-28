@@ -38,7 +38,7 @@ export default async function SocialTermsPage() {
       <h3>1.3 Scope of Services</h3>
       <p>Services are limited to social media strategy and planning. Unless expressly agreed in writing and quoted separately, the Consultant does not provide:</p>
       <ul>
-        <li>Business consulting, business roadmaps or business audits</li>
+        <li>Business consulting or business roadmaps</li>
         <li>Implementation or execution of tasks</li>
         <li>Content creation, including filming, photography, graphic design, video editing or posting, except written captions where the Captions Add-On has been purchased</li>
         <li>Social media or community management, including posting to, or replying to comments and messages on, the Client's accounts</li>

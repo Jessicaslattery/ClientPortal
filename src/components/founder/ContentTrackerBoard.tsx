@@ -112,7 +112,6 @@ const CONSULTING_DELIVERABLES: Deliverable[] = [
   { field: "accountAuditStatus",    label: "Account Audit",        sub: "Quarterly", dueKind: "quarterly" },
   { field: "competitorAuditStatus", label: "Competitor Audit",     sub: "Quarterly", dueKind: "quarterly" },
   { field: "roadmap90Status",       label: "90 Day Roadmap",       sub: "Quarterly", dueKind: "quarterly" },
-  { field: "businessAuditStatus",   label: "Business Audit",       sub: "Quarterly", dueKind: "quarterly" },
 ];
 
 // ─── Status ───────────────────────────────────────────────────────────────────

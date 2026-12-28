@@ -18,7 +18,6 @@ type Plan = {
   dailyPostingGuide: string | null;
   socialAudit: string | null;
   analyticReport: string | null;
-  businessAudit: string | null;
   competitorAudit: string | null;
 };
 
@@ -58,12 +57,6 @@ const STRATEGY_SECTIONS = [
     label: "Analytic Report",
     group: "insights",
     placeholder: "Monthly analytics summary: reach, engagement rate, follower growth, top-performing content, conversion highlights.\n\nExample:\nTotal reach: 42,100 (+18% MoM)\nEngagement rate: 2.1% (industry avg: 1.4%)\nFollowers: 3,247 (+142)\nTop post: Transformation reel, 8,400 reach, 4.3% ER\nStory views avg: 410\nLink clicks: 184",
-  },
-  {
-    key: "businessAudit" as const,
-    label: "Business Audit",
-    group: "insights",
-    placeholder: "Overall business health from a social lens: revenue from social, lead quality, what social is contributing.\n\nExample:\nSocial-attributed leads this month: 6\nConverted: 2 → $4,200\nTop lead source: Instagram DMs (organic reel traffic)\nRepeat enquiries: 1 from Google → found via Instagram first\nOpportunities: add link-in-bio booking CTA",
   },
   {
     key: "competitorAudit" as const,
@@ -151,7 +144,6 @@ export function StrategyEditor({
     dailyPostingGuide: initialPlan?.dailyPostingGuide ?? "",
     socialAudit: initialPlan?.socialAudit ?? "",
     analyticReport: initialPlan?.analyticReport ?? "",
-    businessAudit: initialPlan?.businessAudit ?? "",
     competitorAudit: initialPlan?.competitorAudit ?? "",
   });
   const [profileFields, setProfileFields] = useState({

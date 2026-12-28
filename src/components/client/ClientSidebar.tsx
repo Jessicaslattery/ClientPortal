@@ -68,12 +68,6 @@ const NAV_SECTIONS: NavSection[] = [
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1 3.5h3l2 2h7M1 7h4l2 2h6M1 10.5h5l2-2" /></svg>,
       },
       {
-        label: "Business Audit",
-        href: "/business-audit",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="2" y="1.5" width="10" height="11" rx="0.5" /><path d="M4.5 5h5M4.5 7.5h5M4.5 10h3" /></svg>,
-        consultingOnly: true,
-      },
-      {
         label: "Session Notes",
         href: "/session-notes",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3 3.5h8M3 6.5h8M3 9.5h5" /><rect x="1" y="1.5" width="12" height="11" rx="0.5" /></svg>,

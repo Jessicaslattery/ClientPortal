@@ -54,7 +54,6 @@ const ALL_NAV = [
   { label: "Business Health", href: "/health" },
   { label: "Goals", href: "/goals" },
   { label: "Roadmap", href: "/roadmap" },
-  { label: "Business Audit", href: "/business-audit" },
   { label: "Session Notes", href: "/session-notes" },
   { label: "Social Plan", href: "/social-plan", feature: "social-strategy" },
   { label: "Story Outlines", href: "/social-plan#story-outlines", feature: "social-strategy" },
