@@ -77,6 +77,13 @@ body::before {
   outline-offset: 2px;
 }
 
+/* Typing boxes show focus with their own border colour, not an extra outlined box */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
 /* Selection */
 ::selection {
   background-color: rgba(200, 184, 154, 0.25);
