@@ -199,7 +199,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-export function FounderSidebar({ role = "founder", unread = 0 }: { role?: "founder" | "staff"; unread?: number }) {
+export function FounderSidebar({ role = "founder", unread = 0, messagesUnread = 0 }: { role?: "founder" | "staff"; unread?: number; messagesUnread?: number }) {
   const pathname = usePathname();
 
   const visibleSections = NAV_SECTIONS
@@ -245,6 +245,9 @@ export function FounderSidebar({ role = "founder", unread = 0 }: { role?: "found
                   >
                     <span className={active ? "opacity-80" : "opacity-60"}>{item.icon}</span>
                     {item.label}
+                    {item.href === "/inbox" && messagesUnread > 0 && (
+                      <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{messagesUnread}</span>
+                    )}
                     {item.href === "/notifications" && unread > 0 && (
                       <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{unread}</span>
                     )}
