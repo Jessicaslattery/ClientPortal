@@ -17,7 +17,7 @@ export default async function SocialOnboardingPage() {
   const name = profile.founderName ?? session.name ?? "";
 
   return (
-    <div className="max-w-2xl space-y-8">
+    <div className="w-full space-y-8">
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">
           Welcome{name ? `, ${name}` : ""}

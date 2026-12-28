@@ -49,7 +49,7 @@ export default async function CheckInPage() {
     ].filter((x): x is { label: string; value: string } => x !== null && Boolean(x.value));
 
   return (
-    <div className="space-y-10 max-w-2xl">
+    <div className="space-y-10 w-full">
       {/* Header */}
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">

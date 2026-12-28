@@ -54,7 +54,7 @@ export default async function ClientLayout({
       </div>
 
       <main className="flex-1 min-w-0 md:ml-60">
-        <div className="max-w-4xl mx-auto px-4 md:px-8 pt-20 pb-24 md:py-8 page-enter">
+        <div className="w-full px-4 md:px-10 xl:px-14 pt-20 pb-24 md:py-8 page-enter">
           <><AutoRefresh /><PushRegistrar /><LabelProvider labels={labels}>{children}</LabelProvider></>
         </div>
       </main>
