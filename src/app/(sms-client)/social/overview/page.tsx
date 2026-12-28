@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { nextRecurringCall } from "@/lib/recurringCall";
+import { getClientAnnouncements } from "@/lib/announcements";
+import { AnnouncementCards } from "@/components/client/AnnouncementCards";
 import { getOnboardingLinks } from "@/lib/content";
 import { getStartSteps } from "@/lib/gettingStarted";
 import { GettingStarted } from "@/components/client/GettingStarted";
@@ -34,6 +36,8 @@ export default async function SmsOverviewPage() {
     where: { id: session.clientProfileId },
     select: { callWeekday: true, callTime: true, callCadence: true, callMeetUrl: true, callBookingUrl: true },
   });
+  const annProfile = await prisma.clientProfile.findUnique({ where: { id: session.clientProfileId }, select: { package: true, currentMonth: true } });
+  const announcements = await getClientAnnouncements(session.clientProfileId, annProfile?.package ?? "sms", annProfile?.currentMonth ?? null);
   const nextCallAt = callProfile ? nextRecurringCall(callProfile) : null;
   const bookingUrl = callProfile?.callBookingUrl || (await getOnboardingLinks()).bookingUrl;
 
@@ -53,6 +57,8 @@ export default async function SmsOverviewPage() {
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#b0a89e]">{monthLabel}</p>
         <h1 className="mt-1 text-3xl font-[200] text-[#1A1917] tracking-tight">Monthly Overview</h1>
       </div>
+
+      <AnnouncementCards items={announcements} />
 
       <GettingStarted steps={startSteps} />
 

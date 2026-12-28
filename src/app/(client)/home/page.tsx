@@ -4,6 +4,8 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { nextRecurringCall } from "@/lib/recurringCall";
+import { getClientAnnouncements } from "@/lib/announcements";
+import { AnnouncementCards } from "@/components/client/AnnouncementCards";
 import { getOnboardingLinks } from "@/lib/content";
 import { getStartSteps } from "@/lib/gettingStarted";
 import { GettingStarted, type StartStep } from "@/components/client/GettingStarted";
@@ -41,18 +43,7 @@ export default async function ClientHomePage() {
 
   if (!profile) redirect("/login");
 
-  // Load announcements relevant to this client
-  const pkg = profile.package ?? "consulting";
-  const isOnboarding = profile.currentMonth === 1;
-  const announcements = await prisma.announcement.findMany({
-    where: {
-      audience: {
-        in: ["all", pkg, isOnboarding ? "onboarding" : "active"],
-      },
-    },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-  });
+  const announcements = await getClientAnnouncements(profile.id, profile.package, profile.currentMonth);
 
   const startSteps: StartStep[] = await getStartSteps(profile.id);
 
@@ -100,6 +91,8 @@ export default async function ClientHomePage() {
         </h1>
         <p className="mt-1.5 text-xs tracking-[0.1em] text-[#7B746B]">Consulting Partnership</p>
       </div>
+
+      <AnnouncementCards items={announcements} />
 
       {startSteps.length > 0 && <GettingStarted steps={startSteps} />}
 
@@ -219,24 +212,6 @@ export default async function ClientHomePage() {
           </div>
         )}
       </div>
-
-      {/* Announcements */}
-      {announcements.length > 0 && (
-        <div className="border-t border-[#EDEBE6] pt-8">
-          <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-4">From Pivot Co</p>
-          <div className="space-y-3">
-            {announcements.map((a) => (
-              <div key={a.id} className="border border-[#C8B89A]/40 rounded-xl bg-[#FDFCF9] px-5 py-4">
-                <p className="text-sm font-medium text-[#1A1917] mb-1">{a.title}</p>
-                <p className="text-xs text-[#7B746B] leading-5 whitespace-pre-wrap">{a.body}</p>
-                <p className="text-[10px] text-[#b0a89e] mt-2">
-                  {new Date(a.publishedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long" })}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Win log */}
       <div className="border-t border-[#EDEBE6] pt-8">

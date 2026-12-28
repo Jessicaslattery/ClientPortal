@@ -56,6 +56,10 @@ export async function register() {
       }
       await prisma.appContent.create({ data: { key: "seed:setup-todos-1", value: "done" } });
     }
+    await prisma.$executeRawUnsafe(
+      `CREATE TABLE IF NOT EXISTS "AnnouncementDismissal" ("id" TEXT NOT NULL, "announcementId" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "AnnouncementDismissal_pkey" PRIMARY KEY ("id"))`
+    );
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "AnnouncementDismissal_announcementId_clientProfileId_key" ON "AnnouncementDismissal"("announcementId", "clientProfileId")`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
