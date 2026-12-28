@@ -212,7 +212,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="How do you want people to feel after watching your content?" name="contentFeeling" rows={1} required />
         <Field label="Words, phrases or slang you always use, and any you never want used" name="brandLanguage" />
         <Field label="Topics you're happy to talk about on camera" name="onCameraTopics" placeholder="Personal life, family, behind the scenes, opinions…" />
-        <Field label="Topics that are off limits" name="offLimitsTopics" hint="optional" />
+        <Field label="Anything on social media that is off limits, or that you don't want to do?" name="offLimitsTopics" hint="optional" />
         <Field label="Any industry rules on what you can say?" name="industryCompliance" hint="optional" placeholder="e.g. health claims, AHPRA, financial advice" />
       </Section>
       <Section title="Competitors and inspiration" description="Feeds market research and competitor analysis.">
