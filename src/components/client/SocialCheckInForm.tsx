@@ -1,5 +1,7 @@
 "use client";
 
+import { FormDraft } from "@/components/client/FormDraft";
+
 import { t } from "@/lib/labels";
 
 import { useState, useActionState } from "react";
@@ -65,6 +67,7 @@ export function SocialCheckInForm({ clientProfileId }: Props) {
 
   return (
     <form action={formAction} className="space-y-8">
+      <FormDraft name="social-checkin" />
       <input type="hidden" name="confidenceScore" value={confidence} />
 
       {/* Section 1 · Content this week */}
@@ -135,6 +138,7 @@ export function SocialCheckInForm({ clientProfileId }: Props) {
           </div>
           <input
             type="range"
+            name="confidenceSlider"
             min={1}
             max={10}
             value={confidence}

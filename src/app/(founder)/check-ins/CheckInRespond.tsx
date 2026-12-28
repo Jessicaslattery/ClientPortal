@@ -27,7 +27,7 @@ function Row({ label, value }: { label: string; value?: string | null }) {
   );
 }
 
-export function CheckInRespond({ clientId, checkIn, notes }: { clientId: string; checkIn: CheckInData; notes: Note[] }) {
+export function CheckInRespond({ clientId, checkIn, notes, answers = [] }: { clientId: string; checkIn: CheckInData; notes: Note[]; answers?: { label: string; value: string }[] }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [voice, setVoice] = useState<string | null>(null);
@@ -97,10 +97,17 @@ export function CheckInRespond({ clientId, checkIn, notes }: { clientId: string;
   return (
     <div className="w-full">
       <button onClick={() => setOpen(!open)} className="px-3 py-1.5 rounded-xl border border-[#EDEBE6] text-[#1A1917] text-[10px] tracking-[0.08em] hover:border-[#C8B89A]">
-        {open ? "Close" : "Respond"}
+        {open ? "Close" : "View and respond"}
       </button>
       {open && (
         <div className="mt-4 w-full basis-full space-y-5 rounded-2xl bg-[#FAFAF8] border border-[#EDEBE6] p-5 text-left">
+          {answers.length > 0 ? (
+            <div className="space-y-3">
+              {answers.map((a) => (
+                <Row key={a.label} label={a.label} value={a.value} />
+              ))}
+            </div>
+          ) : (
           <div className="space-y-3">
             <Row label="Completed" value={checkIn.completed} />
             <Row label="Not completed" value={checkIn.notCompleted} />
@@ -110,6 +117,7 @@ export function CheckInRespond({ clientId, checkIn, notes }: { clientId: string;
             <Row label="Bottleneck" value={checkIn.bottleneck} />
             <Row label="Client experience" value={checkIn.clientExperience} />
           </div>
+          )}
 
           <div className="border-t border-[#EDEBE6] pt-4 space-y-2">
             <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268]">Reply to client</p>
