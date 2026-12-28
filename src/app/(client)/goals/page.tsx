@@ -37,6 +37,10 @@ export default async function GoalsPage() {
               baselineNote: goal.baselineNote,
               targetNote: goal.targetNote,
               progressPercent: goal.progressPercent,
+              unit: goal.unit,
+              startValue: goal.startValue,
+              currentValue: goal.currentValue,
+              targetValue: goal.targetValue,
               status: goal.status,
               progressNotes: goal.progressNotes.map((n) => ({
                 id: n.id,
@@ -67,6 +71,10 @@ function GoalCardWrapper({ goal }: {
     baselineNote: string | null;
     targetNote: string | null;
     progressPercent: number;
+    unit: string | null;
+    startValue: number | null;
+    currentValue: number | null;
+    targetValue: number | null;
     status: string;
     progressNotes: { id: string; note: string; progress: number; createdAt: string }[];
   };

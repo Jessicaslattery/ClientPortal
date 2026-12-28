@@ -52,16 +52,9 @@ export default async function ClientHomePage() {
   weekStart.setDate(now.getDate() - now.getDay() + 1);
   weekStart.setHours(0, 0, 0, 0);
 
-  const completedTasksThisWeek = await prisma.task.count({
-    where: {
-      clientProfileId: profile.id,
-      assignedTo: "client",
-      completed: true,
-      completedAt: { gte: weekStart },
-    },
+  const completedTasks = await prisma.task.count({
+    where: { clientProfileId: profile.id, assignedTo: "client", completed: true },
   });
-
-  const goalsOnTrack = profile.goals.filter((g) => g.progressPercent >= 50).length;
 
   const lastCheckIn = profile.checkIns[0];
   const hasCheckInThisWeek =
@@ -97,12 +90,11 @@ export default async function ClientHomePage() {
       {startSteps.length > 0 && <GettingStarted steps={startSteps} />}
 
       {/* Stats row: hairline top border tiles */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-3 gap-6">
         {[
           { label: "My goals", value: profile.goals.length },
-          { label: "On track", value: goalsOnTrack },
-          { label: "Open actions", value: profile.tasks.length },
-          { label: "Done this week", value: completedTasksThisWeek },
+          { label: "Open tasks", value: profile.tasks.length },
+          { label: "Tasks complete", value: completedTasks },
         ].map((stat) => (
           <div key={stat.label} className="border-t border-[#1A1917] pt-4">
             <p className="text-[9px] tracking-[0.2em] uppercase text-[#7B746B]">{stat.label}</p>
@@ -237,26 +229,6 @@ export default async function ClientHomePage() {
           <p className="text-xs text-[#7B746B] mb-4">Log your first win below.</p>
         )}
         <WinLogForm />
-      </div>
-
-      {/* Quick links */}
-      <div className="border-t border-[#EDEBE6] pt-8">
-        <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-4">Quick access</p>
-        <div className="flex flex-wrap gap-4">
-          {[
-            { label: "Tasks", href: "/tasks" },
-            { label: "Goals", href: "/goals" },
-            { label: "Messages", href: "/messages" },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="border border-[#EDEBE6] rounded-xl px-5 py-2.5 text-xs tracking-wide text-[#7B746B] hover:text-[#1A1917] hover:border-[#8C735A]/50 transition-all"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
       </div>
     </div>
   );

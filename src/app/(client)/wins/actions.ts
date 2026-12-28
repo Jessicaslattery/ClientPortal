@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { notifyWin } from "@/lib/onboarding";
 
 export async function logWinAction(_prev: unknown, formData: FormData) {
   const session = await requireAuth("client");
@@ -24,6 +25,8 @@ export async function logWinAction(_prev: unknown, formData: FormData) {
       category,
     },
   });
+
+  await notifyWin(session.clientProfileId, title);
 
   revalidatePath("/wins");
   revalidatePath("/home");

@@ -255,6 +255,11 @@ model Goal {
   targetNote      String?
   progressPercent Int     @default(0)
   status          String  @default("active")
+  // Optional number tracking: percent is worked out from start, current and target
+  unit         String?
+  startValue   Float?
+  currentValue Float?
+  targetValue  Float?
 
   progressNotes GoalProgressNote[]
   snapshots     GoalSnapshot[]

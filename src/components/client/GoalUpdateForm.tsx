@@ -8,9 +8,15 @@ import { addGoalProgressNoteAction, editGoalAction, deleteGoalAction, addGoalAct
 export function GoalUpdateForm({
   goalId,
   currentProgress,
+  tracked = false,
+  unit = null,
+  currentValue = null,
 }: {
   goalId: string;
   currentProgress: number;
+  tracked?: boolean;
+  unit?: string | null;
+  currentValue?: number | null;
 }) {
   const [open, setOpen] = useState(false);
   const [state, formAction, pending] = useActionState(addGoalProgressNoteAction, {});
@@ -38,6 +44,24 @@ export function GoalUpdateForm({
     <form ref={formRef} action={formAction} className="mt-4 space-y-3 border-t border-[#EDEBE6] pt-4">
       <input type="hidden" name="goalId" value={goalId} />
 
+      {tracked ? (
+        <div className="flex items-center gap-3">
+          <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] w-20 shrink-0">Where are you now?</label>
+          <div className="flex items-center gap-2">
+            {unit && ["$", "A$", "£", "€"].includes(unit) && <span className="text-sm text-[#7a7268]">{unit}</span>}
+            <input
+              name="currentValue"
+              type="number"
+              step="any"
+              required
+              defaultValue={currentValue ?? ""}
+              className="w-32 rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]/60"
+            />
+            {unit && !["$", "A$", "£", "€"].includes(unit) && <span className="text-sm text-[#7a7268]">{unit}</span>}
+          </div>
+          <span className="text-xs text-[#b0a89e]">The percentage updates for you.</span>
+        </div>
+      ) : (
       <div className="flex items-center gap-3">
         <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] w-20 shrink-0">Progress</label>
         <input
@@ -50,6 +74,7 @@ export function GoalUpdateForm({
         />
         <span className="text-xs text-[#b0a89e] w-8 text-right tabular-nums">{currentProgress}%</span>
       </div>
+      )}
 
       <div>
         <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1.5">Note</label>
@@ -90,7 +115,7 @@ export function GoalEditForm({
   goal,
   onCancel,
 }: {
-  goal: { id: string; title: string; description?: string | null; targetNote?: string | null; progressPercent: number };
+  goal: { id: string; title: string; description?: string | null; targetNote?: string | null; progressPercent: number; unit?: string | null; startValue?: number | null; currentValue?: number | null; targetValue?: number | null };
   onCancel: () => void;
 }) {
   const [state, formAction, pending] = useActionState(editGoalAction, {});
@@ -132,6 +157,18 @@ export function GoalEditForm({
           placeholder="What does achieving this goal look like?"
           className="w-full rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/60"
         />
+      </div>
+
+
+      <div className="rounded-xl border border-[#EDEBE6] p-3 space-y-2">
+        <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">Track with a number (optional)</p>
+        <p className="text-[11px] text-[#b0a89e]">For example a $2,000 week: starting number 0, target 2000. Your percentage then works itself out.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <input name="unit" defaultValue={goal.unit ?? ""} placeholder="Unit ($, clients)" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="startValue" type="number" step="any" defaultValue={goal.startValue ?? ""} placeholder="Starting number" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="currentValue" type="number" step="any" defaultValue={goal.currentValue ?? ""} placeholder="Where you are now" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="targetValue" type="number" step="any" defaultValue={goal.targetValue ?? ""} placeholder="Target number" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+        </div>
       </div>
 
       <div className="flex items-center gap-3">
@@ -245,6 +282,18 @@ export function AddGoalForm() {
           placeholder="What does achieving this look like?"
           className="w-full rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm text-[#1A1917] placeholder:text-[#b0a89e] focus:outline-none focus:border-[#C8B89A]/60"
         />
+      </div>
+
+
+      <div className="rounded-xl border border-[#EDEBE6] p-3 space-y-2">
+        <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">Track with a number (optional)</p>
+        <p className="text-[11px] text-[#b0a89e]">For example a $2,000 week: starting number 0, target 2000. Your percentage then works itself out.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <input name="unit" placeholder="Unit ($, clients)" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="startValue" type="number" step="any" placeholder="Starting number" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="currentValue" type="number" step="any" placeholder="Where you are now (optional)" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+          <input name="targetValue" type="number" step="any" placeholder="Target number" className="rounded-xl border border-[#EDEBE6] bg-[#FAFAF8] px-3 py-2 text-sm" />
+        </div>
       </div>
 
       {state.error && <p className="text-xs text-[#9B2335]">{state.error}</p>}
