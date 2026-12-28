@@ -119,7 +119,6 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="Mobile number" name="mobile" rows={1} placeholder="Include country code" required />
         <Field label="Timezone and city" name="timezone" rows={1} placeholder="e.g. AEST · Brisbane" required />
         <Field label="Website URL" name="website" rows={1} placeholder="https://" />
-        <Field label="Instagram handle" name="instagram" rows={1} placeholder="@yourhandle" />
         <Field label="Business address" name="address" rows={1} hint="optional" />
         <Field label="Postal address" name="postalAddress" rows={1} hint="optional" />
         <Field label="Birthday" name="birthday" rows={1} placeholder="DD/MM/YYYY" hint="optional" />
@@ -175,8 +174,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="What does a client get as a result of working with you? Be as specific as you can." name="clientResult" rows={3} required />
         <RadioField label="How do people currently buy from you?" name="salesProcess" options={["DM", "Booking link", "Sales call", "Website checkout", "Walk-in", "Mix"]} />
         <Field label="Roughly what percentage of your new clients come from social media?" name="socialMediaSalesPercent" rows={1} />
-        <Field label="Do you have a free resource, lead magnet or waitlist? Link it." name="leadMagnet" rows={1} hint="optional" />
-        <Field label="What's your link in bio right now?" name="linkInBio" rows={1} placeholder="https://" hint="optional" />
+        <Field label="What's your link in bio, and do you have a free resource, lead magnet or waitlist? Link them." name="leadMagnet" rows={1} hint="optional" />
         <Field label="Do you have any launches, promotions, events or price changes planned in the next 6 months?" name="upcomingLaunches" rows={3} hint="optional" placeholder="Include dates where you have them" />
       </Section>
       <Section title="Ideal client" description="Feeds market research, content pillars, hooks and captions.">
@@ -194,7 +192,6 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="Share your best 3–5 client results or testimonials" name="clientResults" rows={5} required placeholder="Screenshots, before and afters, reviews, exact words they used…" />
         <RadioField label="Do you have permission to share client results publicly?" name="resultsPermission" options={["Yes, all results", "Some, I'll flag which", "Need to check"]} />
         <Field label="Any clients who must stay anonymous?" name="anonymousClients" hint="optional" />
-        <Field label="Where do you keep reviews?" name="reviewLocations" placeholder="Google, Facebook, saved DMs…" />
         <Field label="Any awards, qualifications, media features or milestones worth mentioning?" name="credentialsAndAwards" hint="optional" />
       </Section>
       <Section title="Current social media" description="Feeds the social media audit and analytics reports.">
@@ -204,14 +201,11 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <RadioField label="Who creates and posts your content now?" name="contentCreator" options={["Me", "Team member", "Previous agency", "Mix"]} />
         <Field label="Which posts or videos have performed best for you? Link 3 if you can." name="bestPerformingPosts" />
         <Field label="Which content do you enjoy making most? Which do you dislike?" name="contentPreferences" />
-        <Field label="What's your biggest frustration with social media right now?" name="socialFrustration" rows={2} required />
-        <Field label="Have you ever run paid ads? If so, on what and with what results?" name="paidAdsHistory" hint="optional" />
-        <Field label="Have you worked with a social media manager or agency before? What worked and what didn't?" name="previousSmmExperience" hint="optional" />
+        <Field label="What's your biggest frustration with social media right now?" name="socialFrustration" rows={2} />
       </Section>
       <Section title="Social media goals" description="Feeds strategy and analytics reports.">
         <Field label="What's the number one thing you want social media to do for your business in the next 6 months?" name="primarySocialGoal" rows={2} required />
         <Field label="What would success look like at 3 months and at 6 months?" name="successMilestones" rows={3} required placeholder="Give numbers if you have them" />
-        <Field label="How many new clients or sales per month would make this a win?" name="monthlyClientGoal" rows={1} required />
       </Section>
       <Section title="Brand and voice" description="Feeds content pillars, captions, and story outlines.">
         <Field label="Describe your brand personality in 3–5 words" name="brandPersonality" rows={1} required />
@@ -224,15 +218,12 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
       <Section title="Competitors and inspiration" description="Feeds market research and competitor analysis.">
         <Field label="List 3–5 competitors and their social handles" name="competitors" rows={3} required placeholder="Name: @handle" />
         <Field label="List 3–5 accounts you admire and what you like about each" name="inspiredByAccounts" rows={3} required placeholder="@handle, what you love about them" />
-        <Field label="Any content style or trend you never want to do?" name="neverDoContent" hint="optional" />
       </Section>
       <Section title="Content capacity" description="Feeds the post schedule and story outlines.">
         <Field label="How much time per week can you realistically spend filming and posting?" name="weeklyContentTime" rows={1} required />
         <RadioField label="Are you comfortable on camera?" name="cameraComfort" options={["Love it", "Getting there", "Prefer not to"]} required />
         <Field label="What equipment do you have?" name="equipment" placeholder="Phone, tripod, mic, lighting…" />
         <Field label="Where can you film?" name="filmingLocations" placeholder="Home, studio, office, outdoors…" />
-        <RadioField label="Do you edit your own videos?" name="selfEdits" options={["Yes, I edit myself", "No, someone else does", "I'd like help with this"]} />
-        <Field label="Existing photos or videos bank? Link it." name="existingContentBank" hint="optional" />
         <RadioField label="5 feed posts and 5 Stories a week, how realistic is that right now?" name="postingCapacityRating" options={["Very realistic", "Mostly realistic", "A stretch", "I'll need to adjust"]} required />
         <RadioField label="Captions add-on ($99/week), or will you write your own?" name="captionsAddOn" options={["I'll write my own", "Yes, I'd like the captions add-on"]} />
         <RadioField label="Do you prefer to batch film, or film as you go?" name="filmingStyle" options={["Batch on one day", "Film as I go", "Mix"]} />
@@ -245,18 +236,16 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="Where do you want the business to be in 12 months?" name="vision12Months" rows={3} required placeholder="Revenue, clients, team, hours you work" />
         <Field label="What's your single most important goal for our work together?" name="primaryGoal" rows={3} required />
         <Field label="What's your revenue target for the next 90 days?" name="revenueTarget" rows={1} />
-        <Field label="How many clients do you want to have in 90 days?" name="clientTarget" rows={1} />
-        <Field label="What does success look like by the end of our first 90 days together?" name="success90Days" rows={2} required hint="the numbers or outcomes that would tell you it worked" />
+        <Field label="How many clients do you want in 90 days, and how many new clients or sales a month would make this a win?" name="clientTarget" rows={1} />
         <Field label="Are there any changes to your offering or pricing you want to make?" name="offeringChanges" rows={3} />
         <Field label="What obstacles do you anticipate?" name="potentialObstacles" rows={3} hint="what might get in the way" />
         <Field label="What would make this partnership a clear win for you at 6 months?" name="win6Months" rows={2} required />
         <Field label="What's your personal goal behind the business?" name="personalGoal" rows={2} placeholder="Time freedom, income, impact, an exit…" />
         <Field label="How many hours a week do you work now, and how many would you like to work?" name="workingHoursGoal" rows={1} />
-        <Field label="What's the one thing that, if fixed, would change everything?" name="biggestLever" rows={2} required />
       </Section>
       <Section title="Where you are now" description="Feeds the business audit.">
-        <Field label="What's your biggest bottleneck right now?" name="biggestBottleneck" rows={2} required />
-        <Field label="What feels messy, manual or stressful every week?" name="messyProcesses" rows={3} />
+        <Field label="What's your biggest bottleneck right now? The one thing that, if fixed, would change everything." name="biggestBottleneck" rows={2} required />
+        <Field label="What feels messy, manual or stressful every week? Anything you suspect could be automated?" name="messyProcesses" rows={3} />
         <Field label="What have you already tried to fix this? What happened?" name="whatTried" rows={3} placeholder="Courses, hiring, coaches, software, what worked and what didn't" />
         <Field label="What parts of the business only work because you personally do them?" name="founderDependencies" rows={3} />
         <Field label="If you stepped away for 2 weeks, what would break first?" name="firstToBreak" rows={2} />
@@ -269,8 +258,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="Do you know your profit margin? If so, what is it?" name="profitMargin" rows={1} hint="optional" />
         <Field label="How many active clients or customers do you have right now?" name="activeClients" rows={1} required />
         <Field label="What's your capacity? (how many clients you can serve at once without burning out)" name="capacity" rows={1} />
-        <Field label="Do you track your numbers anywhere?" name="numberTracking" placeholder="Spreadsheet, Xero, Stripe dashboard, CRM…" />
-        <Field label="Which numbers do you check every week, if any?" name="weeklyMetrics" hint="optional" />
+        <Field label="Where do you track your numbers, and which do you check every week?" name="numberTracking" placeholder="Spreadsheet, Xero, Stripe dashboard, CRM…" />
       </Section>
         </>
       )}
@@ -282,7 +270,6 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="What happens from first enquiry to paid client? Walk us through every step." name="salesJourney" rows={4} required />
         <Field label="Do you do sales calls or consults? How many per month, and how many convert?" name="salesCallStats" rows={1} />
         <Field label="How quickly do you usually reply to a new enquiry?" name="enquiryReplySpeed" rows={1} />
-        <Field label="What's your most common reason people don't buy?" name="commonObjection" rows={2} />
         <Field label="Do you follow up with leads who don't buy? How?" name="leadFollowUp" hint="optional" />
         <Field label="Do you have an email list? How many subscribers, and how often do you email?" name="emailList" hint="optional" />
         <Field label="Do you run paid ads? Monthly spend and results?" name="paidAds" hint="optional" />
@@ -298,9 +285,8 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="On average, how long does a client stay with you?" name="avgClientLength" rows={1} />
         <Field label="What percentage of clients renew, rebook or buy again?" name="renewalRate" rows={1} />
         <Field label="Why do clients usually leave?" name="churnReasons" rows={2} />
-        <Field label="How do you collect feedback and testimonials?" name="feedbackProcess" />
+        <Field label="How do you collect feedback and testimonials, and where do you keep them?" name="feedbackProcess" />
         <Field label="What do clients love most about working with you?" name="clientLove" rows={2} required />
-        <Field label="What do clients complain about, or what do you get the same questions about?" name="clientComplaints" rows={2} />
         <Field label="Do you have an offer for clients who finish?" name="exitOffer" hint="optional" placeholder="Next program, maintenance, upsell…" />
       </Section>
         </>
@@ -314,8 +300,6 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         <Field label="Do you have SOPs or written processes? Where are they kept?" name="sopsStatus" />
         <Field label="List the software and tools you use, and what for." name="toolsAndSoftware" rows={4} placeholder="CRM, booking, email, payments, project management, accounting, AI tools…" />
         <Field label="Which tools do you pay for but barely use?" name="unusedTools" hint="optional" />
-        <Field label="Which tasks are you doing manually that you suspect could be automated?" name="automationOpportunities" rows={2} hint="optional" />
-        <Field label="How do you and your team communicate and track work?" name="teamCommunication" />
       </Section>
         </>
       )}
@@ -348,16 +332,8 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
         />
         <Field label="When I disagree with you, how do you want me to say it?" name="disagreementStyle" rows={2} required />
         <Field label="What does a stressful week look like for you, and what helps you get back on track?" name="stressResponse" rows={2} />
-        <Field label="Who else do you go to for advice?" name="advisors" placeholder="Partner, accountant, mentor, other coaches…" hint="optional" />
-        <Field label="Does anyone else have a say in big decisions?" name="otherDecisionMakers" hint="optional" />
         <Field label="What are your non-negotiables?" name="nonNegotiables" rows={2} placeholder="Values, family time, hours you'll work, things you'll never do in your business" required />
         <Field label="How much are you willing to reinvest in the business right now?" name="reinvestmentCapacity" rows={1} placeholder="Tools, hires, ads" />
-        <RadioField
-          label="How do you like to celebrate wins?"
-          name="celebrationStyle"
-          options={["Public acknowledgment", "Private, just between us", "Big gestures", "Small consistent recognition"]}
-        />
-        <Field label="If you go quiet on me, what should I do?" name="goingQuietProtocol" rows={1} placeholder="Chase you, check in gently, give you a week…" />
       </Section>
       <Section title="Working together">
         <Field label="What's the first thing you want to tackle together?" name="firstPriority" rows={2} required />
