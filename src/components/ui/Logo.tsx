@@ -5,7 +5,7 @@ export function Logo({ size = "md", white = false }: { size?: "sm" | "md" | "lg"
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="280 380 440 240"
+      viewBox="293 389 414 220"
       width={w}
       fill="none"
       className={white ? "text-white" : "text-[#1A1714]"}

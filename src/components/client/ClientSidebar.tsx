@@ -143,9 +143,9 @@ export function ClientSidebar({
   return (
     <aside className="fixed top-0 left-0 h-screen w-60 bg-white border-r border-[#EDEBE6] flex flex-col z-10">
       {/* Logo */}
-      <div className="px-5 py-6 border-b border-[#EDEBE6]">
+      <div className="px-6 pt-7 pb-6 border-b border-[#EDEBE6]">
         <Logo size="sm" />
-        <p className="mt-1 text-[9px] tracking-[0.18em] text-[#b0a89e] uppercase truncate">{name}</p>
+        <p className="mt-3 text-[10px] tracking-[0.22em] text-[#8C735A] uppercase truncate leading-none">{name}</p>
       </div>
 
       {/* Nav */}
