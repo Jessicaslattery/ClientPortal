@@ -113,7 +113,6 @@ export default async function HealthPage() {
     .slice(0, 3) as { score: number; text: string }[];
 
   const goalsMoving = goals.filter((g) => g.progressPercent > 0).length;
-  const firstName = (profile?.founderName ?? "").split(" ")[0] || "there";
 
   const stats = [
     { label: "Weeks checked in a row", value: streak },
@@ -126,12 +125,10 @@ export default async function HealthPage() {
     <div className="space-y-10 pb-16">
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">Business Health</h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">Your own numbers, your own trends. Nothing to measure up to but your past self.</p>
       </div>
 
       {/* Highlights */}
       <div className="rounded-2xl border border-[#EDEBE6] bg-white p-6">
-        <p className="text-[10px] tracking-[0.15em] uppercase text-[#7a7268] mb-3">What&apos;s going well, {firstName}</p>
         {highlights.length > 0 ? (
           <ul className="space-y-2">
             {highlights.map((h, i) => (
