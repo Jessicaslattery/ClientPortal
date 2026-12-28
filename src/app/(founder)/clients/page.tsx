@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import Link from "next/link";
 import { ClientBoard } from "@/components/founder/ClientBoard";
+import { MondayImportButton } from "@/components/founder/MondayImportButton";
 
 export default async function ClientsListPage() {
   const session = await requireAuth(["founder", "staff"]);
@@ -52,6 +53,8 @@ export default async function ClientsListPage() {
           Add client
         </Link>
       </div>
+
+      {!isStaff && <MondayImportButton />}
 
       <ClientBoard clients={myClients} />
 

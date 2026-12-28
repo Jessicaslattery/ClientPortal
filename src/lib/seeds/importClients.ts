@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import crypto from "crypto";
-import { hashPassword } from "@/lib/auth";
+import bcrypt from "bcryptjs";
 import { stepCountFor } from "@/lib/onboarding";
 import { DEFAULT_PACKAGES, type PackageDef } from "@/lib/packages";
 import { CONSULTING_FEATURE_KEYS } from "@/lib/features";
@@ -18,9 +18,10 @@ const CLIENTS: Seed[] = [
   { name: "Hanga Csenge", business: "Girl Got Results", email: "girlgotresults@gmail.com", pkg: "Consulting + Socials", start: "2026-07-20", weekly: 294 },
 ];
 
-export async function importClients() {
-  const KEY = "seed:clients-import-1";
-  if (await prisma.appContent.findUnique({ where: { key: KEY } })) return;
+// Safe to run again: a client whose email already exists is skipped.
+export async function importClients(): Promise<{ created: string[]; skipped: string[] }> {
+  const created: string[] = [];
+  const skipped: string[] = [];
 
   // Make sure the three standard packages exist (adds any that are missing, never changes existing ones).
   const row = await prisma.appContent.findUnique({ where: { key: "packages" } });
@@ -38,7 +39,7 @@ export async function importClients() {
 
   for (const c of CLIENTS) {
     const exists = await prisma.user.findUnique({ where: { email: c.email } });
-    if (exists) continue;
+    if (exists) { skipped.push(c.name); continue; }
     const def = list.find((p) => p.name === c.pkg);
     const type = def?.type ?? "consulting";
     const hiddenTabs = type === "sms" ? CONSULTING_FEATURE_KEYS : def?.socials ? [] : ["social-strategy"];
@@ -48,7 +49,7 @@ export async function importClients() {
       data: {
         email: c.email,
         name: c.name,
-        password: await hashPassword(crypto.randomBytes(32).toString("hex")),
+        password: await bcrypt.hash(crypto.randomBytes(32).toString("hex"), 12),
         role: "client",
         clientProfile: {
           create: {
@@ -74,6 +75,7 @@ export async function importClients() {
     await prisma.onboardingStep.createMany({
       data: Array.from({ length: stepCountFor(type) }, (_, i) => ({ clientProfileId: id, step: i + 1, status: "pending" })),
     });
+    created.push(c.name);
   }
-  await prisma.appContent.create({ data: { key: KEY, value: "done" } });
+  return { created, skipped };
 }

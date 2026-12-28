@@ -80,14 +80,6 @@ export async function register() {
     );
     await run(`CREATE UNIQUE INDEX IF NOT EXISTS "YearRoadmap_clientProfileId_key" ON "YearRoadmap"("clientProfileId")`);
     await run(`ALTER TABLE "ClientRoadmap" ADD COLUMN IF NOT EXISTS "monthsJson" TEXT NOT NULL DEFAULT '[]'`);
-    try {
-      const { importClients } = await import("@/lib/seeds/importClients");
-      await importClients();
-    } catch (e) { console.error("Client import failed:", e); }
-    try {
-      const { importEmilyJanuary } = await import("@/lib/seeds/importEmilyJan");
-      await importEmilyJanuary();
-    } catch (e) { console.error("Emily January import failed:", e); }
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
