@@ -14,7 +14,6 @@ export default async function NotificationsPage() {
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-[300] tracking-tight text-[#1A1917]">Notifications</h1>
-          <p className="mt-1 text-sm text-[#7a7268]">What your clients have done: questionnaires, Instagram, calls booked. Mark as read to remove one.</p>
         </div>
         {items.length > 0 && (
           <form action={markAllNotificationsReadAction}>
