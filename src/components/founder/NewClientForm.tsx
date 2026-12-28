@@ -16,7 +16,7 @@ export function NewClientForm({ packages }: { packages: PackageDef[] }) {
     const pkg = packages.find((p) => p.name === name);
     const type = pkg?.type ?? "consulting";
     if (type === "sms") setEnabled(ALL_FEATURE_KEYS.filter((k) => !CONSULTING_FEATURE_KEYS.includes(k)));
-    else if (pkg?.socials === false) setEnabled(ALL_FEATURE_KEYS.filter((k) => k !== "social-strategy"));
+    else if (pkg?.socials !== true) setEnabled(ALL_FEATURE_KEYS.filter((k) => k !== "social-strategy"));
     else setEnabled(ALL_FEATURE_KEYS);
   }
   const toggle = (key: string) =>

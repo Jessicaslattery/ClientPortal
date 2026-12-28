@@ -124,7 +124,7 @@ export default async function EditClientPage({
               defaultValue={client.package}
               className="w-full appearance-none rounded-2xl bg-[#FFFFFF] border border-[#EDEBE6] text-[#1A1917] px-4 py-3 text-sm focus:outline-none focus:border-[#C8B89A] transition-colors cursor-pointer"
             >
-              <option value="consulting">Full portal: consulting plus all socials (weekly calls)</option>
+              <option value="consulting">Full portal: business consulting (weekly calls). Socials features are optional</option>
               <option value="sms">Socials-only portal (1 call a month)</option>
             </select>
             <p className="text-[10px] text-[#b0a89e] mt-1.5">Decides which portal the client sees and which list they appear in on the Deliverables Tracker.</p>

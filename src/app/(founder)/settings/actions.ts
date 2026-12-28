@@ -85,7 +85,7 @@ export async function savePackagesAction(list: { name: string; type: string; soc
     if (!name) continue;
     if (seen.has(name.toLowerCase())) return { error: `"${name}" is listed twice.` };
     seen.add(name.toLowerCase());
-    clean.push(p.type === "sms" ? { name, type: "sms" } : { name, type: "consulting", socials: p.socials !== false });
+    clean.push(p.type === "sms" ? { name, type: "sms" } : { name, type: "consulting", socials: p.socials === true });
   }
   if (clean.length === 0) return { error: "Keep at least one package." };
   const value = JSON.stringify(clean);
