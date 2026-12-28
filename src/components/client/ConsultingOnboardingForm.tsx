@@ -1,5 +1,7 @@
 "use client";
 
+import { FormDraft } from "@/components/client/FormDraft";
+
 import { t } from "@/lib/labels";
 
 import { createContext, useActionState, useContext } from "react";
@@ -104,6 +106,7 @@ export function ConsultingOnboardingForm({ part, answers = {}, isLast = false }:
   return (
     <AnswersContext.Provider value={answers}>
     <form action={action} className="space-y-6">
+      <FormDraft name={`consulting-onboarding-${part}`} />
       <input type="hidden" name="part" value={part} />
       {part === "about" && (
         <>

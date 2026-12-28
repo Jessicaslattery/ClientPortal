@@ -1,5 +1,7 @@
 "use client";
 
+import { FormDraft } from "@/components/client/FormDraft";
+
 import { t } from "@/lib/labels";
 
 import { useState, useActionState } from "react";
@@ -72,6 +74,7 @@ export function CheckInForm({ clientProfileId, currentMonth, currentWeek }: Prop
 
   return (
     <form action={formAction} className="space-y-4">
+      <FormDraft name="checkin" />
       <input type="hidden" name="energyScore" value={energy} />
 
       {/* Section 1 · Progress */}

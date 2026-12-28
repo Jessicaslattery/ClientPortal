@@ -1,5 +1,7 @@
 "use client";
 
+import { FormDraft } from "@/components/client/FormDraft";
+
 import { t } from "@/lib/labels";
 
 import { useActionState } from "react";
@@ -99,6 +101,7 @@ export function SocialOnboardingForm() {
 
   return (
     <form action={action} className="space-y-6">
+      <FormDraft name="social-onboarding" />
 
       {/* Q1: Contact Details */}
       <Section title="Contact details" description="This is your admin profile. It feeds the client dashboard and call scheduling.">

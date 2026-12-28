@@ -4,6 +4,7 @@ import { getWeekStart } from "@/lib/healthScore";
 import Link from "next/link";
 import { NotifyButton } from "./NotifyButton";
 import { CheckInRespond } from "./CheckInRespond";
+import { labelCheckInAnswers } from "@/lib/checkinLabels";
 
 function initials(name: string) {
   return name
@@ -62,6 +63,15 @@ export default async function CheckInsDashboardPage() {
     },
     orderBy: { founderName: "asc" },
   });
+  const qrs = await prisma.questionnaireResponse.findMany({
+    where: { type: { in: ["consulting_check_in", "social_check_in"] }, clientProfileId: { in: clients.map((c) => c.id) } },
+    orderBy: { createdAt: "desc" },
+    select: { clientProfileId: true, type: true, answersJson: true },
+  }).catch(() => []);
+  const answersFor = (id: string) => {
+    const q = qrs.find((r) => r.clientProfileId === id);
+    return q ? labelCheckInAnswers(q.type, q.answersJson as string) : [];
+  };
   const noteRows = await prisma.clientNote.findMany({ orderBy: { createdAt: "desc" }, take: 500 });
   const notesFor = (id: string) => noteRows.filter((n) => n.clientProfileId === id).slice(0, 10).map((n) => ({ id: n.id, body: n.body, createdAt: n.createdAt.toISOString() }));
 
@@ -165,13 +175,14 @@ export default async function CheckInsDashboardPage() {
                       href={`/clients/${c.id}`}
                       className="px-3 py-1.5 rounded-xl bg-[#1A1917] text-white text-[10px] tracking-[0.08em] hover:bg-[#2C2520] transition-colors"
                     >
-                      View
+                      Open profile
                     </Link>
                   </div>
                   <div className="w-full">
                     <CheckInRespond
                       clientId={c.id}
                       notes={notesFor(c.id)}
+                      answers={answersFor(c.id)}
                       checkIn={{
                         id: ci.id,
                         completed: ci.completed,

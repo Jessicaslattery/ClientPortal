@@ -1,5 +1,7 @@
 "use client";
 
+import { FormDraft } from "@/components/client/FormDraft";
+
 import { t } from "@/lib/labels";
 
 import { useState, useActionState } from "react";
@@ -70,6 +72,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
 
   return (
     <form action={formAction} className="space-y-8">
+      <FormDraft name="consulting-checkin" />
       <input type="hidden" name="energyScore" value={energy} />
 
       {/* Section 1 · Revenue and sales */}
@@ -137,6 +140,7 @@ export function ConsultingCheckInForm({ clientProfileId }: Props) {
           </div>
           <input
             type="range"
+            name="energySlider"
             min={1}
             max={10}
             value={energy}
