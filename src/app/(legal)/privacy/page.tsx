@@ -38,6 +38,9 @@ export default async function PrivacyPolicyPage() {
       <h3>1.3 Call Recordings</h3>
       <p>With your consent under our Terms and Conditions, calls may be recorded and transcribed for internal review, support and team training, including through our note-taking tools.</p>
 
+      <h3>1.4 Instagram Data</h3>
+      <p>If you choose to connect your Instagram account through the client portal, you authorise us, through Instagram's official login, to access your account username, account ID, follower count, post details (such as captions, links and thumbnails) and performance insights (such as reach, likes, comments, shares, saves and views). We use this only to show you your own analytics and to prepare reports and strategy for your business. We do not post to your account, message anyone on your behalf, access your private messages or see your password, and we do not sell this data or use it for advertising. Our access is limited to what you approve. You can disconnect at any time from the portal or in your Instagram settings under Apps and websites, and you can ask us to delete your Instagram data by contacting us using the details in Section 11.</p>
+
       <h2>2. How We Use Your Information</h2>
       <ul>
         <li>To deliver the services you have engaged us for, including strategy calls, roadmaps, audits, social media plans, analytics reports and captions</li>
