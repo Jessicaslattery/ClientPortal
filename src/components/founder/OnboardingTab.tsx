@@ -171,8 +171,10 @@ function StepRow({ clientId, stepNum, stepData, label }: {
 }
 
 export function OnboardingTab({ clientId, steps, intake, firstCallNotes, welcomeVideoUrl, kickoffCallUrl, packageType, socialMediaIntake, stepLabels, intakeToken }: Props) {
-  const total = stepLabels?.length ?? 8;
-  const stepNums = Array.from({ length: total }, (_, i) => i + 1);
+  // The Instagram step is hidden for now (see SHOW_IG_STEP in lib/gettingStarted.ts)
+  const igStepNum = packageType === "sms" || packageType === "social" ? 5 : 4;
+  const stepNums = Array.from({ length: stepLabels?.length ?? 8 }, (_, i) => i + 1).filter((n) => n !== igStepNum);
+  const total = stepNums.length;
   const completedCount = stepNums.filter(n => steps.find(s => s.step === n)?.status === "complete").length;
 
   return (

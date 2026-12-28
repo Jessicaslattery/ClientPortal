@@ -2,6 +2,9 @@ import { prisma } from "@/lib/db";
 import { getOnboardingLinks } from "@/lib/content";
 import { syncOnboardingSteps, isSocialPkg, stepNumber } from "@/lib/onboarding";
 import { ONBOARDING_PARTS } from "@/lib/onboardingParts";
+// Set to true to show "Connect your Instagram" on the client checklist again (needs the Meta app approved first).
+export const SHOW_IG_STEP = false;
+
 import type { StartStep } from "@/components/client/GettingStarted";
 
 // Builds the client's "Getting started" checklist for either package.
@@ -26,7 +29,7 @@ export async function getStartSteps(clientProfileId: string): Promise<StartStep[
       video, walk,
       { step: 3, title: "Social media questionnaire", desc: "Tell Jess about your business and your social presence. About 25 minutes, you can save and come back.", done: done(3), cta: "Start", href: "/social/onboarding", kind: "link" },
       { step: 4, title: "Social goal setting questionnaire", desc: "What you want social media to do for your business.", done: done(4), cta: "Start", href: "/social/questionnaire/social_goal_setting", kind: "link" },
-      ig, call,
+      ...(SHOW_IG_STEP ? [ig] : []), call,
     ];
   }
 
@@ -36,6 +39,6 @@ export async function getStartSteps(clientProfileId: string): Promise<StartStep[
   return [
     video, walk,
     { step: 3, title: "Onboarding questionnaire", desc: "Short sections, do one at a time. Save and come back whenever.", done: done(3), cta: "Open", href: "/onboarding", kind: "link", subs },
-    ig, call,
+    ...(SHOW_IG_STEP ? [ig] : []), call,
   ];
 }
