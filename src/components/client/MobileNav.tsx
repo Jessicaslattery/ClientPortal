@@ -158,7 +158,7 @@ export function MobileNav({
             <div className="flex items-center justify-between px-6 py-6 border-b border-[#EDEBE6]">
               <div>
                 <Logo size="sm" />
-                <p className="mt-1 text-[10px] tracking-[0.1em] text-[#b0a89e] uppercase">{name}</p>
+                <p className="mt-3 text-[10px] tracking-[0.22em] text-[#8C735A] uppercase leading-none">{name}</p>
               </div>
               <button
                 onClick={() => setMenuOpen(false)}
