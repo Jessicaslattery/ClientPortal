@@ -41,6 +41,7 @@ export default async function MessagesPage() {
           attachmentUrl: m.attachmentUrl,
           attachmentName: m.attachmentName,
           reactions: (m.reactions ?? {}) as Record<string, string[]>,
+          editedAt: m.editedAt,
         }))}
         clientProfileId={session.clientProfileId}
       />

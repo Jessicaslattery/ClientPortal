@@ -219,6 +219,7 @@ model Message {
   attachmentName String?
   read           Boolean @default(false)
   reactions      Json    @default("{}")
+  editedAt       DateTime?
 
   createdAt DateTime @default(now())
 
