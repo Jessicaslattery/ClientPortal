@@ -32,3 +32,14 @@ export async function sendMessage(content: string, clientProfileId: string, atta
   // No revalidatePath here: the sender's screen already shows the message, and the other
   // person's page is always fetched fresh. Revalidating made the sender's page reload.
 }
+
+// Marks the founder's messages as read and refreshes the unread badge in the menu.
+export async function markMessagesReadAction() {
+  const session = await requireAuth("client");
+  if (!session.clientProfileId) return;
+  await prisma.message.updateMany({
+    where: { clientProfileId: session.clientProfileId, senderRole: "founder", read: false },
+    data: { read: true },
+  });
+  revalidatePath("/", "layout");
+}
