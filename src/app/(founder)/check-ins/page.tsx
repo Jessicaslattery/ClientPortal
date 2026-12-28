@@ -4,6 +4,7 @@ import { getWeekStart } from "@/lib/healthScore";
 import Link from "next/link";
 import { NotifyButton } from "./NotifyButton";
 import { CheckInRespond } from "./CheckInRespond";
+import { CompleteTick } from "./CompleteTick";
 import { labelCheckInAnswers } from "@/lib/checkinLabels";
 
 function initials(name: string) {
@@ -56,6 +57,7 @@ export default async function CheckInsDashboardPage() {
           energyScore: true,
           callNotes: true,
           createdAt: true,
+          reviewedAt: true,
           weekNumber: true,
           monthNumber: true,
         },
@@ -75,10 +77,12 @@ export default async function CheckInsDashboardPage() {
   const noteRows = await prisma.clientNote.findMany({ orderBy: { createdAt: "desc" }, take: 500 });
   const notesFor = (id: string) => noteRows.filter((n) => n.clientProfileId === id).slice(0, 10).map((n) => ({ id: n.id, body: n.body, createdAt: n.createdAt.toISOString() }));
 
-  const submitted = clients.filter((c) => {
+  const thisWeek = clients.filter((c) => {
     const last = c.checkIns[0];
     return last && new Date(last.createdAt) >= weekStart;
   });
+  const submitted = thisWeek.filter((c) => !c.checkIns[0]?.reviewedAt);
+  const completedList = thisWeek.filter((c) => !!c.checkIns[0]?.reviewedAt);
 
   const notYet = clients.filter((c) => {
     const last = c.checkIns[0];
@@ -100,40 +104,7 @@ export default async function CheckInsDashboardPage() {
     { label: "Total clients", value: clients.length, sub: "Active", color: "text-[#1A1917]" },
   ];
 
-  return (
-    <div className="max-w-4xl space-y-10">
-      {/* Header */}
-      <div className="flex items-end justify-between border-b border-[#EDEBE6] pb-6">
-        <div>
-          <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-1">{dateLabel} · THIS WEEK</p>
-          <h1 className="text-5xl font-[300] text-[#1A1917]">Check-ins</h1>
-        </div>
-      </div>
-
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {statCards.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-[#EDEBE6] bg-white p-5">
-            <p className="text-[10px] tracking-[0.12em] uppercase text-[#b0a89e] mb-1">{s.label}</p>
-            <p className={`text-5xl font-[300] my-2 ${s.color}`}>{s.value}</p>
-            <p className="text-xs text-[#7a7268]">{s.sub}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Submitted this week */}
-      <div className="rounded-2xl border border-[#EDEBE6] overflow-hidden">
-        <div className="flex items-center gap-2 px-6 py-4 border-b border-[#EDEBE6] bg-[#FAFAF8]">
-          <span className="w-2 h-2 rounded-full bg-[#2D6A4F]" />
-          <h2 className="text-sm font-[500] text-[#1A1917]">Submitted</h2>
-          <span className="text-sm text-[#b0a89e]">{submitted.length}</span>
-        </div>
-
-        {submitted.length === 0 ? (
-          <p className="px-6 py-8 text-sm text-[#b0a89e]">No check-ins submitted this week yet.</p>
-        ) : (
-          <div className="divide-y divide-[#EDEBE6]">
-            {submitted.map((c) => {
+  const renderRow = (c: (typeof clients)[number], reviewed: boolean) => {
               const ci = c.checkIns[0]!;
               return (
                 <div key={c.id} className="flex flex-wrap items-center gap-4 px-6 py-4 hover:bg-[#FDFCF9] transition-colors">
@@ -171,6 +142,7 @@ export default async function CheckInsDashboardPage() {
                   {/* Right side */}
                   <div className="flex items-center gap-3 flex-shrink-0">
                     <span className="text-[10px] text-[#b0a89e]">{timeAgo(ci.createdAt)}</span>
+                    <CompleteTick id={ci.id} reviewed={reviewed} />
                     <Link
                       href={`/clients/${c.id}`}
                       className="px-3 py-1.5 rounded-xl bg-[#1A1917] text-white text-[10px] tracking-[0.08em] hover:bg-[#2C2520] transition-colors"
@@ -198,8 +170,57 @@ export default async function CheckInsDashboardPage() {
                   </div>
                 </div>
               );
-            })}
+  };
+
+  return (
+    <div className="max-w-4xl space-y-10">
+      {/* Header */}
+      <div className="flex items-end justify-between border-b border-[#EDEBE6] pb-6">
+        <div>
+          <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-1">{dateLabel} · THIS WEEK</p>
+          <h1 className="text-5xl font-[300] text-[#1A1917]">Check-ins</h1>
+        </div>
+      </div>
+
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {statCards.map((s) => (
+          <div key={s.label} className="rounded-2xl border border-[#EDEBE6] bg-white p-5">
+            <p className="text-[10px] tracking-[0.12em] uppercase text-[#b0a89e] mb-1">{s.label}</p>
+            <p className={`text-5xl font-[300] my-2 ${s.color}`}>{s.value}</p>
+            <p className="text-xs text-[#7a7268]">{s.sub}</p>
           </div>
+        ))}
+      </div>
+
+      {/* Submitted this week */}
+      <div className="rounded-2xl border border-[#EDEBE6] overflow-hidden">
+        <div className="flex items-center gap-2 px-6 py-4 border-b border-[#EDEBE6] bg-[#FAFAF8]">
+          <span className="w-2 h-2 rounded-full bg-[#2D6A4F]" />
+          <h2 className="text-sm font-[500] text-[#1A1917]">Submitted</h2>
+          <span className="text-sm text-[#b0a89e]">{submitted.length}</span>
+        </div>
+
+        {submitted.length === 0 ? (
+          <p className="px-6 py-8 text-sm text-[#b0a89e]">No check-ins submitted this week yet.</p>
+        ) : (
+          <div className="divide-y divide-[#EDEBE6]">
+            {submitted.map((c) => renderRow(c, false))}
+          </div>
+        )}
+      </div>
+
+      {/* Completed */}
+      <div className="rounded-2xl border border-[#EDEBE6] overflow-hidden">
+        <div className="flex items-center gap-2 px-6 py-4 border-b border-[#EDEBE6] bg-[#FAFAF8]">
+          <span className="w-2 h-2 rounded-full bg-[#1A1917]" />
+          <h2 className="text-sm font-[500] text-[#1A1917]">Completed</h2>
+          <span className="text-sm text-[#b0a89e]">{completedList.length}</span>
+        </div>
+        {completedList.length === 0 ? (
+          <p className="px-6 py-8 text-sm text-[#b0a89e]">Tick a check-in as complete once you have responded and it will move here.</p>
+        ) : (
+          <div className="divide-y divide-[#EDEBE6]">{completedList.map((c) => renderRow(c, true))}</div>
         )}
       </div>
 

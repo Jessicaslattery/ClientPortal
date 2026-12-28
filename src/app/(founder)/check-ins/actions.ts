@@ -40,3 +40,9 @@ export async function deleteClientNoteAction(id: string): Promise<void> {
   revalidatePath("/check-ins");
   if (n) revalidatePath(`/clients/${n.clientProfileId}`);
 }
+
+export async function setCheckInReviewedAction(id: string, reviewed: boolean): Promise<void> {
+  await requireAuth("founder");
+  await prisma.checkIn.update({ where: { id }, data: { reviewedAt: reviewed ? new Date() : null } });
+  revalidatePath("/check-ins");
+}

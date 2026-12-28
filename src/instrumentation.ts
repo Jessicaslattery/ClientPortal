@@ -60,6 +60,7 @@ export async function register() {
       `CREATE TABLE IF NOT EXISTS "AnnouncementDismissal" ("id" TEXT NOT NULL, "announcementId" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "AnnouncementDismissal_pkey" PRIMARY KEY ("id"))`
     );
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "AnnouncementDismissal_announcementId_clientProfileId_key" ON "AnnouncementDismissal"("announcementId", "clientProfileId")`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "CheckIn" ADD COLUMN IF NOT EXISTS "reviewedAt" TIMESTAMP(3)`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
