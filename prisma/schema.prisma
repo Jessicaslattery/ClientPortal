@@ -791,7 +791,8 @@ model ClientRoadmap {
   phase1Focus     String?       // Theme for month 1
   phase2Focus     String?       // Theme for month 2
   phase3Focus     String?       // Theme for month 3
-  weeksJson       String        @default("[]") // JSON: [{week,focus,priority,milestone}]
+  weeksJson       String        @default("[]") // JSON: [{week,acquireFocus,retainFocus,scaleFocus,priority,milestone}] up to 48 weeks
+  monthsJson      String        @default("[]") // JSON: 12 monthly goals
   status          String        @default("active") // draft | active
 
   createdAt       DateTime      @default(now())
