@@ -478,11 +478,6 @@ export function ContentTrackerBoard({ socialRows, consultingRows, month, prevMon
         </div>
       </div>
 
-      {/* Carry-forward banner, show when new month has no data but previous month does */}
-      {hasPrevData && !hasAnyData && (
-        <CarryForwardBanner month={month} prevMonth={prevMonth} />
-      )}
-
       {/* Legend */}
       <div className="flex items-center gap-4 text-[10px] text-[#b0a89e]">
         <span className="flex items-center gap-1.5">
