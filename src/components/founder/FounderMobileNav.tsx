@@ -36,7 +36,6 @@ const NAV_SECTIONS = [
     section: "Business",
     items: [
       { label: "90 Day Roadmap", href: "/roadmaps", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 7h11M8 3.5l4.5 3.5L8 10.5" /></svg> },
-      { label: "Business Health", href: "/business-health", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 7h2.5l1.5-3 2 6 1.5-4.5L10 7h2.5" /></svg> },
     ],
   },
   {
