@@ -8,7 +8,6 @@ export const dynamic = "force-dynamic";
 export default async function NotificationsPage() {
   await requireAuth(["founder", "staff"]);
   const items = await prisma.notification.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
-  const unread = items.filter((n) => !n.readAt).length;
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
@@ -17,7 +16,7 @@ export default async function NotificationsPage() {
           <h1 className="text-3xl font-[300] tracking-tight text-[#1A1917]">Notifications</h1>
           <p className="mt-1 text-sm text-[#7a7268]">What your clients have done: questionnaires, Instagram, calls booked. Mark as read to remove one.</p>
         </div>
-        {unread > 0 && (
+        {items.length > 0 && (
           <form action={markAllNotificationsReadAction}>
             <button className="px-3 py-1.5 rounded-xl border border-[#EDEBE6] text-xs text-[#1A1917] hover:border-[#C8B89A]">Mark all as read</button>
           </form>
@@ -37,11 +36,9 @@ export default async function NotificationsPage() {
             </div>
             <div className="flex flex-col items-end gap-2 shrink-0">
               {n.link && <Link href={n.link} className="text-xs text-[#1A1917] underline">Open</Link>}
-              {!n.readAt && (
-                <form action={markNotificationReadAction.bind(null, n.id)}>
-                  <button className="px-3 py-1.5 rounded-xl bg-[#1A1917] text-[#FAFAF8] text-[11px] tracking-[0.04em] hover:bg-[#2C2520]">✓ Mark as read</button>
-                </form>
-              )}
+              <form action={markNotificationReadAction.bind(null, n.id)}>
+                <button className="px-3 py-1.5 rounded-xl bg-[#1A1917] text-[#FAFAF8] text-[11px] tracking-[0.04em] hover:bg-[#2C2520]">✓ Mark as read</button>
+              </form>
             </div>
           </div>
         ))}
