@@ -79,7 +79,7 @@ export default async function SettingsPage() {
       <section className="space-y-3">
         <h2 className="text-lg text-[#1A1917]">Packages</h2>
         <p className="text-xs text-[#7a7268]">
-          The package names you can pick when creating or editing a client. Renaming one here does not change clients who already have it. Choose what each package gives the client: the full portal (consulting plus every socials feature) or the socials-only portal.
+          The package names you can pick when creating or editing a client. Renaming one here does not change clients who already have it. Choose what each package gives the client: the full portal or the socials-only portal. For a full portal, tick "Includes socials" for a Consulting + Socials package, or leave it unticked for consulting only, which starts a new client with the Social Strategy section switched off. You can still switch sections on and off for each client.
         </p>
         <PackagesEditor initial={packages} />
       </section>

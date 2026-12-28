@@ -33,6 +33,12 @@ export function PackagesEditor({ initial }: { initial: PackageDef[] }) {
               <option key={t} value={t}>{PACKAGE_TYPE_LABEL[t]}</option>
             ))}
           </select>
+          {p.type === "consulting" && (
+            <label className="flex items-center gap-2 text-xs text-[#7a7268] whitespace-nowrap">
+              <input type="checkbox" checked={p.socials !== false} onChange={(e) => set(i, { socials: e.target.checked })} className="accent-[#8C735A]" />
+              Includes socials
+            </label>
+          )}
           <button
             type="button"
             onClick={() => { setMsg(""); setList((l) => l.filter((_, j) => j !== i)); }}
