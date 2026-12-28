@@ -101,6 +101,17 @@ export async function afterOnboardingQuestionnaire(clientProfileId: string, whic
   });
 }
 
+export async function notifyWin(clientProfileId: string, title: string, fromCheckIn = false) {
+  const c = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { founderName: true } }).catch(() => null);
+  await notifyFounder({
+    kind: "win",
+    title: `${(c?.founderName ?? "A client").split(" (")[0]} ${fromCheckIn ? "shared a win in their check-in" : "logged a win"}`,
+    body: title.slice(0, 200),
+    link: `/clients/${clientProfileId}`,
+    clientProfileId,
+  });
+}
+
 export async function notifyIgConnected(smsProfileClientId: string | null | undefined, username?: string) {
   if (!smsProfileClientId) return;
   const who = await nameOf(smsProfileClientId);

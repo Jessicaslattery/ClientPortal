@@ -3,6 +3,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { computePercent } from "@/lib/goalProgress";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const optStr = (f: FormData, k: string) => str(f, k) || null;
@@ -34,8 +35,20 @@ export async function saveGoal(clientId: string, goalId: string | null, f: FormD
     targetNote: optStr(f, "targetNote"),
     progressPercent: pct(f, "progressPercent"),
     status: str(f, "status") || "active",
+    unit: optStr(f, "unit"),
+    startValue: optFloat(f, "startValue"),
+    currentValue: optFloat(f, "currentValue"),
+    targetValue: optFloat(f, "targetValue"),
   };
   if (!data.title) return;
+  if (data.targetValue !== null) {
+    data.startValue = data.startValue ?? 0;
+    data.currentValue = data.currentValue ?? data.startValue;
+    data.progressPercent = computePercent(data.startValue, data.currentValue, data.targetValue) ?? data.progressPercent;
+  } else {
+    data.startValue = null;
+    data.currentValue = null;
+  }
   if (goalId) {
     const goal = await prisma.goal.findFirst({ where: { id: goalId, clientProfileId: clientId } });
     if (!goal) return;

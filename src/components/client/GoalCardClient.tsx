@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fmtValue } from "@/lib/goalProgress";
 import { GoalUpdateForm, GoalEditForm, GoalDeleteButton } from "./GoalUpdateForm";
 
 type Goal = {
@@ -10,6 +11,10 @@ type Goal = {
   baselineNote: string | null;
   targetNote: string | null;
   progressPercent: number;
+  unit: string | null;
+  startValue: number | null;
+  currentValue: number | null;
+  targetValue: number | null;
   status: string;
   progressNotes: { id: string; note: string; progress: number; createdAt: string }[];
 };
@@ -54,6 +59,19 @@ export function GoalCardClientWrapper({ goal }: { goal: Goal }) {
             />
           </div>
 
+          {goal.targetValue !== null && (
+            <div className="flex items-end justify-between mb-4 -mt-1">
+              <div>
+                <p className="text-[9px] tracking-[0.1em] uppercase text-[#b0a89e] mb-0.5">Where you are now</p>
+                <p className="text-lg font-[300] text-[#1A1917]">{fmtValue(goal.currentValue ?? goal.startValue, goal.unit)}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-[9px] tracking-[0.1em] uppercase text-[#b0a89e] mb-0.5">Target</p>
+                <p className="text-lg font-[300] text-[#1A1917]">{fmtValue(goal.targetValue, goal.unit)}</p>
+              </div>
+            </div>
+          )}
+
           {/* Before / after markers */}
           {(goal.baselineNote || goal.targetNote) && (
             <div className="flex items-start justify-between mb-4">
@@ -96,7 +114,7 @@ export function GoalCardClientWrapper({ goal }: { goal: Goal }) {
           )}
 
           <div className="flex items-center justify-between mt-2">
-            <GoalUpdateForm goalId={goal.id} currentProgress={goal.progressPercent} />
+            <GoalUpdateForm goalId={goal.id} currentProgress={goal.progressPercent} tracked={goal.targetValue !== null} unit={goal.unit} currentValue={goal.currentValue ?? goal.startValue} />
             <GoalDeleteButton goalId={goal.id} />
           </div>
         </>

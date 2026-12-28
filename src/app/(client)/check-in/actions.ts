@@ -5,16 +5,14 @@ import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { getWeekStart } from "@/lib/healthScore";
 import { revalidatePath } from "next/cache";
+import { currentWeekStart } from "@/lib/week";
+import { notifyWin } from "@/lib/onboarding";
 import { redirect } from "next/navigation";
 
 type State = { error: string };
 
 function getCurrentWeekStart() {
-  const now = new Date();
-  const weekStart = new Date(now);
-  weekStart.setDate(now.getDate() - now.getDay() + 1);
-  weekStart.setHours(0, 0, 0, 0);
-  return weekStart;
+  return currentWeekStart();
 }
 
 
@@ -22,6 +20,7 @@ async function winFromCheckIn(clientProfileId: string, text: string) {
   const t = text.trim();
   if (!t) return;
   await prisma.clientWin.create({ data: { clientProfileId, title: t.slice(0, 200), description: t.length > 200 ? t : null, category: "check-in" } }).catch(() => {});
+  await notifyWin(clientProfileId, t, true);
 }
 
 export async function submitSocialCheckIn(

@@ -62,6 +62,7 @@ export async function createClientTask(
   const title = (formData.get("title") as string)?.trim();
   const description = (formData.get("description") as string)?.trim() || null;
   const dueDateRaw = (formData.get("dueDate") as string)?.trim();
+  const folder = ((formData.get("folder") as string)?.trim() || "General").slice(0, 40);
 
   if (!title) return { error: "Task title is required." };
 
@@ -74,7 +75,7 @@ export async function createClientTask(
       owner: "Client",
       source: "manual",
       priority: "medium",
-      category: "General",
+      category: folder,
       dueDate: dueDateRaw ? new Date(dueDateRaw) : null,
     },
   });

@@ -32,14 +32,23 @@ function Row({ summary, children }: { summary: React.ReactNode; children: React.
   );
 }
 
-function GoalFields({ g }: { g?: { title: string; description: string | null; baselineNote: string | null; targetNote: string | null; progressPercent: number; status: string } }) {
+function GoalFields({ g }: { g?: { title: string; description: string | null; baselineNote: string | null; targetNote: string | null; progressPercent: number; status: string; unit?: string | null; startValue?: number | null; currentValue?: number | null; targetValue?: number | null } }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="sm:col-span-2"><label className={label}>Title</label><input name="title" required defaultValue={g?.title} className={input} /></div>
       <div className="sm:col-span-2"><label className={label}>Description</label><textarea name="description" defaultValue={g?.description ?? ""} rows={2} className={input} /></div>
       <div><label className={label}>Starting point</label><input name="baselineNote" defaultValue={g?.baselineNote ?? ""} className={input} /></div>
       <div><label className={label}>Target</label><input name="targetNote" defaultValue={g?.targetNote ?? ""} className={input} /></div>
-      <div><label className={label}>Progress %</label><input name="progressPercent" type="number" min={0} max={100} defaultValue={g?.progressPercent ?? 0} className={input} /></div>
+      <div className="sm:col-span-2 rounded-xl border border-[#E5DFD3] p-3 space-y-3">
+        <p className="text-[10px] tracking-[0.1em] uppercase text-[#8A8578]">Track with a number (optional). The percentage is worked out for you.</p>
+        <div className="grid gap-3 sm:grid-cols-4">
+          <div><label className={label}>Unit</label><input name="unit" defaultValue={g?.unit ?? ""} placeholder="$, clients, leads" className={input} /></div>
+          <div><label className={label}>Starting number</label><input name="startValue" type="number" step="any" defaultValue={g?.startValue ?? ""} className={input} /></div>
+          <div><label className={label}>Where they are now</label><input name="currentValue" type="number" step="any" defaultValue={g?.currentValue ?? ""} className={input} /></div>
+          <div><label className={label}>Target number</label><input name="targetValue" type="number" step="any" defaultValue={g?.targetValue ?? ""} className={input} /></div>
+        </div>
+      </div>
+      <div><label className={label}>Progress % (used when there is no target number)</label><input name="progressPercent" type="number" min={0} max={100} defaultValue={g?.progressPercent ?? 0} className={input} /></div>
       <div>
         <label className={label}>Status</label>
         <select name="status" defaultValue={g?.status ?? "active"} className={input}>

@@ -61,6 +61,9 @@ export async function register() {
     );
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "AnnouncementDismissal_announcementId_clientProfileId_key" ON "AnnouncementDismissal"("announcementId", "clientProfileId")`);
     await prisma.$executeRawUnsafe(`ALTER TABLE "CheckIn" ADD COLUMN IF NOT EXISTS "reviewedAt" TIMESTAMP(3)`);
+    for (const [c, t] of [["unit", "TEXT"], ["startValue", "DOUBLE PRECISION"], ["currentValue", "DOUBLE PRECISION"], ["targetValue", "DOUBLE PRECISION"]]) {
+      await prisma.$executeRawUnsafe(`ALTER TABLE "Goal" ADD COLUMN IF NOT EXISTS "${c}" ${t}`);
+    }
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }

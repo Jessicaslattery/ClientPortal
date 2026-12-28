@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { computePercent, numOrNull } from "@/lib/goalProgress";
 
 export async function addGoalProgressNoteAction(
   _prev: { error?: string; success?: boolean },
@@ -23,12 +24,18 @@ export async function addGoalProgressNoteAction(
   if (!goal) return { error: "Goal not found." };
   if (!note) return { error: "Please add a note." };
 
-  const progress = progressRaw !== "" && progressRaw !== undefined
+  const nowValue = numOrNull(formData.get("currentValue"));
+  const tracked = goal.targetValue !== null;
+  let progress = progressRaw !== "" && progressRaw !== undefined
     ? Math.min(100, Math.max(0, parseInt(progressRaw)))
     : goal.progressPercent;
+  if (tracked && nowValue !== null) progress = computePercent(goal.startValue, nowValue, goal.targetValue) ?? progress;
 
   await prisma.goalProgressNote.create({ data: { goalId, note, progress } });
-  await prisma.goal.update({ where: { id: goalId }, data: { progressPercent: progress } });
+  await prisma.goal.update({
+    where: { id: goalId },
+    data: { progressPercent: progress, ...(tracked && nowValue !== null ? { currentValue: nowValue } : {}) },
+  });
 
   revalidatePath("/goals");
   return { success: true };
@@ -48,13 +55,22 @@ export async function addGoalAction(
 
   if (!title) return { error: "Goal title is required." };
 
+  const unit = (formData.get("unit") as string)?.trim() || null;
+  const startValue = numOrNull(formData.get("startValue"));
+  const currentValue = numOrNull(formData.get("currentValue")) ?? startValue;
+  const targetValue = numOrNull(formData.get("targetValue"));
+
   await prisma.goal.create({
     data: {
       clientProfileId: session.clientProfileId,
       title,
       description,
       targetNote,
-      progressPercent: 0,
+      unit,
+      startValue: targetValue !== null ? (startValue ?? 0) : null,
+      currentValue: targetValue !== null ? (currentValue ?? 0) : null,
+      targetValue,
+      progressPercent: targetValue !== null ? (computePercent(startValue ?? 0, currentValue ?? 0, targetValue) ?? 0) : 0,
       status: "active",
     },
   });
@@ -83,13 +99,24 @@ export async function editGoalAction(
   if (!goal) return { error: "Goal not found." };
   if (!title) return { error: "Title is required." };
 
-  const progressPercent = progressRaw !== ""
+  const targetValue = numOrNull(formData.get("targetValue"));
+  const unit = (formData.get("unit") as string)?.trim() || null;
+  const startValue = numOrNull(formData.get("startValue"));
+  const currentValue = numOrNull(formData.get("currentValue"));
+
+  let progressPercent = progressRaw !== "" && progressRaw !== null
     ? Math.min(100, Math.max(0, parseInt(progressRaw) || 0))
     : goal.progressPercent;
+  if (targetValue !== null) progressPercent = computePercent(startValue ?? 0, currentValue ?? startValue ?? 0, targetValue) ?? progressPercent;
 
   await prisma.goal.update({
     where: { id: goalId },
-    data: { title, description, targetNote, progressPercent },
+    data: {
+      title, description, targetNote, progressPercent, unit,
+      startValue: targetValue !== null ? (startValue ?? 0) : null,
+      currentValue: targetValue !== null ? (currentValue ?? startValue ?? 0) : null,
+      targetValue,
+    },
   });
 
   revalidatePath("/goals");
