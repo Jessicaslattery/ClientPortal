@@ -5,38 +5,42 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.DATABASE_URL) return;
   try {
     const { prisma } = await import("@/lib/db");
-    await prisma.$executeRawUnsafe(`ALTER TABLE "Call" ADD COLUMN IF NOT EXISTS "meetUrl" TEXT`);
+    // Each statement runs on its own, so one failure never stops the others.
+    const run = async (sql: string) => {
+      try { await prisma.$executeRawUnsafe(sql); } catch (e) { console.error("Schema statement failed:", sql.slice(0, 80), e); }
+    };
+    await run(`ALTER TABLE "Call" ADD COLUMN IF NOT EXISTS "meetUrl" TEXT`);
     for (const n of [1, 2, 3, 4]) {
-      await prisma.$executeRawUnsafe(
+      await run(
         `ALTER TABLE "SocialPlanTracker" ADD COLUMN IF NOT EXISTS "weeklyCall${n}Status" TEXT NOT NULL DEFAULT 'not_started'`
       );
     }
-    await prisma.$executeRawUnsafe(`ALTER TABLE "BusinessContextIntake" ADD COLUMN IF NOT EXISTS "extraAnswers" JSONB NOT NULL DEFAULT '[]'`);
-    await prisma.$executeRawUnsafe(
+    await run(`ALTER TABLE "BusinessContextIntake" ADD COLUMN IF NOT EXISTS "extraAnswers" JSONB NOT NULL DEFAULT '[]'`);
+    await run(
       `CREATE TABLE IF NOT EXISTS "AppContent" ("key" TEXT NOT NULL, "value" TEXT NOT NULL, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "AppContent_pkey" PRIMARY KEY ("key"))`
     );
-    await prisma.$executeRawUnsafe(
+    await run(
       `CREATE TABLE IF NOT EXISTS "Notification" ("id" TEXT NOT NULL, "kind" TEXT NOT NULL, "title" TEXT NOT NULL, "body" TEXT, "link" TEXT, "clientProfileId" TEXT, "readAt" TIMESTAMP(3), "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "Notification_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "Notification_readAt_createdAt_idx" ON "Notification"("readAt", "createdAt")`);
-    await prisma.$executeRawUnsafe(
+    await run(`CREATE INDEX IF NOT EXISTS "Notification_readAt_createdAt_idx" ON "Notification"("readAt", "createdAt")`);
+    await run(
       `CREATE TABLE IF NOT EXISTS "DeviceToken" ("id" TEXT NOT NULL, "userId" TEXT NOT NULL, "token" TEXT NOT NULL, "platform" TEXT NOT NULL DEFAULT 'ios', "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "DeviceToken_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "DeviceToken_token_key" ON "DeviceToken"("token")`);
-    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "DeviceToken_userId_idx" ON "DeviceToken"("userId")`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callWeekday" INTEGER`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callTime" TEXT`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callCadence" TEXT`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callMeetUrl" TEXT`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callBookingUrl" TEXT`);
-    await prisma.$executeRawUnsafe(
+    await run(`CREATE UNIQUE INDEX IF NOT EXISTS "DeviceToken_token_key" ON "DeviceToken"("token")`);
+    await run(`CREATE INDEX IF NOT EXISTS "DeviceToken_userId_idx" ON "DeviceToken"("userId")`);
+    await run(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callWeekday" INTEGER`);
+    await run(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callTime" TEXT`);
+    await run(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callCadence" TEXT`);
+    await run(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callMeetUrl" TEXT`);
+    await run(`ALTER TABLE "ClientProfile" ADD COLUMN IF NOT EXISTS "callBookingUrl" TEXT`);
+    await run(
       `CREATE TABLE IF NOT EXISTS "ActivityLog" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "kind" TEXT NOT NULL DEFAULT 'action', "summary" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ActivityLog_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ActivityLog_clientProfileId_createdAt_idx" ON "ActivityLog"("clientProfileId", "createdAt")`);
-    await prisma.$executeRawUnsafe(
+    await run(`CREATE INDEX IF NOT EXISTS "ActivityLog_clientProfileId_createdAt_idx" ON "ActivityLog"("clientProfileId", "createdAt")`);
+    await run(
       `CREATE TABLE IF NOT EXISTS "ClientNote" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "checkInId" TEXT, "body" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "ClientNote_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
+    await run(`CREATE INDEX IF NOT EXISTS "ClientNote_clientProfileId_createdAt_idx" ON "ClientNote"("clientProfileId", "createdAt")`);
     // One-time: put Jess's setup to-dos on her My Tasks list (marker stops them coming back if she deletes them)
     const seeded = await prisma.appContent.findUnique({ where: { key: "seed:setup-todos-1" } });
     if (!seeded) {
@@ -56,19 +60,19 @@ export async function register() {
       }
       await prisma.appContent.create({ data: { key: "seed:setup-todos-1", value: "done" } });
     }
-    await prisma.$executeRawUnsafe(
+    await run(
       `CREATE TABLE IF NOT EXISTS "AnnouncementDismissal" ("id" TEXT NOT NULL, "announcementId" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "AnnouncementDismissal_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "AnnouncementDismissal_announcementId_clientProfileId_key" ON "AnnouncementDismissal"("announcementId", "clientProfileId")`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "CheckIn" ADD COLUMN IF NOT EXISTS "reviewedAt" TIMESTAMP(3)`);
+    await run(`CREATE UNIQUE INDEX IF NOT EXISTS "AnnouncementDismissal_announcementId_clientProfileId_key" ON "AnnouncementDismissal"("announcementId", "clientProfileId")`);
+    await run(`ALTER TABLE "CheckIn" ADD COLUMN IF NOT EXISTS "reviewedAt" TIMESTAMP(3)`);
     for (const [c, t] of [["unit", "TEXT"], ["startValue", "DOUBLE PRECISION"], ["currentValue", "DOUBLE PRECISION"], ["targetValue", "DOUBLE PRECISION"]]) {
-      await prisma.$executeRawUnsafe(`ALTER TABLE "Goal" ADD COLUMN IF NOT EXISTS "${c}" ${t}`);
+      await run(`ALTER TABLE "Goal" ADD COLUMN IF NOT EXISTS "${c}" ${t}`);
     }
-    await prisma.$executeRawUnsafe(
+    await run(
       `CREATE TABLE IF NOT EXISTS "YearRoadmap" ("id" TEXT NOT NULL, "clientProfileId" TEXT NOT NULL, "year" INTEGER NOT NULL, "published" BOOLEAN NOT NULL DEFAULT false, "quartersJson" TEXT NOT NULL DEFAULT '[]', "updatedAt" TIMESTAMP(3) NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "YearRoadmap_pkey" PRIMARY KEY ("id"))`
     );
-    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "YearRoadmap_clientProfileId_key" ON "YearRoadmap"("clientProfileId")`);
-    await prisma.$executeRawUnsafe(`ALTER TABLE "ClientRoadmap" ADD COLUMN IF NOT EXISTS "monthsJson" TEXT NOT NULL DEFAULT '[]'`);
+    await run(`CREATE UNIQUE INDEX IF NOT EXISTS "YearRoadmap_clientProfileId_key" ON "YearRoadmap"("clientProfileId")`);
+    await run(`ALTER TABLE "ClientRoadmap" ADD COLUMN IF NOT EXISTS "monthsJson" TEXT NOT NULL DEFAULT '[]'`);
   } catch (err) {
     console.error("Schema self-check failed:", err);
   }
