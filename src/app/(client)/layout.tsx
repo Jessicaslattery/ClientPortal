@@ -50,7 +50,7 @@ export default async function ClientLayout({
 
       {/* Mobile nav */}
       <div className="md:hidden">
-        <MobileNav name={name} unreadMessages={unreadCount} hiddenTabs={hiddenTabs} />
+        <MobileNav name={name} unreadMessages={unreadCount} hiddenTabs={hiddenTabs} pkg={pkg} />
       </div>
 
       <main className="flex-1 min-w-0 md:ml-60">

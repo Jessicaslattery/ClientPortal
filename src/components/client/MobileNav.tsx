@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { portalHref, hasSmsPage } from "@/lib/portalLinks";
 import { clientLogoutAction } from "@/app/(client)/actions";
 
 const PRIMARY_NAV = [
@@ -66,22 +67,32 @@ export function MobileNav({
   name,
   unreadMessages,
   hiddenTabs = [],
+  pkg = "consulting",
 }: {
   name: string;
   unreadMessages: number;
   hiddenTabs?: string[];
+  pkg?: "sms" | "consulting";
 }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const sms = pkg === "sms";
   const visiblePrimaryNav = PRIMARY_NAV.filter(
-    (item) => !hiddenTabs.includes(item.href.replace("/", ""))
-  );
-  const visibleAllNav = ALL_NAV.filter(
-    (item) =>
-      !hiddenTabs.includes(item.href.split("#")[0].replace("/", "")) &&
-      !(item.feature && hiddenTabs.includes(item.feature))
-  );
+    (item) => !hiddenTabs.includes(item.href.replace("/", "")) && (!sms || hasSmsPage(item.href))
+  ).map((item) => ({ ...item, to: portalHref(item.href, pkg) }));
+  const visibleAllNav = [
+    ...ALL_NAV,
+    ...(sms ? [{ label: "Brand Profile", href: "/social/profile" }] : []),
+  ]
+    .filter(
+      (item) =>
+        !hiddenTabs.includes(item.href.split("#")[0].replace("/", "")) &&
+        !(("feature" in item) && item.feature && hiddenTabs.includes(item.feature as string)) &&
+        (!sms || hasSmsPage(item.href) || item.href === "/social/profile") &&
+        (sms || item.href !== "/social/profile")
+    )
+    .map((item) => ({ ...item, to: portalHref(item.href, pkg) }));
 
   return (
     <>
@@ -105,11 +116,11 @@ export function MobileNav({
       {/* Bottom tab bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#EDEBE6] flex items-center justify-around px-2 z-30 pt-2 mobile-bottom-nav">
         {visiblePrimaryNav.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          const active = pathname === item.to || pathname.startsWith(item.to + "/");
           return (
             <Link
               key={item.href}
-              href={item.href}
+              href={item.to}
               className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-2xl transition-colors relative ${
                 active ? "text-[#8C735A]" : "text-[#b0a89e]"
               }`}
@@ -161,11 +172,11 @@ export function MobileNav({
 
             <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
               {visibleAllNav.map((item) => {
-                const active = pathname === item.href;
+                const active = pathname === item.to;
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={item.to}
                     onClick={() => setMenuOpen(false)}
                     className={`block px-4 py-3 text-sm rounded-2xl transition-colors ${
                       active

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
+import { portalHref, hasSmsPage } from "@/lib/portalLinks";
 import { clientLogoutAction } from "@/app/(client)/actions";
 
 type NavItem = {
@@ -11,6 +12,7 @@ type NavItem = {
   icon: React.ReactNode;
   hasBadge?: boolean;
   consultingOnly?: boolean;
+  smsOnly?: boolean;
   feature?: string;
 };
 
@@ -102,6 +104,18 @@ const NAV_SECTIONS: NavSection[] = [
         feature: "social-strategy",
       },
       {
+        label: "Goals",
+        href: "/goals",
+        smsOnly: true,
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="7" r="5.5" /><circle cx="7" cy="7" r="2.5" /></svg>,
+      },
+      {
+        label: "Brand Profile",
+        href: "/social/profile",
+        smsOnly: true,
+        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="7" cy="5" r="2.5" /><path d="M2 12.5c.5-2.5 2.5-4 5-4s4.5 1.5 5 4" /></svg>,
+      },
+      {
         label: "Connect Instagram",
         href: "/ig-connect",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 1v12M1 7h12" /></svg>,
@@ -141,6 +155,8 @@ export function ClientSidebar({
           const visibleItems = section.items.filter((item) => {
             if (isHidden(item)) return false;
             if (item.consultingOnly && pkg !== "consulting") return false;
+            if (item.smsOnly && pkg !== "sms") return false;
+            if (pkg === "sms" && !hasSmsPage(item.href) && !item.smsOnly) return false;
             return true;
           });
           if (visibleItems.length === 0) return null;
@@ -151,11 +167,12 @@ export function ClientSidebar({
               </p>
               <div className="space-y-0.5">
                 {visibleItems.map((item) => {
-                  const active = !item.href.includes("#") && (pathname === item.href || pathname.startsWith(item.href + "/"));
+                  const to = portalHref(item.href, pkg);
+                  const active = !to.includes("#") && (pathname === to || pathname.startsWith(to + "/"));
                   return (
                     <Link
                       key={item.href}
-                      href={item.href}
+                      href={to}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all ${
                         active
                           ? "bg-[#1A1917] text-white"
