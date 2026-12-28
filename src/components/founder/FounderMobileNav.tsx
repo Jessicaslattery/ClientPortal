@@ -50,7 +50,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-export function FounderMobileNav({ role = "founder", unread = 0 }: { role?: "founder" | "staff"; unread?: number }) {
+export function FounderMobileNav({ role = "founder", unread = 0, messagesUnread = 0 }: { role?: "founder" | "staff"; unread?: number; messagesUnread?: number }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -137,7 +137,10 @@ export function FounderMobileNav({ role = "founder", unread = 0 }: { role?: "fou
                     >
                       <span className={active ? "opacity-80" : "opacity-60"}>{item.icon}</span>
                       {item.label}
-                      {item.href === "/notifications" && unread > 0 && (
+                      {item.href === "/inbox" && messagesUnread > 0 && (
+                      <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{messagesUnread}</span>
+                    )}
+                    {item.href === "/notifications" && unread > 0 && (
                         <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-[#9B2335] text-white">{unread}</span>
                       )}
                     </Link>
