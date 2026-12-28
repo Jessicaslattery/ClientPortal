@@ -16,6 +16,10 @@ const ALLOWED = new Set([
   "onboarding:steps:social",
   "onboarding:welcomeVideoUrl",
   "onboarding:walkthroughUrl",
+  "onboarding:welcomeVideoUrl:consulting",
+  "onboarding:welcomeVideoUrl:social",
+  "onboarding:walkthroughUrl:consulting",
+  "onboarding:walkthroughUrl:social",
   "onboarding:bookingUrl",
 ]);
 

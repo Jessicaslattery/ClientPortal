@@ -10,7 +10,7 @@ export async function getStartSteps(clientProfileId: string): Promise<StartStep[
   const [profile, stepRows, links, saved] = await Promise.all([
     prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { package: true, welcomeVideoUrl: true } }),
     prisma.onboardingStep.findMany({ where: { clientProfileId } }),
-    getOnboardingLinks(),
+    prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { package: true } }).then((p) => getOnboardingLinks(p?.package)),
     prisma.questionnaireResponse.findMany({ where: { clientProfileId, type: { startsWith: "consulting_onboarding" } }, select: { type: true } }),
   ]);
   if (!profile) return [];
