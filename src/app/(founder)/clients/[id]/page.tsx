@@ -17,6 +17,7 @@ import { DeleteClientButton, CancelClientButton } from "@/components/founder/Del
 import { ClientDataTab } from "@/components/founder/ClientDataTab";
 import { getStepLabels } from "@/lib/content";
 import { syncOnboardingSteps } from "@/lib/onboarding";
+import { clientHasSocials } from "@/lib/content";
 import { makeIntakeToken } from "@/lib/intakeToken";
 import { ClientCredentials } from "@/components/founder/ClientCredentials";
 
@@ -480,13 +481,15 @@ export default async function ClientProfilePage({
     </div>
   );
 
+  const hasSocials = await clientHasSocials(client.id);
   const deliverablesContent = (
     <div className="space-y-4">
       <p className="text-xs text-[#7a7268]">Deliverable checklist for this client. Use this to track what has been completed each cycle.</p>
       {(() => {
         const pkg = client.package ?? "consulting";
         const isConsulting = pkg !== "sms";
-        const isSocial = true; // All clients get social deliverables
+        // Consulting is the business side, socials is the social side. Both packages together get both lists.
+        const isSocial = pkg === "sms" || hasSocials;
 
         const deliverables = [
           { label: "Social Plan", cycle: "Monthly", show: isSocial },
@@ -495,9 +498,9 @@ export default async function ClientProfilePage({
           { label: "Strategy Call", cycle: "Monthly", show: isSocial },
           { label: "Weekly Calls", cycle: "Weekly", show: isConsulting },
           { label: "Health Check", cycle: "Weekly", show: isConsulting },
-          { label: "Account Audit", cycle: "Quarterly", show: true },
-          { label: "Competitor Audit", cycle: "Quarterly", show: true },
-          { label: "90 Day Roadmap", cycle: "Quarterly", show: isConsulting },
+          { label: "Account Audit", cycle: "Quarterly", show: isSocial },
+          { label: "Competitor Audit", cycle: "Quarterly", show: isSocial },
+          { label: "Roadmap", cycle: "Quarterly", show: isConsulting },
         ].filter(d => d.show);
 
         const cycleColor: Record<string, string> = {

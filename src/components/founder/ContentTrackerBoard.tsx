@@ -101,17 +101,12 @@ const SOCIAL_DELIVERABLES: Deliverable[] = [
 ];
 
 const CONSULTING_DELIVERABLES: Deliverable[] = [
-  { field: "planStatus",            label: "Social Plan",          dueKind: "monthly" },
-  { field: "storiesStatus",         label: "Story Outlines",       dueKind: "monthly" },
-  { field: "analyticsStatus",       label: "Analytics Report",     dueKind: "monthly" },
   { field: "weeklyCall1Status",     label: "Call 1",               sub: "Week 1",    dueKind: "tuesday-1" },
   { field: "weeklyCall2Status",     label: "Call 2",               sub: "Week 2",    dueKind: "tuesday-2" },
   { field: "weeklyCall3Status",     label: "Call 3",               sub: "Week 3",    dueKind: "tuesday-3" },
   { field: "weeklyCall4Status",     label: "Call 4",               sub: "Week 4",    dueKind: "tuesday-4" },
   { field: "healthCheckStatus",     label: "Health Check",         sub: "Weekly",    dueKind: "weekly-monday" },
-  { field: "accountAuditStatus",    label: "Account Audit",        sub: "Quarterly", dueKind: "quarterly" },
-  { field: "competitorAuditStatus", label: "Competitor Audit",     sub: "Quarterly", dueKind: "quarterly" },
-  { field: "roadmap90Status",       label: "90 Day Roadmap",       sub: "Quarterly", dueKind: "quarterly" },
+  { field: "roadmap90Status",       label: "Roadmap",              sub: "Quarterly", dueKind: "quarterly" },
 ];
 
 // ─── Status ───────────────────────────────────────────────────────────────────
