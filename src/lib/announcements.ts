@@ -5,8 +5,14 @@ export async function getClientAnnouncements(clientProfileId: string, pkg: strin
   const social = pkg === "sms" || pkg === "social";
   const audiences = ["all", social ? "social" : "consulting", pkg ?? "consulting", currentMonth === 1 ? "onboarding" : "active"];
   const dismissed = await prisma.announcementDismissal.findMany({ where: { clientProfileId }, select: { announcementId: true } }).catch(() => []);
+  // Only announcements made after this client joined, never older ones
+  const joined = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { createdAt: true } }).catch(() => null);
   const rows = await prisma.announcement.findMany({
-    where: { audience: { in: audiences }, id: { notIn: dismissed.map((d) => d.announcementId) } },
+    where: {
+      audience: { in: audiences },
+      id: { notIn: dismissed.map((d) => d.announcementId) },
+      ...(joined ? { publishedAt: { gte: joined.createdAt } } : {}),
+    },
     orderBy: { publishedAt: "desc" },
     take: 5,
   });
