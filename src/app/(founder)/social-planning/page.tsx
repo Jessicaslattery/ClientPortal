@@ -2,15 +2,23 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getPackages } from "@/lib/content";
 
 export default async function SocialPlanningPage() {
   await requireAuth("founder");
 
-  const clients = await prisma.clientProfile.findMany({
-    where: { package: { in: ["sms", "consulting"] } },
-    select: { id: true, founderName: true, businessName: true },
+  const packageDefs = await getPackages();
+  const all = await prisma.clientProfile.findMany({
+    where: { package: { in: ["sms", "consulting"] }, isActive: true },
+    select: { id: true, founderName: true, businessName: true, package: true, tier: true, hiddenTabs: true },
     orderBy: { createdAt: "desc" },
   });
+  // Only clients who actually have socials: socials-only, or a full-portal package that includes socials with Social Strategy switched on
+  const clients = all.filter(
+    (c) =>
+      c.package === "sms" ||
+      (packageDefs.find((p) => p.name === c.tier)?.socials === true && !c.hiddenTabs.includes("social-strategy"))
+  );
 
   // Single client: go straight to their calendar
   if (clients.length === 1) {
