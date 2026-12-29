@@ -5,7 +5,7 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.DATABASE_URL) return;
   // Never hold the server back while this runs: pages must load straight away. It runs in the background,
   // and only when the database layout changed since the last time it ran.
-  void syncSchemaOnce();
+  await syncSchemaOnce();
 }
 
 const SYNC_VERSION = "v3";
@@ -20,6 +20,12 @@ async function syncSchemaOnce() {
       const done = await prisma.appContent.findUnique({ where: { key: "schema-sync-version" } });
       if (done?.value === hash) return;
     } catch { /* table may not exist yet: run the sync */ }
+    // Only one server runs the repair at a time; the others skip it and carry on serving pages.
+    try {
+      const running = await prisma.appContent.findUnique({ where: { key: "schema-sync-running" } });
+      if (running && Date.now() - running.updatedAt.getTime() < 5 * 60_000) return;
+      await prisma.appContent.upsert({ where: { key: "schema-sync-running" }, create: { key: "schema-sync-running", value: "1" }, update: { value: "1" } });
+    } catch { /* carry on */ }
     await syncSchema();
     try {
       await prisma.appContent.upsert({ where: { key: "schema-sync-version" }, create: { key: "schema-sync-version", value: hash }, update: { value: hash } });

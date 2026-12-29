@@ -11,8 +11,9 @@ function createPrismaClient() {
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false },
     // Each Vercel server keeps only a few connections, so many clients at once never exhaust the database.
-    max: 10,
+    max: 5,
     idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 15_000,
   });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return new PrismaClient({ adapter } as any);
