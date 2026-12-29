@@ -3,7 +3,6 @@
 import { Fragment, useState, useActionState, useTransition } from "react";
 import {
   updatePostStatus,
-  updatePostOutcome,
   updatePostDetails,
   logPostMetrics,
   addClientPost,
@@ -21,8 +20,6 @@ import {
   FUNNEL_STAGES,
   FUNNEL_LABELS,
   FUNNEL_COLORS,
-  OUTCOMES,
-  OUTCOME_LABELS,
   STATUS_LABELS,
   STATUS_BG,
   STATUS_TEXT,
@@ -118,34 +115,6 @@ function StatusButtons({ post, onChange }: { post: Post; onChange?: (status: str
           Complete
         </button>
       )}
-    </div>
-  );
-}
-
-// ── Outcome picker: client chooses what this piece is built to drive ─────────
-
-function OutcomePicker({ post }: { post: Post }) {
-  const [pending, startTransition] = useTransition();
-  const [optimistic, setOptimistic] = useState<string | null>(null);
-  const value = optimistic ?? post.desiredOutcome ?? "";
-
-  function handleChange(next: string) {
-    setOptimistic(next);
-    startTransition(async () => { await updatePostOutcome(post.id, next); });
-  }
-
-  return (
-    <div>
-      <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Outcome they want</p>
-      <select
-        value={value}
-        disabled={pending}
-        onChange={(e) => handleChange(e.target.value)}
-        className="w-full rounded-xl border border-[#EDEBE6] px-3 py-2 text-sm text-[#1A1917] bg-white focus:outline-none focus:border-[#C8B89A] disabled:opacity-50"
-      >
-        <option value="">Not set yet</option>
-        {OUTCOMES.map((o) => <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>)}
-      </select>
     </div>
   );
 }
@@ -329,13 +298,6 @@ function AddPostForm({ defaultDate, onClose }: { defaultDate: string; onClose: (
       <div>
         <label className={labelClass}>Details / plan structure</label>
         <textarea name="planDetails" rows={6} placeholder="How this piece plays out: structure, talking points, shots…" className={`${inputClass} resize-none`} />
-      </div>
-      <div>
-        <label className={labelClass}>Outcome they want</label>
-        <select name="desiredOutcome" defaultValue="" className={inputClass}>
-          <option value="">Not set yet</option>
-          {OUTCOMES.map((o) => <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>)}
-        </select>
       </div>
       <div className="flex items-center gap-3 pt-1">
         <button type="submit" className="px-5 py-2.5 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase hover:bg-[#2C2520] transition-colors">
@@ -540,13 +502,6 @@ function PostContent({ post }: { post: Post }) {
                 <label className={labelClass}>Details / plan structure</label>
                 <textarea name="planDetails" rows={5} defaultValue={post.planDetails ?? ""} placeholder="Structure, talking points, shots…" className={`${inputClass} resize-none`} />
               </div>
-              <div>
-                <label className={labelClass}>Outcome they want</label>
-                <select name="desiredOutcome" defaultValue={post.desiredOutcome ?? ""} className={inputClass}>
-                  <option value="">Not set yet</option>
-                  {OUTCOMES.map((o) => <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>)}
-                </select>
-              </div>
             </>
           )}
           <div className="flex items-center gap-3">
@@ -602,7 +557,6 @@ function PostContent({ post }: { post: Post }) {
                   <p className="text-sm text-[#1A1917] whitespace-pre-wrap leading-relaxed">{post.planDetails}</p>
                 </div>
               )}
-              <OutcomePicker post={post} />
             </>
           )}
           <MetricsPanel post={post} />

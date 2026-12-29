@@ -19,8 +19,6 @@ import {
   POST_TYPE_LABELS,
   FUNNEL_STAGES,
   FUNNEL_LABELS,
-  OUTCOMES,
-  OUTCOME_LABELS,
   STATUSES,
   STATUS_LABELS,
   STATUS_BG,
@@ -247,12 +245,6 @@ function PostRow({
                     </div>
                   )}
                   <Field label="Details / plan structure" value={post.planDetails} multiline />
-                  <div>
-                    <p className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-0.5">Outcome they want</p>
-                    <p className="text-sm text-[#1A1917]">
-                      {post.desiredOutcome ? OUTCOME_LABELS[post.desiredOutcome] : <span className="text-[#b0a89e] italic">Not set yet: client chooses</span>}
-                    </p>
-                  </div>
                 </>
               )}
 
@@ -334,14 +326,6 @@ function PostRow({
                     <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Inspiration link</label>
                     <input name="inspirationLink" defaultValue={post.inspirationLink ?? ""}
                       className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
-                  </div>
-                  <div>
-                    <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Outcome they want</label>
-                    <select name="desiredOutcome" defaultValue={post.desiredOutcome ?? ""}
-                      className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]">
-                      <option value="">Not set yet: client chooses</option>
-                      {OUTCOMES.map((o) => <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>)}
-                    </select>
                   </div>
                 </>
               )}
@@ -455,13 +439,6 @@ function AddForm({
           <div>
             <label className={labelClass}>Details / plan structure</label>
             <textarea name="planDetails" rows={4} placeholder="Structure, talking points, shots…" className={`${inputClass} resize-none`} />
-          </div>
-          <div>
-            <label className={labelClass}>Outcome they want</label>
-            <select name="desiredOutcome" defaultValue="" className={inputClass}>
-              <option value="">Not set yet: client chooses</option>
-              {OUTCOMES.map((o) => <option key={o} value={o}>{OUTCOME_LABELS[o]}</option>)}
-            </select>
           </div>
           {addPostState.error && <p className="text-xs text-[#9B2335]">{addPostState.error}</p>}
           <button type="submit" disabled={addPostPending}
