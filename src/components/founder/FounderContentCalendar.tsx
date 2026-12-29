@@ -17,8 +17,6 @@ import {
   POST_TYPE_LABELS,
   FUNNEL_STAGES,
   FUNNEL_LABELS,
-  HOOK_TYPES,
-  HOOK_TYPE_LABELS,
   OUTCOMES,
   OUTCOME_LABELS,
   STATUSES,
@@ -229,7 +227,7 @@ function PostRow({
               ) : (
                 <>
                   <Field label="Topic" value={post.topic} />
-                  <Field label={`Hook · ${HOOK_TYPE_LABELS[post.hookType] ?? post.hookType}`} value={post.hook} />
+                  <Field label="Hook" value={post.hook} />
                   {post.inspirationLink && (
                     <div>
                       <p className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-0.5">Inspo</p>
@@ -291,13 +289,6 @@ function PostRow({
                       <select name="funnel" defaultValue={post.funnel}
                         className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]">
                         {FUNNEL_STAGES.map((f) => <option key={f} value={f}>{FUNNEL_LABELS[f]}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Hook type</label>
-                      <select name="hookType" defaultValue={post.hookType}
-                        className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]">
-                        {HOOK_TYPES.map((h) => <option key={h} value={h}>{HOOK_TYPE_LABELS[h]}</option>)}
                       </select>
                     </div>
                   </div>
@@ -423,12 +414,6 @@ function AddForm({
             <div>
               <label className={labelClass}>Topic</label>
               <input name="topic" required placeholder="What's this piece about?" className={inputClass} />
-            </div>
-            <div>
-              <label className={labelClass}>Hook type</label>
-              <select name="hookType" className={inputClass}>
-                {HOOK_TYPES.map((h) => <option key={h} value={h}>{HOOK_TYPE_LABELS[h]}</option>)}
-              </select>
             </div>
           </div>
           <div>

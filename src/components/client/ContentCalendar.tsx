@@ -20,8 +20,6 @@ import {
   FUNNEL_STAGES,
   FUNNEL_LABELS,
   FUNNEL_COLORS,
-  HOOK_TYPES,
-  HOOK_TYPE_LABELS,
   OUTCOMES,
   OUTCOME_LABELS,
   STATUS_LABELS,
@@ -326,12 +324,6 @@ function AddPostForm({ defaultDate, onClose }: { defaultDate: string; onClose: (
           <label className={labelClass}>Hook</label>
           <input type="text" name="hook" placeholder="The opening line or idea that grabs attention" className={inputClass} />
         </div>
-        <div>
-          <label className={labelClass}>Type</label>
-          <select name="hookType" defaultValue="visual" className={inputClass}>
-            {HOOK_TYPES.map((h) => <option key={h} value={h}>{HOOK_TYPE_LABELS[h]}</option>)}
-          </select>
-        </div>
       </div>
       <div>
         <label className={labelClass}>Details / plan structure</label>
@@ -527,12 +519,6 @@ function PostContent({ post }: { post: Post }) {
                   <label className={labelClass}>Hook</label>
                   <input name="hook" type="text" defaultValue={post.hook} className={inputClass} />
                 </div>
-                <div>
-                  <label className={labelClass}>Type</label>
-                  <select name="hookType" defaultValue={post.hookType} className={inputClass}>
-                    {HOOK_TYPES.map((h) => <option key={h} value={h}>{HOOK_TYPE_LABELS[h]}</option>)}
-                  </select>
-                </div>
               </div>
               <div>
                 <label className={labelClass}>Inspo (link)</label>
@@ -578,7 +564,7 @@ function PostContent({ post }: { post: Post }) {
               )}
               {post.hook && (
                 <div>
-                  <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Hook · {HOOK_TYPE_LABELS[post.hookType]}</p>
+                  <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Hook</p>
                   <p className="text-sm font-medium text-[#1A1917]">{post.hook}</p>
                 </div>
               )}
