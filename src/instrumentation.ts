@@ -3,6 +3,33 @@
 // never take pages down.
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.DATABASE_URL) return;
+  // Never hold the server back while this runs: pages must load straight away. It runs in the background,
+  // and only when the database layout changed since the last time it ran.
+  void syncSchemaOnce();
+}
+
+const SYNC_VERSION = "v3";
+
+async function syncSchemaOnce() {
+  try {
+    const crypto = await import("crypto");
+    const { prisma } = await import("@/lib/db");
+    const { SCHEMA_SYNC_STATEMENTS } = await import("@/lib/schemaSync.generated");
+    const hash = crypto.createHash("sha256").update(SYNC_VERSION + SCHEMA_SYNC_STATEMENTS.join("\n")).digest("hex").slice(0, 16);
+    try {
+      const done = await prisma.appContent.findUnique({ where: { key: "schema-sync-version" } });
+      if (done?.value === hash) return;
+    } catch { /* table may not exist yet: run the sync */ }
+    await syncSchema();
+    try {
+      await prisma.appContent.upsert({ where: { key: "schema-sync-version" }, create: { key: "schema-sync-version", value: hash }, update: { value: hash } });
+    } catch { /* will simply run again next start */ }
+  } catch (err) {
+    console.error("Schema sync could not start:", err);
+  }
+}
+
+async function syncSchema() {
   try {
     const { prisma } = await import("@/lib/db");
     // Each statement runs on its own, so one failure never stops the others.
