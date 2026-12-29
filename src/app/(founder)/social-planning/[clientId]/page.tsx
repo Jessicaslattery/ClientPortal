@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { FounderContentCalendar } from "@/components/founder/FounderContentCalendar";
+import { IgFeedPreview } from "@/components/IgFeedPreview";
 import { PostPlannerTable } from "@/components/founder/PostPlannerTable";
 
 export default async function ClientSocialPlanningPage({
@@ -150,6 +151,7 @@ export default async function ClientSocialPlanningPage({
           }))}
         />
       ) : activeTab === "calendar" ? (
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-6 items-start">
         <FounderContentCalendar
           posts={posts.map((p) => ({
             id: p.id,
@@ -182,6 +184,8 @@ export default async function ClientSocialPlanningPage({
           clientProfileId={clientId}
           month={month}
         />
+        <IgFeedPreview clientProfileId={clientId} />
+        </div>
       ) : null}
     </div>
   );

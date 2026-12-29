@@ -484,7 +484,7 @@ export function FounderContentCalendar({
 }) {
   const [showAdd, setShowAdd] = useState(false);
   const [showBulk, setShowBulk] = useState(false);
-  const [view, setView] = useState<"list" | "calendar">("list");
+  const [view, setView] = useState<"list" | "calendar">("calendar");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const byStatus = {
@@ -600,20 +600,20 @@ export function FounderContentCalendar({
             onDropPost={(postId, dateKey) => founderReschedulePostAction(postId, clientProfileId, dateKey)}
             renderChip={(post) => {
               const pendingApproval = post.createdBy === "founder" && !post.clientApproved;
+              const posted = post.status === "complete" || post.productionStage === "posted" || !!post.publishedLink;
+              const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
+              const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);
+              const text = isStory(post) ? (post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
               return (
-                <button
-                  onClick={() => setSelectedId(selectedId === post.id ? null : post.id)}
-                  className="w-full text-left"
-                >
-                  <div
-                    className="rounded px-1 py-0.5 text-[9px] leading-tight flex items-center gap-1 hover:opacity-80 transition-opacity"
-                    style={{ backgroundColor: `${TYPE_COLORS[post.contentType]}15` }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: TYPE_COLORS[post.contentType] }} />
-                    <span className="truncate text-[#1A1917]">{isStory(post) ? "Story" : (post.topic || "Untitled")}</span>
-                    {post.clientFeedback && <span className="ml-auto text-[#9B2335] flex-shrink-0" title="Client requested changes">●</span>}
-                    {!post.clientFeedback && pendingApproval && <span className="ml-auto text-[#B7791F] flex-shrink-0" title="Awaiting client approval">●</span>}
-                    {post.status === "complete" && <span className="ml-auto text-[#2D6A4F] flex-shrink-0">✓</span>}
+                <button onClick={() => setSelectedId(selectedId === post.id ? null : post.id)} className="w-full text-left">
+                  <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>
+                    <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase" style={{ color }}>
+                      <span>{label}</span>
+                      {post.clientFeedback && <span className="ml-auto text-[#9B2335]" title="Client requested changes">●</span>}
+                      {!post.clientFeedback && pendingApproval && <span className="ml-auto text-[#B7791F]" title="Awaiting client approval">●</span>}
+                      {posted && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
+                    </div>
+                    <p className="text-[10px] leading-snug text-[#1A1917] line-clamp-3 break-words">{text}</p>
                   </div>
                 </button>
               );

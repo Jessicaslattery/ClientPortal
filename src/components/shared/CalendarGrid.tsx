@@ -65,7 +65,8 @@ export function CalendarGrid<T extends CalendarPost>({
   }
 
   return (
-    <div className="rounded-3xl border border-[#E8E2D9] overflow-hidden">
+    <div className="rounded-3xl border border-[#E8E2D9] overflow-x-auto bg-white">
+     <div className="min-w-[760px]">
       <div className="grid grid-cols-7 border-b border-[#E8E2D9]">
         {DAY_LABELS.map((d) => (
           <div key={d} className="py-2 text-center text-[10px] tracking-[0.1em] uppercase text-[#8C8277]">{d}</div>
@@ -73,7 +74,7 @@ export function CalendarGrid<T extends CalendarPost>({
       </div>
       <div className="grid grid-cols-7">
         {Array.from({ length: startDayOfWeek }).map((_, i) => (
-          <div key={`empty-${i}`} className="min-h-[80px] border-b border-r border-[#E8E2D9] bg-[#FAFAF8]" />
+          <div key={`empty-${i}`} className="min-h-[132px] border-b border-r border-[#E8E2D9] bg-[#FAFAF8]" />
         ))}
         {days.map((day) => {
           const key = day.toISOString().slice(0, 10);
@@ -83,7 +84,7 @@ export function CalendarGrid<T extends CalendarPost>({
           return (
             <div
               key={key}
-              className={`min-h-[80px] border-b border-r border-[#E8E2D9] p-1.5 group/day ${clickable ? "cursor-pointer hover:bg-[#FAFAF8]" : ""}`}
+              className={`min-h-[132px] border-b border-r border-[#E8E2D9] p-1.5 group/day ${clickable ? "cursor-pointer hover:bg-[#FAFAF8]" : ""}`}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => handleDrop(e, key)}
               onClick={() => { if (clickable) onDayClick!(key); }}
@@ -99,7 +100,7 @@ export function CalendarGrid<T extends CalendarPost>({
                   >+</button>
                 )}
               </div>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {dayPosts.map((post) => (
                   <div
                     key={post.id}
@@ -114,6 +115,7 @@ export function CalendarGrid<T extends CalendarPost>({
           );
         })}
       </div>
+     </div>
     </div>
   );
 }

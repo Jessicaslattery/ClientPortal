@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { IgFeedPreview } from "@/components/IgFeedPreview";
 import { ContentCalendar } from "@/components/client/ContentCalendar";
 import { ContentAnalyticsHistory } from "@/components/client/ContentAnalyticsHistory";
 
@@ -68,6 +69,8 @@ export async function ContentCalendarSection({ clientProfileId }: { clientProfil
         availableMonths={months}
         clientProfileId={clientProfileId}
       />
+
+      <IgFeedPreview clientProfileId={clientProfileId} />
 
       <ContentAnalyticsHistory
         allPosts={allTimePosts}
