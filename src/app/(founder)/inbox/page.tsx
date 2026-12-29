@@ -87,9 +87,10 @@ export default async function FounderMessagesPage({
     const [msgs, client] = await Promise.all([
       prisma.message.findMany({
         where: { clientProfileId: activeClientId },
-        orderBy: { createdAt: "asc" },
+        orderBy: { createdAt: "desc" },
+        take: 300,
         select: { id: true, content: true, senderRole: true, createdAt: true, attachmentUrl: true, attachmentName: true, read: true, reactions: true, editedAt: true },
-      }),
+      }).then((rows) => rows.reverse()),
       prisma.clientProfile.findUnique({
         where: { id: activeClientId },
         select: { founderName: true, businessName: true },

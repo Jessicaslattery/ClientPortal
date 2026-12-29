@@ -1,6 +1,7 @@
+import { SESSION_SECRET } from "@/lib/secret";
 import crypto from "crypto";
 
-const SECRET = process.env.SESSION_SECRET ?? "pivot-dev-secret-CHANGE-IN-PRODUCTION";
+const SECRET = SESSION_SECRET;
 
 // Stateless token that proves the holder was given this client's intake link.
 export function makeIntakeToken(clientId: string): string {

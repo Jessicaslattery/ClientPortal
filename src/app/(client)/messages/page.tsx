@@ -8,10 +8,12 @@ export default async function MessagesPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
 
-  const messages = await prisma.message.findMany({
+  // Newest 300 only, so a long conversation never slows the page down
+  const messages = (await prisma.message.findMany({
     where: { clientProfileId: session.clientProfileId },
-    orderBy: { createdAt: "asc" },
-  });
+    orderBy: { createdAt: "desc" },
+    take: 300,
+  })).reverse();
 
   const hadUnread = messages.some((m) => m.senderRole === "founder" && !m.read);
 

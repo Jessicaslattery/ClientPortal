@@ -13,6 +13,12 @@ export function MondayImportButton() {
         <p className="text-xs text-[#7a7268] mt-0.5">Adds Britt, Jeremy, Laura, Cara, Lillie and Hanga, and Emily&apos;s January posts and stories. Safe to press again. No emails are sent.</p>
         {msg && <p className="text-xs text-[#5a5248] mt-2">{msg}</p>}
       </div>
+      <a
+        href="/api/founder/backup"
+        className="px-5 py-2.5 rounded-2xl border border-[#EDEBE6] text-[#1A1917] text-xs tracking-[0.12em]"
+      >
+        Download backup
+      </a>
       <button
         disabled={pending}
         onClick={() => start(async () => setMsg((await checkDatabaseAction()).message))}

@@ -1,3 +1,4 @@
+import { SESSION_SECRET } from "@/lib/secret";
 import { prisma } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { SessionUser } from "@/lib/auth";
@@ -5,7 +6,7 @@ import crypto from "crypto";
 
 // Use a separate cookie so the founder's own session is not overwritten
 const SESSION_COOKIE = "pivot_preview";
-const SECRET = process.env.SESSION_SECRET ?? "pivot-dev-secret-CHANGE-IN-PRODUCTION";
+const SECRET = SESSION_SECRET;
 
 function hmac(data: string): string {
   return crypto.createHmac("sha256", SECRET).update(data).digest("base64url");

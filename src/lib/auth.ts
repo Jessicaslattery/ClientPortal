@@ -6,10 +6,12 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import crypto from "crypto";
 import { logActivity } from "@/lib/activity";
+import { SESSION_SECRET } from "@/lib/secret";
+import { isLockedOut, recordFailure, clearFailures } from "@/lib/loginLimit";
 
 const SESSION_COOKIE = "pivot_session";
 const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 days
-const SECRET = process.env.SESSION_SECRET ?? "pivot-dev-secret-CHANGE-IN-PRODUCTION";
+const SECRET = SESSION_SECRET;
 
 export type SessionUser = {
   id: string;
@@ -37,7 +39,9 @@ async function verifySession(token: string): Promise<SessionUser | null> {
     if (dot === -1) return null;
     const encoded = token.slice(0, dot);
     const sig = token.slice(dot + 1);
-    if (sig !== hmac(encoded)) return null; // tampered
+    const want = Buffer.from(hmac(encoded));
+    const got = Buffer.from(sig);
+    if (want.length !== got.length || !crypto.timingSafeEqual(want, got)) return null; // tampered
     const data = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
     if (data.exp < Date.now()) return null;
     return data as SessionUser;
@@ -47,11 +51,14 @@ async function verifySession(token: string): Promise<SessionUser | null> {
 }
 
 export async function login(email: string, password: string): Promise<{ error?: string; role?: string; package?: "sms" | "consulting" }> {
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return { error: "Invalid email or password." };
+  email = email.trim();
+  if (await isLockedOut(email)) return { error: "Too many tries. Please wait 15 minutes and try again, or reset your password." };
+  const user = (await prisma.user.findUnique({ where: { email } })) ?? (await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } } }));
+  if (!user) { await recordFailure(email); return { error: "Invalid email or password." }; }
 
   const valid = await bcrypt.compare(password, user.password);
-  if (!valid) return { error: "Invalid email or password." };
+  if (!valid) { await recordFailure(email); return { error: "Invalid email or password." }; }
+  await clearFailures(email);
 
   let clientProfileId: string | undefined;
   let pkg: "sms" | "consulting" | undefined;

@@ -47,6 +47,7 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
 }
 
 model VerificationToken {
@@ -65,6 +66,7 @@ model StaffAssignment {
   createdAt       DateTime @default(now())
 
   @@unique([staffUserId, clientProfileId])
+  @@index([clientProfileId])
 }
 
 model ClientProfile {
@@ -178,6 +180,7 @@ model Task {
 
   @@index([clientProfileId])
   @@index([clientProfileId, completed])
+  @@index([goalId])
 }
 
 model CheckIn {
@@ -225,6 +228,7 @@ model Message {
 
   @@index([clientProfileId])
   @@index([clientProfileId, read])
+  @@index([senderId])
 }
 
 model Deliverable {
@@ -399,6 +403,7 @@ model MonthlyExpense {
   amount          Float
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
+  @@index([clientProfileId])
 }
 
 model AgentDraft {
@@ -419,6 +424,7 @@ model AgentDraft {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@index([clientProfileId])
 }
 
 // ─── Granola Integration ─────────────────────────────────────────────────────
@@ -436,6 +442,7 @@ model GranolaTranscript {
   processed   Boolean  @default(false)
 
   createdAt DateTime @default(now())
+  @@index([clientProfileId])
 }
 
 model UnmatchedTranscript {
@@ -532,6 +539,7 @@ model OnboardingStep {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@index([clientProfileId])
 }
 
 // ─── Win Log ─────────────────────────────────────────────────────────────────
@@ -587,6 +595,7 @@ model ChurnRisk {
   detectedAt  DateTime  @default(now())
   resolved    Boolean   @default(false)
   resolvedAt  DateTime?
+  @@index([clientProfileId])
 }
 
 // ─── Pulse Scheduling ────────────────────────────────────────────────────────
@@ -726,6 +735,7 @@ model GoalSnapshot {
   progressAtSnapshot Int
 
   createdAt DateTime @default(now())
+  @@index([clientProfileId])
 }
 
 // ─── Agent Outputs (auto-published, no approval) ─────────────────────────────
@@ -739,6 +749,7 @@ model AgentOutput {
   createdAt       DateTime @default(now())
 
   clientProfile   ClientProfile? @relation(fields: [clientProfileId], references: [id], onDelete: Cascade)
+  @@index([clientProfileId])
 }
 
 // ─── Recurring Tasks ─────────────────────────────────────────────────────────
@@ -898,6 +909,7 @@ model PostOutline {
   comments_    OutlineComment[]
   hookBankItems HookBankItem[]
   igMedia      InstagramMedia?
+  @@index([smsClientId])
 }
 
 model StoryOutline {
@@ -915,6 +927,7 @@ model StoryOutline {
   doneByClient    Boolean   @default(false)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+  @@index([smsClientId])
 }
 
 model MonthlyReport {
@@ -1018,6 +1031,7 @@ model InstagramMedia {
   createdAt     DateTime            @default(now())
 
   insights MediaInsight[]
+  @@index([connectionId])
 }
 
 model MediaInsight {
@@ -1213,6 +1227,7 @@ model Notification {
   createdAt       DateTime @default(now())
 
   @@index([readAt, createdAt])
+  @@index([clientProfileId])
 }
 
 // iPhone push notification tokens (one per device)
