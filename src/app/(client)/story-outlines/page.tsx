@@ -9,7 +9,7 @@ export default async function StoryOutlinesPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
   return (
-    <div className="space-y-8 max-w-3xl">
+    <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">Story Outlines</h1>
         <p className="mt-1.5 text-sm text-[#7a7268]">Pick a month, then open any story to see its outline</p>

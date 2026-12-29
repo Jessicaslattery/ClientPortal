@@ -37,19 +37,25 @@ export function StoryOutlinesBrowser({ stories, initialMonth }: { stories: Story
         <p className="text-xs text-[#7a7268]">{list.length} {list.length === 1 ? "story" : "stories"}</p>
       </div>
 
-      <div className="rounded-3xl border border-[#E8E2D9] bg-white overflow-x-auto">
-        <div className="min-w-[640px]">
+      <div className="rounded-3xl border border-[#E8E2D9] overflow-x-auto bg-white">
+        <div className="min-w-[760px]">
           <div className="grid grid-cols-7 border-b border-[#E8E2D9]">
             {DAYS.map((d) => <div key={d} className="py-2 text-center text-[10px] tracking-[0.1em] uppercase text-[#8C8277]">{d}</div>)}
           </div>
           <div className="grid grid-cols-7">
-            {Array.from({ length: lead }).map((_, i) => <div key={`e${i}`} className="min-h-[96px] border-b border-r border-[#E8E2D9] bg-[#FAFAF8]" />)}
+            {Array.from({ length: lead }).map((_, i) => <div key={`e${i}`} className="min-h-[132px] border-b border-r border-[#E8E2D9] bg-[#FAFAF8]" />)}
             {Array.from({ length: count }, (_, i) => i + 1).map((d) => (
-              <div key={d} className="min-h-[96px] border-b border-r border-[#E8E2D9] p-1.5">
-                <p className="text-[11px] text-[#5C5550] mb-1">{d}</p>
+              <div key={d} className="min-h-[132px] border-b border-r border-[#E8E2D9] p-1.5">
+                <div className="text-[11px] w-5 h-5 flex items-center justify-center rounded-full text-[#5C5550] mb-1">{d}</div>
                 {(byDay.get(d) ?? []).map((s) => (
-                  <button key={s.id} onClick={() => pick(s)} className={`w-full text-left rounded-lg border-l-2 border-[#C8B89A] px-2 py-1 text-[11px] leading-4 line-clamp-3 ${open === s.id ? "bg-[#F5F2ED]" : "bg-white hover:bg-[#FAFAF8]"} text-[#1A1917]`}>
-                    {s.topic || "Story"}
+                  <button key={s.id} onClick={() => pick(s)} className="w-full text-left mb-1">
+                    <div className={`rounded-lg border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5 ${open === s.id ? "bg-[#F5F2ED]" : "bg-white"}`} style={{ borderLeft: "3px solid #C8B89A" }}>
+                      <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase text-[#8B7355]">
+                        <span>Story</span>
+                        {s.posted && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
+                      </div>
+                      <p className="text-[10px] leading-snug text-[#1A1917] line-clamp-3 break-words">{s.topic || "Story"}</p>
+                    </div>
                   </button>
                 ))}
               </div>
