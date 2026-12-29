@@ -1,3 +1,4 @@
+import { DailyQuoteServer } from "@/components/client/DailyQuoteServer";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -53,6 +54,7 @@ export default async function SmsOverviewPage() {
 
   return (
     <div className="space-y-10">
+      <DailyQuoteServer />
       <div>
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#b0a89e]">{monthLabel}</p>
         <h1 className="mt-1 text-3xl font-[200] text-[#1A1917] tracking-tight">Monthly Overview</h1>

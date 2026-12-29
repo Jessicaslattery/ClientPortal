@@ -1,3 +1,4 @@
+import { DailyQuoteServer } from "@/components/client/DailyQuoteServer";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -74,6 +75,7 @@ export default async function ClientHomePage() {
 
   return (
     <div className="w-full space-y-12">
+      <DailyQuoteServer />
       {/* Welcome header */}
       <div className="border-b border-[#EDEBE6] pb-6">
         <p className="text-[9px] tracking-[0.22em] uppercase text-[#7B746B] mb-1">
