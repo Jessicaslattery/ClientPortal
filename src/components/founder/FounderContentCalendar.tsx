@@ -51,6 +51,8 @@ type Post = {
   profileVisits?: number | null;
   follows?: number | null;
   metricsLoggedAt?: string | null;
+  publishedLink?: string | null;
+  productionStage?: string | null;
 };
 
 const TYPE_COLORS: Record<string, string> = {
@@ -131,6 +133,7 @@ function PostRow({
   const date = new Date(post.postDate);
   const dateStr = date.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
   const hasMetrics = post.views != null || post.likes != null || post.reach != null;
+  const isPosted = post.status === "complete" || post.productionStage === "posted" || !!post.publishedLink;
   const story = isStory(post);
 
   return (
@@ -160,9 +163,15 @@ function PostRow({
               {post.clientApproved ? "Approved" : "Awaiting approval"}
             </span>
           )}
-          {hasMetrics && (
-            <span className="text-[10px] tracking-[0.08em] text-[#C8B89A] bg-[#F5EEE4] px-2 py-0.5 rounded-full">
-              Analytics
+          {isPosted && (
+            <span className="text-[10px] tracking-[0.08em] text-[#2D6A4F] bg-[#EAF3DE] px-2 py-0.5 rounded-full">Posted</span>
+          )}
+          {isPosted && (
+            <span className="hidden md:flex items-center gap-3 text-[10px] text-[#7a7268]" title="Likes, comments, saves, shares">
+              <span>Likes {post.likes ?? "-"}</span>
+              <span>Comments {post.comments ?? "-"}</span>
+              <span>Saves {post.saves ?? "-"}</span>
+              <span>Shares {post.shares ?? "-"}</span>
             </span>
           )}
           <span

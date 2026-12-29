@@ -176,6 +176,8 @@ export default async function ClientSocialPlanningPage({
             profileVisits: p.profileVisits,
             follows: p.follows,
             metricsLoggedAt: p.metricsLoggedAt?.toISOString() ?? null,
+            publishedLink: p.publishedLink,
+            productionStage: p.productionStage,
           }))}
           clientProfileId={clientId}
           month={month}

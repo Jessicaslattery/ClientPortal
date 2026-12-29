@@ -1269,3 +1269,15 @@ model YearRoadmap {
   updatedAt       DateTime @updatedAt
   createdAt       DateTime @default(now())
 }
+
+// Post and story ideas a client types in. They show on the founder Content Ideas page.
+model ClientContentIdea {
+  id              String   @id @default(cuid())
+  clientProfileId String
+  kind            String   @default("post") // post | story
+  text            String
+  used            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([clientProfileId])
+}

@@ -791,6 +791,13 @@ export const SCHEMA_SYNC_STATEMENTS: string[] = [
  "ALTER TABLE \"YearRoadmap\" ADD COLUMN IF NOT EXISTS \"quartersJson\" TEXT NOT NULL DEFAULT '[]'",
  "ALTER TABLE \"YearRoadmap\" ADD COLUMN IF NOT EXISTS \"updatedAt\" TIMESTAMP(3) NOT NULL",
  "ALTER TABLE \"YearRoadmap\" ADD COLUMN IF NOT EXISTS \"createdAt\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP",
+ "CREATE TABLE IF NOT EXISTS \"ClientContentIdea\" (\n    \"id\" TEXT NOT NULL,\n    \"clientProfileId\" TEXT NOT NULL,\n    \"kind\" TEXT NOT NULL DEFAULT 'post',\n    \"text\" TEXT NOT NULL,\n    \"used\" BOOLEAN NOT NULL DEFAULT false,\n    \"createdAt\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,\n\n    CONSTRAINT \"ClientContentIdea_pkey\" PRIMARY KEY (\"id\")\n)",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"id\" TEXT NOT NULL",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"clientProfileId\" TEXT NOT NULL",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"kind\" TEXT NOT NULL DEFAULT 'post'",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"text\" TEXT NOT NULL",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"used\" BOOLEAN NOT NULL DEFAULT false",
+ "ALTER TABLE \"ClientContentIdea\" ADD COLUMN IF NOT EXISTS \"createdAt\" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP",
  "CREATE UNIQUE INDEX IF NOT EXISTS \"User_email_key\" ON \"User\"(\"email\")",
  "CREATE UNIQUE INDEX IF NOT EXISTS \"Account_provider_providerAccountId_key\" ON \"Account\"(\"provider\", \"providerAccountId\")",
  "CREATE UNIQUE INDEX IF NOT EXISTS \"Session_sessionToken_key\" ON \"Session\"(\"sessionToken\")",
@@ -850,5 +857,6 @@ export const SCHEMA_SYNC_STATEMENTS: string[] = [
  "CREATE INDEX IF NOT EXISTS \"ActivityLog_clientProfileId_createdAt_idx\" ON \"ActivityLog\"(\"clientProfileId\", \"createdAt\")",
  "CREATE INDEX IF NOT EXISTS \"ClientNote_clientProfileId_createdAt_idx\" ON \"ClientNote\"(\"clientProfileId\", \"createdAt\")",
  "CREATE UNIQUE INDEX IF NOT EXISTS \"AnnouncementDismissal_announcementId_clientProfileId_key\" ON \"AnnouncementDismissal\"(\"announcementId\", \"clientProfileId\")",
- "CREATE UNIQUE INDEX IF NOT EXISTS \"YearRoadmap_clientProfileId_key\" ON \"YearRoadmap\"(\"clientProfileId\")"
+ "CREATE UNIQUE INDEX IF NOT EXISTS \"YearRoadmap_clientProfileId_key\" ON \"YearRoadmap\"(\"clientProfileId\")",
+ "CREATE INDEX IF NOT EXISTS \"ClientContentIdea_clientProfileId_idx\" ON \"ClientContentIdea\"(\"clientProfileId\")"
 ];

@@ -12,6 +12,7 @@ const SMS_HREF: Record<string, string> = {
   "/ig-connect": "/social/ig-connect",
   "/account": "/social/account",
   "/progress": "/social/progress",
+  "/my-ideas": "/social/ideas",
 };
 
 export const portalHref = (href: string, pkg: "sms" | "consulting") => (pkg === "sms" ? SMS_HREF[href] ?? href : href);

@@ -1,0 +1,35 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { requireAuth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { notifyFounder } from "@/lib/onboarding";
+
+type State = { error?: string; ok?: boolean };
+
+export async function addIdeaAction(_prev: State, formData: FormData): Promise<State> {
+  const session = await requireAuth("client");
+  if (!session.clientProfileId) return { error: "Please sign in again." };
+  const kind = formData.get("kind") === "story" ? "story" : "post";
+  const text = String(formData.get("text") ?? "").trim().slice(0, 2000);
+  if (!text) return { error: "Type your idea first." };
+  await prisma.clientContentIdea.create({ data: { clientProfileId: session.clientProfileId, kind, text } });
+  await notifyFounder({
+    kind: "content-idea",
+    title: `New ${kind} idea`,
+    body: text.slice(0, 140),
+    link: "/content-ideas",
+    clientProfileId: session.clientProfileId,
+  });
+  revalidatePath("/my-ideas");
+  revalidatePath("/social/ideas");
+  return { ok: true };
+}
+
+export async function deleteMyIdeaAction(id: string) {
+  const session = await requireAuth("client");
+  if (!session.clientProfileId) return;
+  await prisma.clientContentIdea.deleteMany({ where: { id, clientProfileId: session.clientProfileId } });
+  revalidatePath("/my-ideas");
+  revalidatePath("/social/ideas");
+}

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { buildContentIdeas } from "@/lib/contentThemes";
 
 export const dynamic = "force-dynamic";
@@ -7,11 +9,27 @@ export const dynamic = "force-dynamic";
 const RANGES = [{ d: 30, label: "30 days" }, { d: 90, label: "90 days" }, { d: 365, label: "1 year" }];
 const KIND_LABEL = { message: "message", call: "call", task: "task", "check-in": "check-in" } as const;
 
+async function toggleUsed(id: string, used: boolean) {
+  "use server";
+  await requireAuth("founder");
+  await prisma.clientContentIdea.update({ where: { id }, data: { used } });
+  revalidatePath("/content-ideas");
+}
+async function removeIdea(id: string) {
+  "use server";
+  await requireAuth("founder");
+  await prisma.clientContentIdea.delete({ where: { id } });
+  revalidatePath("/content-ideas");
+}
+
 export default async function ContentIdeasPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
   await requireAuth("founder");
   const { range } = await searchParams;
   const days = RANGES.some((r) => String(r.d) === range) ? Number(range) : 90;
   const data = await buildContentIdeas(days);
+  const clientIdeas = await prisma.clientContentIdea.findMany({ orderBy: [{ used: "asc" }, { createdAt: "desc" }], take: 300 }).catch(() => []);
+  const owners = await prisma.clientProfile.findMany({ where: { id: { in: [...new Set(clientIdeas.map((i) => i.clientProfileId))] } }, select: { id: true, founderName: true } });
+  const nameOf = new Map(owners.map((o) => [o.id, o.founderName]));
   const total = data.counts.message + data.counts.call + data.counts.task + data.counts["check-in"];
 
   return (
@@ -22,6 +40,32 @@ export default async function ContentIdeasPage({ searchParams }: { searchParams:
         <p className="mt-1.5 text-sm text-[#7a7268]">
           Topics your clients keep raising, pulled from their messages, check-ins, call transcripts and tasks. Use them for posts, stories and education.
         </p>
+      </div>
+
+      <div className="rounded-2xl border border-[#EDEBE6] bg-white p-6 space-y-4">
+        <div>
+          <h2 className="text-xl font-[300] text-[#1A1917]">Ideas from your clients</h2>
+          <p className="text-xs text-[#7a7268] mt-1">Typed in by clients on their My Content Ideas page. Tick one off when you have planned it.</p>
+        </div>
+        {clientIdeas.length === 0 ? (
+          <p className="text-sm text-[#b0a89e]">No ideas yet.</p>
+        ) : (
+          <ul className="divide-y divide-[#EDEBE6]">
+            {clientIdeas.map((i) => (
+              <li key={i.id} className={`py-3 flex items-start justify-between gap-3 ${i.used ? "opacity-50" : ""}`}>
+                <div className="min-w-0">
+                  <p className="text-[10px] tracking-[0.12em] uppercase text-[#8C735A]">{nameOf.get(i.clientProfileId) ?? "Client"} · {i.kind === "story" ? "Story" : "Post"}</p>
+                  <p className="text-sm text-[#1A1917] whitespace-pre-wrap break-words mt-0.5">{i.text}</p>
+                  <p className="text-[10px] text-[#b0a89e] mt-1">{i.createdAt.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}</p>
+                </div>
+                <div className="flex shrink-0 gap-3">
+                  <form action={toggleUsed.bind(null, i.id, !i.used)}><button className="text-[10px] text-[#2D6A4F]">{i.used ? "Undo" : "Planned"}</button></form>
+                  <form action={removeIdea.bind(null, i.id)}><button className="text-[10px] text-[#9B2335]/70">Delete</button></form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-2">

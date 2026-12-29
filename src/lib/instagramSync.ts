@@ -160,6 +160,7 @@ export async function syncConnection(connectionId: string): Promise<SyncResult> 
       where: { id: conn.id },
       data: { lastSyncAt: new Date(), connected: true, igUsername: me.username ?? conn.igUsername },
     });
+    try { await linkPostsToInstagram(conn.id, conn.smsClientId); } catch (e) { console.error("linkPostsToInstagram failed:", e); }
     return { username: me.username, media: mediaCount, metrics };
   } catch (e) {
     const err = e instanceof IgError ? e : new IgError(String(e));
@@ -176,4 +177,59 @@ export async function syncAllConnections() {
   const out: SyncResult[] = [];
   for (const c of conns) out.push(await syncConnection(c.id));
   return out;
+}
+
+
+const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+const normLink = (u: string | null | undefined) => (u ?? "").trim().toLowerCase().replace(/\?.*$/, "").replace(/\/+$/, "");
+const typeMatches = (planned: string, igType: string | null) => {
+  const t = (igType ?? "").toUpperCase();
+  if (planned === "reel") return t === "VIDEO" || t === "REELS";
+  if (planned === "carousel") return t === "CAROUSEL_ALBUM";
+  if (planned === "picture") return t === "IMAGE";
+  return false;
+};
+
+// Matches planned posts to what was really published on Instagram, marks them Posted,
+// and copies likes, comments, saves, shares, views and reach onto the planned post.
+export async function linkPostsToInstagram(connectionId: string, smsClientId: string) {
+  const sms = await prisma.smsClientProfile.findUnique({ where: { id: smsClientId }, select: { clientProfileId: true } });
+  if (!sms) return 0;
+  const since = new Date(Date.now() - 120 * 86400_000);
+  const media = await prisma.instagramMedia.findMany({
+    where: { connectionId, OR: [{ timestamp: { gte: since } }, { timestamp: null }] },
+    include: { insights: true },
+  });
+  const posts = await prisma.contentPost.findMany({
+    where: { clientProfileId: sms.clientProfileId, contentType: { not: "story" } },
+    select: { id: true, postDate: true, contentType: true, publishedLink: true },
+  });
+  let linked = 0;
+  const taken = new Set<string>();
+  for (const m of media) {
+    const link = normLink(m.permalink);
+    let post = link ? posts.find((p) => normLink(p.publishedLink) === link) : undefined;
+    if (!post && m.timestamp) {
+      // Brisbane is UTC+10, so a post made late in the evening still counts for that day.
+      const day = dayKey(new Date(m.timestamp.getTime() + 10 * 3600_000));
+      const cands = posts.filter((p) => !p.publishedLink && !taken.has(p.id) && dayKey(p.postDate) === day && typeMatches(p.contentType, m.mediaType));
+      if (cands.length === 1) post = cands[0];
+    }
+    if (!post) continue;
+    taken.add(post.id);
+    const v = (name: string) => m.insights.find((i) => i.metric === name)?.value ?? null;
+    await prisma.contentPost.update({
+      where: { id: post.id },
+      data: {
+        publishedLink: m.permalink ?? undefined,
+        status: "complete",
+        productionStage: "posted",
+        views: v("views"), likes: v("likes"), comments: v("comments"),
+        shares: v("shares"), saves: v("saved"), reach: v("reach"),
+        metricsLoggedAt: new Date(),
+      },
+    });
+    linked++;
+  }
+  return linked;
 }

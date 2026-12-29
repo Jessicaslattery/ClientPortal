@@ -812,9 +812,12 @@ function ListView({ posts }: { posts: Post[] }) {
                             )}
                           </div>
                           <p className="text-sm text-[#1A1917] font-medium leading-snug">{story ? (post.planDetails?.slice(0, 60) || "Story") : (post.hook || "Untitled")}</p>
+                          {post.status === "complete" && (
+                            <p className="text-[10px] text-[#7a7268] mt-1">Likes {post.likes ?? "-"} · Comments {post.comments ?? "-"} · Saves {post.saves ?? "-"} · Shares {post.shares ?? "-"}</p>
+                          )}
                         </div>
                         <span className="shrink-0 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-[0.08em]" style={{ backgroundColor: STATUS_BG[post.status], color: STATUS_TEXT[post.status] }}>
-                          {STATUS_LABELS[post.status]}
+                          {post.status === "complete" ? "Posted" : STATUS_LABELS[post.status]}
                         </span>
                       </div>
                     </button>
