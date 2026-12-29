@@ -43,17 +43,17 @@ export const STATUS_LABELS: Record<string, string> = {
 };
 export const STATUS_BG: Record<string, string> = {
   todo: "#F5F2ED",
-  working_on_it: "#FEF3C7",
+  working_on_it: "#F3EBDD",
   complete: "#EAF3DE",
 };
 export const STATUS_TEXT: Record<string, string> = {
   todo: "#8C8277",
-  working_on_it: "#B7791F",
+  working_on_it: "#8A6D3B",
   complete: "#2D6A4F",
 };
 export const STATUS_DOT: Record<string, string> = {
   todo: "#DDD5C8",
-  working_on_it: "#E0A93B",
+  working_on_it: "#C9A96E",
   complete: "#2D6A4F",
 };
 

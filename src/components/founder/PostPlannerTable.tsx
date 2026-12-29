@@ -49,7 +49,7 @@ const FUNNEL_BG: Record<string, string> = {
 
 const STATUS_BG: Record<string, string> = {
   todo: "bg-[#EDEBE6] text-[#7a7268]",
-  working_on_it: "bg-[#F59E0B]/20 text-[#B7791F]",
+  working_on_it: "bg-[#F3EBDD] text-[#8A6D3B]",
   complete: "bg-[#2D6A4F]/15 text-[#2D6A4F]",
 };
 

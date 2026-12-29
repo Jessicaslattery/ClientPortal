@@ -1,7 +1,7 @@
 // To do / Working on it / Complete tiles plus a progress ring. Used by the founder and client planners.
 const ITEMS = [
   { key: "todo", label: "To Do", color: "#8C735A" },
-  { key: "working_on_it", label: "Working On It", color: "#B7791F" },
+  { key: "working_on_it", label: "Working On It", color: "#8A6D3B" },
   { key: "complete", label: "Complete", color: "#2D6A4F" },
 ] as const;
 

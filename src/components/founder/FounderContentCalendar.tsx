@@ -613,13 +613,21 @@ export function FounderContentCalendar({
             }}
           />
           {selectedId && posts.find((p) => p.id === selectedId) && (
-            <div className="rounded-3xl border border-[#EDEBE6] bg-[#FFFFFF]" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
-              <PostRow
-                post={posts.find((p) => p.id === selectedId)!}
-                clientProfileId={clientProfileId}
-                month={month}
-                defaultExpanded
-              />
+            <div className="fixed inset-0 z-[100] bg-black/40 flex items-center justify-center p-4" onClick={() => setSelectedId(null)}>
+              <div
+                className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-[#EDEBE6] bg-[#FFFFFF]"
+                style={{ boxShadow: "0 18px 50px rgba(26,25,23,0.25)" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button onClick={() => setSelectedId(null)} aria-label="Close" className="sticky top-3 float-right mr-3 z-10 h-8 w-8 rounded-full bg-[#F5F2ED] text-[#1A1917] text-lg leading-none">&times;</button>
+                <PostRow
+                  key={selectedId}
+                  post={posts.find((p) => p.id === selectedId)!}
+                  clientProfileId={clientProfileId}
+                  month={month}
+                  defaultExpanded
+                />
+              </div>
             </div>
           )}
         </div>
