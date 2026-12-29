@@ -12,6 +12,7 @@ import {
   requestPostChanges,
   reschedulePost,
 } from "@/app/(client)/content-calendar/actions";
+import { StatusSummary } from "@/components/shared/StatusSummary";
 import { CalendarGrid } from "@/components/shared/CalendarGrid";
 import { AnalyticsForm } from "@/components/client/AnalyticsForm";
 import {
@@ -710,6 +711,8 @@ export function ContentCalendar({
           >List</button>
         </div>
       </div>
+
+      <StatusSummary posts={posts} />
 
       {/* Calendar grid */}
       {view === "calendar" && (

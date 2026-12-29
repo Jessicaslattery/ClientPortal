@@ -11,6 +11,7 @@ import {
   founderReschedulePostAction,
   founderAcknowledgeFeedbackAction,
 } from "@/app/(founder)/clients/[id]/content-calendar/actions";
+import { StatusSummary } from "@/components/shared/StatusSummary";
 import { CalendarGrid } from "@/components/shared/CalendarGrid";
 import { BulkAddPosts } from "@/components/founder/BulkAddPosts";
 import {
@@ -520,14 +521,7 @@ export function FounderContentCalendar({
   return (
     <div className="space-y-6">
       {/* Stats row */}
-      <div className="grid grid-cols-3 gap-3">
-        {STATUSES.map((s) => (
-          <div key={s} className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-4 text-center">
-            <p className="text-2xl font-[300]" style={{ color: STATUS_TEXT[s] }}>{byStatus[s]}</p>
-            <p className="text-[10px] tracking-[0.1em] text-[#b0a89e] mt-0.5">{STATUS_LABELS[s]}</p>
-          </div>
-        ))}
-      </div>
+      <StatusSummary posts={posts} />
       {totalWithMetrics > 0 && (
         <p className="text-xs text-[#b0a89e]">{totalWithMetrics} of {posts.length} have analytics logged by client.</p>
       )}
