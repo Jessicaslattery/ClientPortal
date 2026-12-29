@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import { FounderContentCalendar } from "@/components/founder/FounderContentCalendar";
 import { IgFeedPreview } from "@/components/IgFeedPreview";
 import { PostPlannerTable } from "@/components/founder/PostPlannerTable";
@@ -157,7 +158,7 @@ export default async function ClientSocialPlanningPage({
           month={month}
           only={activeTab === "stories" ? "story" : "post"}
         />
-        <IgFeedPreview clientProfileId={clientId} />
+        <Suspense fallback={<div className="mx-auto w-[270px] h-[560px] rounded-[44px] bg-[#F5F2ED]" />}><IgFeedPreview clientProfileId={clientId} /></Suspense>
         </div>
       )}
     </div>

@@ -28,9 +28,53 @@ export function StoryOutlinesBrowser({ stories: initial, initialMonth }: { stori
   const byDay = new Map<number, StoryRow[]>();
   for (const s of list) { const d = Number(s.date.slice(8, 10)); byDay.set(d, [...(byDay.get(d) ?? []), s]); }
 
+  const renderDetail = (s: StoryRow) => (
+    <>
+                  {editing === s.id ? (
+                    <form
+                      action={(fd) => {
+                        const next = { date: String(fd.get("postDate")), topic: String(fd.get("topic") ?? "").trim(), details: String(fd.get("planDetails") ?? "").trim() };
+                        fd.set("postId", s.id); fd.set("isStory", "true");
+                        start(async () => {
+                          await updatePostDetails(fd);
+                          setEdits((e) => ({ ...e, [s.id]: next }));
+                          setEditing(null);
+                          router.refresh();
+                        });
+                      }}
+                      className="space-y-3"
+                    >
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Date</label>
+                        <input type="date" name="postDate" defaultValue={s.date} className="rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Topic</label>
+                        <input name="topic" defaultValue={s.topic} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Outline</label>
+                        <textarea name="planDetails" rows={10} defaultValue={s.details} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] leading-6 focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div className="flex gap-2">
+                        <button disabled={pending} className="px-5 py-2 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase disabled:opacity-50">{pending ? "Saving..." : "Save"}</button>
+                        <button type="button" onClick={() => setEditing(null)} className="px-5 py-2 rounded-full border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] uppercase">Cancel</button>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      {s.details
+                        ? <p className="text-sm text-[#5C5550] whitespace-pre-wrap leading-6">{s.details}</p>
+                        : <p className="text-sm text-[#b0a89e]">No outline added for this story yet.</p>}
+                      <button onClick={() => setEditing(s.id)} className="mt-3 px-4 py-1.5 rounded-full border border-[#EDEBE6] text-[#7a7268] hover:border-[#1A1917] hover:text-[#1A1917] text-[10px] tracking-[0.12em] uppercase">Edit story</button>
+                    </>
+                  )}
+    </>
+  );
+
+  const [modalId, setModalId] = useState<string | null>(null);
   function pick(s: StoryRow) {
-    setOpen(s.id);
-    requestAnimationFrame(() => document.getElementById(`story-${s.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    setModalId(s.id);
   }
 
   return (
@@ -89,51 +133,31 @@ export function StoryOutlinesBrowser({ stories: initial, initialMonth }: { stori
               </button>
               {isOpen && (
                 <div className="px-5 pb-5 pl-[84px] -mt-1">
-                  {editing === s.id ? (
-                    <form
-                      action={(fd) => {
-                        const next = { date: String(fd.get("postDate")), topic: String(fd.get("topic") ?? "").trim(), details: String(fd.get("planDetails") ?? "").trim() };
-                        fd.set("postId", s.id); fd.set("isStory", "true");
-                        start(async () => {
-                          await updatePostDetails(fd);
-                          setEdits((e) => ({ ...e, [s.id]: next }));
-                          setEditing(null);
-                          router.refresh();
-                        });
-                      }}
-                      className="space-y-3"
-                    >
-                      <div>
-                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Date</label>
-                        <input type="date" name="postDate" defaultValue={s.date} className="rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
-                      </div>
-                      <div>
-                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Topic</label>
-                        <input name="topic" defaultValue={s.topic} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
-                      </div>
-                      <div>
-                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Outline</label>
-                        <textarea name="planDetails" rows={10} defaultValue={s.details} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] leading-6 focus:outline-none focus:border-[#C8B89A]" />
-                      </div>
-                      <div className="flex gap-2">
-                        <button disabled={pending} className="px-5 py-2 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase disabled:opacity-50">{pending ? "Saving..." : "Save"}</button>
-                        <button type="button" onClick={() => setEditing(null)} className="px-5 py-2 rounded-full border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] uppercase">Cancel</button>
-                      </div>
-                    </form>
-                  ) : (
-                    <>
-                      {s.details
-                        ? <p className="text-sm text-[#5C5550] whitespace-pre-wrap leading-6">{s.details}</p>
-                        : <p className="text-sm text-[#b0a89e]">No outline added for this story yet.</p>}
-                      <button onClick={() => setEditing(s.id)} className="mt-3 px-4 py-1.5 rounded-full border border-[#EDEBE6] text-[#7a7268] hover:border-[#1A1917] hover:text-[#1A1917] text-[10px] tracking-[0.12em] uppercase">Edit story</button>
-                    </>
-                  )}
+                  {renderDetail(s)}
                 </div>
               )}
             </div>
           );
         })}
       </div>
+      {modalId && stories.find((x) => x.id === modalId) && (() => {
+        const s = stories.find((x) => x.id === modalId)!;
+        const close = () => { setModalId(null); setEditing(null); };
+        return (
+          <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={close}>
+            <div className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-3xl border border-[#EDEBE6] bg-white p-6" style={{ boxShadow: "0 18px 50px rgba(26,25,23,0.25)" }} onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-start justify-between gap-4 mb-3">
+                <div>
+                  <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">{new Date(`${s.date}T12:00:00Z`).toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
+                  <p className="text-base text-[#1A1917] mt-1">{s.topic || "Story"}</p>
+                </div>
+                <button onClick={close} aria-label="Close" className="text-[#b0a89e] hover:text-[#1A1917] text-xl leading-none">&times;</button>
+              </div>
+              {renderDetail(s)}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
