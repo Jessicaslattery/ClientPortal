@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
   appName: "Pivot Co.",
   webDir: "public",
   server: {
-    url: "https://pivot-co-portal.vercel.app",
+    url: "https://pivotcoportal.com",
     cleartext: false,
   },
   ios: {
