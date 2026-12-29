@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { withTable } from "@/lib/ensureTable";
 import { revalidatePath } from "next/cache";
 import { buildContentIdeas } from "@/lib/contentThemes";
 
@@ -27,7 +28,7 @@ export default async function ContentIdeasPage({ searchParams }: { searchParams:
   const { range } = await searchParams;
   const days = RANGES.some((r) => String(r.d) === range) ? Number(range) : 90;
   const data = await buildContentIdeas(days);
-  const clientIdeas = await prisma.clientContentIdea.findMany({ orderBy: [{ used: "asc" }, { createdAt: "desc" }], take: 300 }).catch(() => []);
+  const clientIdeas = await withTable("ClientContentIdea", () => prisma.clientContentIdea.findMany({ orderBy: [{ used: "asc" }, { createdAt: "desc" }], take: 300 })).catch(() => []);
   const owners = await prisma.clientProfile.findMany({ where: { id: { in: [...new Set(clientIdeas.map((i) => i.clientProfileId))] } }, select: { id: true, founderName: true } });
   const nameOf = new Map(owners.map((o) => [o.id, o.founderName]));
   const total = data.counts.message + data.counts.call + data.counts.task + data.counts["check-in"];

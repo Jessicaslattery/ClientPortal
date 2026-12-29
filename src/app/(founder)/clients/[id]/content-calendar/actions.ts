@@ -164,6 +164,7 @@ export async function founderAddStoryAction(_prev: State, formData: FormData): P
       month,
       postDate: new Date(postDateRaw),
       contentType: STORY_CONTENT_TYPE,
+      topic: (formData.get("topic") as string)?.trim() || "",
       planDetails: outline,
       status: "todo",
       createdBy: "founder",

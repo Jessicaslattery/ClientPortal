@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notifyFounder } from "@/lib/onboarding";
+import { withTable } from "@/lib/ensureTable";
 
 type State = { error?: string; ok?: boolean };
 
@@ -13,7 +14,8 @@ export async function addIdeaAction(_prev: State, formData: FormData): Promise<S
   const kind = formData.get("kind") === "story" ? "story" : "post";
   const text = String(formData.get("text") ?? "").trim().slice(0, 2000);
   if (!text) return { error: "Type your idea first." };
-  await prisma.clientContentIdea.create({ data: { clientProfileId: session.clientProfileId, kind, text } });
+  const clientProfileId = session.clientProfileId;
+  await withTable("ClientContentIdea", () => prisma.clientContentIdea.create({ data: { clientProfileId, kind, text } }));
   await notifyFounder({
     kind: "content-idea",
     title: `New ${kind} idea`,

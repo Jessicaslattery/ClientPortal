@@ -148,7 +148,7 @@ function PostRow({
           <p className="text-lg font-[300] text-[#1A1917] leading-none">{date.getDate()}</p>
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-[#1A1917] truncate">{story ? (post.planDetails?.slice(0, 60) || "Story") : (post.topic || "Untitled")}</p>
+          <p className="text-sm text-[#1A1917] truncate">{story ? (post.topic || post.planDetails?.slice(0, 60) || "Story") : (post.topic || "Untitled")}</p>
           <p className="text-xs text-[#b0a89e] mt-0.5">
             {story ? "Story" : `${POST_TYPE_LABELS[post.contentType] ?? post.contentType} · ${FUNNEL_LABELS[post.funnel]}`}
           </p>
@@ -230,7 +230,10 @@ function PostRow({
 
               <div className="border-t border-[#EDEBE6] pt-5 space-y-5">
               {story ? (
-                <Field label="Outline" value={post.planDetails} multiline />
+                <>
+                  <Field label="Topic" value={post.topic} />
+                  <Field label="What I planned" value={post.planDetails} multiline />
+                </>
               ) : (
                 <>
                   <Field label="Topic" value={post.topic} />
@@ -298,6 +301,11 @@ function PostRow({
               <input type="hidden" name="postId" value={post.id} />
               <input type="hidden" name="clientProfileId" value={clientProfileId} />
 
+                  <div>
+                    <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Topic</label>
+                    <input name="topic" defaultValue={post.topic}
+                      className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
+                  </div>
               {!story && (
                 <>
                   <div className="grid grid-cols-3 gap-3">
@@ -315,11 +323,6 @@ function PostRow({
                         {FUNNEL_STAGES.map((f) => <option key={f} value={f}>{FUNNEL_LABELS[f]}</option>)}
                       </select>
                     </div>
-                  </div>
-                  <div>
-                    <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Topic</label>
-                    <input name="topic" defaultValue={post.topic}
-                      className="w-full rounded-xl border border-[#EDEBE6] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
                   </div>
                   <div>
                     <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">Hook</label>
@@ -344,7 +347,7 @@ function PostRow({
 
               <div>
                 <label className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-1 block">
-                  {story ? "Outline" : "Details / plan structure"}
+                  {story ? "What I planned" : "Details / plan structure"}
                 </label>
                 <textarea
                   name="planDetails"
@@ -474,7 +477,11 @@ function AddForm({
             <input {...dateProps} />
           </div>
           <div>
-            <label className={labelClass}>Outline</label>
+            <label className={labelClass}>Topic</label>
+            <input name="topic" placeholder="What is this story about?" className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>What I planned</label>
             <textarea name="outline" rows={5} required placeholder="What happens across this story sequence…" className={`${inputClass} resize-none`} />
           </div>
           {addStoryState.error && <p className="text-xs text-[#9B2335]">{addStoryState.error}</p>}
@@ -617,7 +624,7 @@ export function FounderContentCalendar({
               const posted = post.status === "complete" || post.productionStage === "posted" || !!post.publishedLink;
               const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
               const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);
-              const text = isStory(post) ? (post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
+              const text = isStory(post) ? (post.topic || post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
               return (
                 <button onClick={() => setSelectedId(selectedId === post.id ? null : post.id)} className="w-full text-left">
                   <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>

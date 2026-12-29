@@ -368,7 +368,11 @@ function AddStoryForm({ defaultDate, onClose }: { defaultDate: string; onClose: 
         <input type="date" name="postDate" defaultValue={defaultDate} required className={inputClass} />
       </div>
       <div>
-        <label className={labelClass}>Outline</label>
+        <label className={labelClass}>Topic</label>
+        <input name="topic" placeholder="What is this story about?" className={inputClass} />
+      </div>
+      <div>
+        <label className={labelClass}>What I planned</label>
         <textarea name="outline" rows={6} required placeholder="What happens across this story sequence…" className={`${inputClass} resize-none`} />
       </div>
       <div className="flex items-center gap-3 pt-1">
@@ -493,8 +497,12 @@ function PostContent({ post }: { post: Post }) {
             <input type="date" name="postDate" defaultValue={post.postDate.slice(0, 10)} className={inputClass} />
           </div>
           {story ? (
-            <div>
-              <label className={labelClass}>Outline</label>
+            <div className="space-y-4">
+              <div>
+                <label className={labelClass}>Topic</label>
+                <input name="topic" defaultValue={post.topic} className={inputClass} />
+              </div>
+              <label className={labelClass}>What I planned</label>
               <textarea name="planDetails" rows={6} defaultValue={post.planDetails ?? ""} className={`${inputClass} resize-none`} />
             </div>
           ) : (
@@ -553,9 +561,17 @@ function PostContent({ post }: { post: Post }) {
       ) : (
         <>
           {story ? (
-            <div>
-              <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Outline</p>
-              <p className="text-sm text-[#1A1917] whitespace-pre-wrap leading-relaxed">{post.planDetails || ""}</p>
+            <div className="space-y-3">
+              {post.topic && (
+                <div>
+                  <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">Topic</p>
+                  <p className="text-sm font-medium text-[#1A1917]">{post.topic}</p>
+                </div>
+              )}
+              <div>
+                <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] mb-1">What I planned</p>
+                <p className="text-sm text-[#1A1917] whitespace-pre-wrap leading-relaxed">{post.planDetails || ""}</p>
+              </div>
             </div>
           ) : (
             <>
@@ -707,7 +723,7 @@ export function ContentCalendar({
           renderChip={(post) => {
             const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
             const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);
-            const text = isStory(post) ? (post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
+            const text = isStory(post) ? (post.topic || post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
             return (
               <button onClick={() => setModalDate(dateKey(post))} className="w-full text-left">
                 <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>
@@ -795,7 +811,7 @@ function ListView({ posts }: { posts: Post[] }) {
                       {story ? "Story" : POST_TYPE_LABELS[post.contentType] ?? post.contentType}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5 text-xs text-[#1A1917] min-w-[160px]">{story ? (post.planDetails?.slice(0, 80) || "Story") : (post.topic || "-")}</td>
+                  <td className="px-3 py-2.5 text-xs text-[#1A1917] min-w-[160px]">{story ? (post.topic || post.planDetails?.slice(0, 80) || "Story") : (post.topic || "-")}</td>
                   <td className="px-3 py-2.5 text-xs text-[#1A1917] min-w-[160px]">{story ? "" : post.hook}</td>
                   <td className="px-3 py-2.5 text-xs">
                     {post.inspirationLink ? (

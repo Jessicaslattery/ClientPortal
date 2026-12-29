@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { withTable } from "@/lib/ensureTable";
 import { IdeaForm } from "@/components/client/IdeaForm";
 import { deleteMyIdeaAction } from "./actions";
 
@@ -10,11 +11,10 @@ export const metadata = { title: "My Content Ideas · Pivot Co." };
 export default async function MyIdeasPage() {
   const session = await requireAuth("client");
   if (!session.clientProfileId) redirect("/login");
-  const ideas = await prisma.clientContentIdea.findMany({
-    where: { clientProfileId: session.clientProfileId },
-    orderBy: { createdAt: "desc" },
-    take: 200,
-  });
+  const clientProfileId = session.clientProfileId;
+  const ideas = await withTable("ClientContentIdea", () =>
+    prisma.clientContentIdea.findMany({ where: { clientProfileId }, orderBy: { createdAt: "desc" }, take: 200 })
+  );
   const section = (kind: "post" | "story", title: string, blurb: string, placeholder: string) => {
     const list = ideas.filter((i) => i.kind === kind);
     return (

@@ -126,6 +126,7 @@ export async function addClientStory(formData: FormData) {
       month,
       postDate,
       contentType: STORY_CONTENT_TYPE,
+      topic: (formData.get("topic") as string)?.trim() || "",
       planDetails: outline,
       status: "todo",
       createdBy: "client",
@@ -206,6 +207,7 @@ export async function updatePostDetails(formData: FormData) {
     await prisma.contentPost.updateMany({
       where: { id: postId, clientProfileId: session.clientProfileId },
       data: {
+        topic: (formData.get("topic") as string)?.trim() || "",
         planDetails: (formData.get("planDetails") as string)?.trim() || null,
       },
     });
