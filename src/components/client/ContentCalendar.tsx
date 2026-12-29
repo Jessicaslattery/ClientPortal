@@ -4,7 +4,6 @@ import { Fragment, useState, useActionState, useTransition } from "react";
 import {
   updatePostStatus,
   updatePostDetails,
-  logPostMetrics,
   addClientPost,
   addClientStory,
   approvePost,
@@ -121,56 +120,6 @@ function StatusButtons({ post, onChange }: { post: Post; onChange?: (status: str
           Complete
         </button>
       )}
-    </div>
-  );
-}
-
-// ── Metrics panel ─────────────────────────────────────────────────────────────
-
-function MetricsPanel({ post }: { post: Post }) {
-  const [showForm, setShowForm] = useState(false);
-  const hasMetrics = post.views != null || post.likes != null || post.saves != null;
-
-  const [, formAction, pending] = useActionState(
-    async (_prev: { ok: boolean }, fd: FormData) => {
-      await logPostMetrics(fd);
-      setShowForm(false);
-      return { ok: true };
-    },
-    { ok: false }
-  );
-
-  return (
-    <div className="border-t border-[#EDEBE6] pt-4 space-y-3">
-      <div className="flex items-center justify-between">
-        <p className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e]">Performance</p>
-        {!showForm && (
-          <button onClick={() => setShowForm(true)} className="text-[10px] text-[#C8B89A] hover:text-[#1A1917] transition-colors">
-            {hasMetrics ? "Update" : "Log stats"}
-          </button>
-        )}
-      </div>
-      {hasMetrics && !showForm && (
-        <>
-          <div className="grid grid-cols-3 gap-3">
-            {METRICS.map(({ key, label }) => {
-              const val = post[key as keyof Post] as number | null | undefined;
-              if (val == null) return null;
-              return (
-                <div key={key} className="rounded-xl bg-[#F5F2ED] px-3 py-2.5 text-center">
-                  <p className="text-base font-[300] text-[#1A1917]">{val.toLocaleString("en-AU")}</p>
-                  <p className="text-[10px] text-[#b0a89e] mt-0.5">{label}</p>
-                </div>
-              );
-            })}
-          </div>
-          {post.metricsLoggedAt && (
-            <p className="text-[10px] text-[#b0a89e]">Updated {new Date(post.metricsLoggedAt).toLocaleDateString("en-AU", { day: "numeric", month: "short" })}</p>
-          )}
-        </>
-      )}
-      {!hasMetrics && !showForm && <p className="text-sm text-[#b0a89e]">No stats logged yet.</p>}
-      {showForm && <MetricsForm post={post} formAction={formAction} pending={pending} onCancel={() => setShowForm(false)} />}
     </div>
   );
 }
@@ -565,7 +514,6 @@ function PostContent({ post }: { post: Post }) {
               )}
             </>
           )}
-          <MetricsPanel post={post} />
         </>
       )}
 
