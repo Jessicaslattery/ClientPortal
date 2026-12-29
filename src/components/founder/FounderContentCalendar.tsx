@@ -24,6 +24,7 @@ import {
   STATUS_BG,
   STATUS_TEXT,
   STORY_CONTENT_TYPE,
+  STATUS_DOT,
 } from "@/lib/contentPostOptions";
 
 type Post = {
@@ -598,8 +599,9 @@ export function FounderContentCalendar({
               const text = isStory(post) ? (post.topic || post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
               return (
                 <button onClick={() => setSelectedId(selectedId === post.id ? null : post.id)} className="w-full text-left">
-                  <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>
+                  <div className="rounded-lg border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}`, backgroundColor: STATUS_BG[posted ? "complete" : post.status] ?? "#FFFFFF" }}>
                     <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase" style={{ color }}>
+                      <span className="inline-block h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: STATUS_DOT[posted ? "complete" : post.status] ?? "#DDD5C8" }} title={STATUS_LABELS[posted ? "complete" : post.status]} />
                       <span>{label}</span>
                       {post.clientFeedback && <span className="ml-auto text-[#9B2335]" title="Client requested changes">●</span>}
                       {posted && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}

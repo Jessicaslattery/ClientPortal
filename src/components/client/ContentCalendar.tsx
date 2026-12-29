@@ -24,6 +24,7 @@ import {
   STATUS_BG,
   STATUS_TEXT,
   STORY_CONTENT_TYPE,
+  STATUS_DOT,
 } from "@/lib/contentPostOptions";
 
 type Post = {
@@ -103,6 +104,12 @@ function StatusButtons({ post, onChange }: { post: Post; onChange?: (status: str
       >
         {STATUS_LABELS[status]}
       </span>
+      {status !== "todo" && (
+        <button disabled={pending} onClick={() => setStatus("todo")}
+          className="text-[10px] px-3 py-1 rounded-full border border-[#EDEBE6] text-[#7a7268] hover:border-[#1A1917] hover:text-[#1A1917] transition-colors disabled:opacity-50 uppercase tracking-[0.08em]">
+          To do
+        </button>
+      )}
       {status !== "working_on_it" && (
         <button disabled={pending} onClick={() => setStatus("working_on_it")}
           className="text-[10px] px-3 py-1 rounded-full border border-[#EDEBE6] text-[#7a7268] hover:border-[#B7791F] hover:text-[#B7791F] transition-colors disabled:opacity-50 uppercase tracking-[0.08em]">
@@ -683,8 +690,9 @@ export function ContentCalendar({
             const text = isStory(post) ? (post.topic || post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
             return (
               <button onClick={() => setModalDate(dateKey(post))} className="w-full text-left">
-                <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>
+                <div className="rounded-lg border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}`, backgroundColor: STATUS_BG[post.status] ?? "#FFFFFF" }}>
                   <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase" style={{ color }}>
+                    <span className="inline-block h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: STATUS_DOT[post.status] ?? "#DDD5C8" }} title={STATUS_LABELS[post.status]} />
                     <span>{label}</span>
                     {post.status === "complete" && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
                   </div>
