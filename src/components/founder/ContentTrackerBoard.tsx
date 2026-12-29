@@ -456,7 +456,7 @@ export function ContentTrackerBoard({ socialRows, comboRows, consultingRows, mon
         </div>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-1 bg-[#F5F3EF] rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-[#F5F3EF] rounded-lg p-1 max-w-full overflow-x-auto">
           {FILTER_OPTIONS.map((opt) => (
             <button
               key={opt.value}

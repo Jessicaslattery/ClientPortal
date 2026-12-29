@@ -53,7 +53,7 @@ export default async function HQPage() {
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
         {[
           { label: "Active Clients", value: clients.length },
           { label: "Check-ins This Week", value: `${checkInsThisWeek}/${clients.length}`, alert: checkInsThisWeek < clients.length },
@@ -73,7 +73,7 @@ export default async function HQPage() {
       {clients.length > 0 && (
         <div className="border-t border-[#EDEBE6] pt-8">
           <p className="text-[9px] tracking-[0.22em] text-[#7a7268] mb-6">Client Health</p>
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {clients.map((client) => {
               const h = healthById.get(client.id);
               if (!h) return null;

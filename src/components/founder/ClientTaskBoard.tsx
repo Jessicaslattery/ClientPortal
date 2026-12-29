@@ -381,7 +381,7 @@ export function ClientTaskBoard({ clients, tasks }: { clients: Client[]; tasks: 
     <div className="space-y-5">
       {/* Filter bar */}
       <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex items-center gap-1 bg-[#EDE5D8] rounded-2xl p-1">
+        <div className="flex items-center gap-1 bg-[#EDE5D8] rounded-2xl p-1 max-w-full overflow-x-auto">
           <button
             onClick={() => setFilterClient("all")}
             className={`px-4 py-1.5 rounded-xl text-[10px] tracking-[0.1em] transition-all ${filterClient === "all" ? "bg-[#FFFFFF] text-[#1A1917] shadow-sm" : "text-[#7a7268] hover:text-[#1A1917]"}`}

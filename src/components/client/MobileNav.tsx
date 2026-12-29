@@ -191,6 +191,15 @@ export function MobileNav({
             </nav>
 
             <div className="px-3 pb-6 border-t border-[#EDEBE6] pt-4">
+              <Link href={portalHref("/account", pkg)} onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm text-[#7a7268] hover:text-[#1A1917] rounded-xl hover:bg-[#F5F3EF]">
+                Account and privacy
+              </Link>
+              <Link href="/privacy" onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm text-[#7a7268] hover:text-[#1A1917] rounded-xl hover:bg-[#F5F3EF]">
+                Privacy Policy
+              </Link>
+              <Link href={sms ? "/terms/social" : "/terms/consulting"} onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm text-[#7a7268] hover:text-[#1A1917] rounded-xl hover:bg-[#F5F3EF]">
+                Terms and Conditions
+              </Link>
               <form action={clientLogoutAction}>
                 <button
                   type="submit"

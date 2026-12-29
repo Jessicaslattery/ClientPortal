@@ -357,9 +357,9 @@ export function FounderMessagesView({
     : conversations;
 
   return (
-    <div className="flex h-[calc(100vh-120px)] gap-0 overflow-hidden">
+    <div className="flex h-[calc(100dvh-140px)] md:h-[calc(100vh-120px)] gap-0 overflow-hidden">
       {/* Left: conversation list */}
-      <div className="w-64 shrink-0 border-r border-[#EDEBE6] flex flex-col bg-[#FAFAF8]">
+      <div className={`${activeClientId ? "hidden md:flex" : "flex"} w-full md:w-64 shrink-0 border-r border-[#EDEBE6] flex-col bg-[#FAFAF8]`}>
         <div className="flex border-b border-[#EDEBE6]">
           {(["all", "unread"] as const).map((f) => (
             <button
@@ -479,7 +479,7 @@ export function FounderMessagesView({
       )}
 
       {/* Right: thread */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#FFFFFF]">
+      <div className={`${!activeClientId ? "hidden md:flex" : "flex"} flex-1 flex-col min-w-0 bg-[#FFFFFF]`}>
         {!activeClientId ? (
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
@@ -494,8 +494,9 @@ export function FounderMessagesView({
         ) : (
           <>
             {/* Thread header */}
-            <div className="px-6 py-3.5 border-b border-[#EDEBE6] flex items-center justify-between gap-3">
-              <div>
+            <div className="px-4 md:px-6 py-3.5 border-b border-[#EDEBE6] flex items-center justify-between gap-3">
+              <button type="button" onClick={() => router.push("/inbox")} className="md:hidden text-xs text-[#7a7268] border border-[#EDEBE6] rounded-lg px-3 py-1.5 shrink-0">Back</button>
+              <div className="flex-1 min-w-0">
                 <p className="text-sm text-[#1A1917]">{activeClientName}</p>
                 {lastActive && (
                   <p className="text-[10px] text-[#b0a89e] mt-0.5">{lastActive}</p>
@@ -519,7 +520,7 @@ export function FounderMessagesView({
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-[#FAFAF8]">
+            <div className="flex-1 overflow-y-auto px-3 md:px-6 py-5 space-y-6 bg-[#FAFAF8]">
               {messages.length === 0 && (
                 <div className="flex items-center justify-center h-full">
                   <p className="text-sm text-[#b0a89e]">No messages yet. Send the first one.</p>
@@ -543,7 +544,7 @@ export function FounderMessagesView({
                             setContextMenu({ x: e.clientX, y: e.clientY, msgId: msg.id, clientId: activeClientId! });
                           }}
                         >
-                          <div className={`max-w-[72%] flex flex-col gap-1 ${isFounder ? "items-end" : "items-start"}`}>
+                          <div className={`max-w-[85%] md:max-w-[72%] flex flex-col gap-1 ${isFounder ? "items-end" : "items-start"}`}>
                             <ReactableMessage
                               reactions={msg.reactions}
                               myRole="founder"

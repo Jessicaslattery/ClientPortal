@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { runMondayImportAction, checkDatabaseAction } from "@/app/(founder)/clients/importActions";
+import { runMondayImportAction, checkDatabaseAction, createReviewAccountAction } from "@/app/(founder)/clients/importActions";
 
 export function MondayImportButton() {
   const [msg, setMsg] = useState("");
@@ -19,6 +19,13 @@ export function MondayImportButton() {
         className="px-5 py-2.5 rounded-2xl border border-[#EDEBE6] text-[#1A1917] text-xs tracking-[0.12em] disabled:opacity-50"
       >
         Check database
+      </button>
+      <button
+        disabled={pending}
+        onClick={() => start(async () => setMsg((await createReviewAccountAction()).message))}
+        className="px-5 py-2.5 rounded-2xl border border-[#EDEBE6] text-[#1A1917] text-xs tracking-[0.12em] disabled:opacity-50"
+      >
+        App Store review login
       </button>
       <button
         disabled={pending}

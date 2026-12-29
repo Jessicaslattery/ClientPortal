@@ -672,7 +672,7 @@ export function FounderTaskList({
     <div className="space-y-5">
       {/* Toggle bar */}
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-1 bg-[#EDE5D8] rounded-2xl p-1">
+        <div className="flex items-center gap-1 bg-[#EDE5D8] rounded-2xl p-1 max-w-full overflow-x-auto">
           {(["all", "week", "client"] as GroupMode[]).map((mode) => (
             <button
               key={mode}

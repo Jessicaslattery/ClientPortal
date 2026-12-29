@@ -47,7 +47,7 @@ const initial: { error?: string; success?: string } = {};
 function PillarsSection({ pillars }: { pillars: { name: string; pct: number; rationale: string }[] }) {
   const top3 = pillars.slice(0, 3);
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {top3.map((p, i) => (
         <div key={i} className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-5 space-y-3">
           <div className="flex items-start justify-between gap-2">

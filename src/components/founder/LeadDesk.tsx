@@ -250,7 +250,7 @@ export function LeadDesk({ initialLeads }: { initialLeads: Lead[] }) {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-0 border-b border-[#EDEBE6]">
+      <div className="flex gap-0 border-b border-[#EDEBE6] overflow-x-auto whitespace-nowrap">
         {TABS.map((t) => (
           <button
             key={t}

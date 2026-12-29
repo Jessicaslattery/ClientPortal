@@ -143,7 +143,7 @@ export default async function FounderMessagesPage({
           ))}
         </div>
         {tab === "inbox" && (
-          <div className="flex gap-1 pb-1">
+          <div className="flex gap-1 pb-1 flex-wrap">
             {[
               { value: "all", label: "All" },
               { value: "consulting", label: "Consulting" },

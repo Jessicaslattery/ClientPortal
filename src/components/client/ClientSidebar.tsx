@@ -199,6 +199,9 @@ export function ClientSidebar({
 
       {/* Legal + Logout */}
       <div className="px-3 pb-5 border-t border-[#EDEBE6] pt-3 space-y-0.5">
+        <Link href={portalHref("/account", pkg)} className="flex items-center gap-2.5 px-3 py-1.5 text-[10px] text-[#b0a89e] hover:text-[#7a7268] transition-all">
+          Account and privacy
+        </Link>
         <Link href={pkg === "sms" ? "/terms/social" : "/terms/consulting"} target="_blank" className="flex items-center gap-2.5 px-3 py-1.5 text-[10px] text-[#b0a89e] hover:text-[#7a7268] transition-all">
           Terms & Conditions
         </Link>
