@@ -1,8 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
 import Link from "next/link";
-import { requestSocialPlanAction } from "@/app/(client)/social-plan/actions";
 
 type Plan = {
   id: string;
@@ -73,8 +71,6 @@ export function SocialPlanView({
   currentYear: number;
   months: string[];
 }) {
-  const [requestState, requestAction, requestPending] = useActionState(requestSocialPlanAction, initial);
-
   const pillars = currentPlan?.contentPillars ? parsePillars(currentPlan.contentPillars) : [];
   const planMonth = currentPlan ? months[currentPlan.monthNumber - 1] : currentMonthName;
   const planYear = currentPlan ? currentPlan.year : currentYear;
@@ -92,14 +88,6 @@ export function SocialPlanView({
       {!currentPlan && (
         <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-8 text-center space-y-4">
           <p className="text-sm text-[#7a7268]">No strategy published for {currentMonthName} {currentYear} yet.</p>
-          <form action={requestAction}>
-            <button type="submit" disabled={requestPending}
-              className="px-5 py-2.5 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase hover:bg-[#2C2520] transition-colors disabled:opacity-50">
-              {requestPending ? "Sending…" : "Request this month's plan"}
-            </button>
-          </form>
-          {requestState.error && <p className="text-xs text-[#9B2335]">{requestState.error}</p>}
-          {requestState.success && <p className="text-xs text-[#2D6A4F]">{requestState.success}</p>}
         </div>
       )}
 
