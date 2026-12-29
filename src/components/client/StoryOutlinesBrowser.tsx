@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { updatePostDetails } from "@/app/(client)/content-calendar/actions";
 
 export type StoryRow = { id: string; month: string; date: string; topic: string; details: string; posted: boolean };
 
@@ -9,7 +11,12 @@ const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const label = (m: string) => { const [y, mm] = m.split("-").map(Number); return `${MONTHS[mm - 1]} ${y}`; };
 
 // Month picker, calendar and a drop-down outline for every story.
-export function StoryOutlinesBrowser({ stories, initialMonth }: { stories: StoryRow[]; initialMonth: string }) {
+export function StoryOutlinesBrowser({ stories: initial, initialMonth }: { stories: StoryRow[]; initialMonth: string }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [edits, setEdits] = useState<Record<string, Partial<StoryRow>>>({});
+  const [editing, setEditing] = useState<string | null>(null);
+  const stories = useMemo(() => initial.map((s) => ({ ...s, ...(edits[s.id] ?? {}) })).map((s) => ({ ...s, month: s.date.slice(0, 7) })), [initial, edits]);
   const months = useMemo(() => [...new Set(stories.map((s) => s.month))].sort(), [stories]);
   const [month, setMonth] = useState(initialMonth);
   const [open, setOpen] = useState<string | null>(null);
@@ -82,9 +89,45 @@ export function StoryOutlinesBrowser({ stories, initialMonth }: { stories: Story
               </button>
               {isOpen && (
                 <div className="px-5 pb-5 pl-[84px] -mt-1">
-                  {s.details
-                    ? <p className="text-sm text-[#5C5550] whitespace-pre-wrap leading-6">{s.details}</p>
-                    : <p className="text-sm text-[#b0a89e]">No outline added for this story yet.</p>}
+                  {editing === s.id ? (
+                    <form
+                      action={(fd) => {
+                        const next = { date: String(fd.get("postDate")), topic: String(fd.get("topic") ?? "").trim(), details: String(fd.get("planDetails") ?? "").trim() };
+                        fd.set("postId", s.id); fd.set("isStory", "true");
+                        start(async () => {
+                          await updatePostDetails(fd);
+                          setEdits((e) => ({ ...e, [s.id]: next }));
+                          setEditing(null);
+                          router.refresh();
+                        });
+                      }}
+                      className="space-y-3"
+                    >
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Date</label>
+                        <input type="date" name="postDate" defaultValue={s.date} className="rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Topic</label>
+                        <input name="topic" defaultValue={s.topic} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div>
+                        <label className="text-[10px] tracking-[0.1em] uppercase text-[#b0a89e] block mb-1">Outline</label>
+                        <textarea name="planDetails" rows={10} defaultValue={s.details} className="w-full rounded-xl border border-[#EDEBE6] bg-white px-3 py-2 text-sm text-[#1A1917] leading-6 focus:outline-none focus:border-[#C8B89A]" />
+                      </div>
+                      <div className="flex gap-2">
+                        <button disabled={pending} className="px-5 py-2 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase disabled:opacity-50">{pending ? "Saving..." : "Save"}</button>
+                        <button type="button" onClick={() => setEditing(null)} className="px-5 py-2 rounded-full border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] uppercase">Cancel</button>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      {s.details
+                        ? <p className="text-sm text-[#5C5550] whitespace-pre-wrap leading-6">{s.details}</p>
+                        : <p className="text-sm text-[#b0a89e]">No outline added for this story yet.</p>}
+                      <button onClick={() => setEditing(s.id)} className="mt-3 px-4 py-1.5 rounded-full border border-[#EDEBE6] text-[#7a7268] hover:border-[#1A1917] hover:text-[#1A1917] text-[10px] tracking-[0.12em] uppercase">Edit story</button>
+                    </>
+                  )}
                 </div>
               )}
             </div>

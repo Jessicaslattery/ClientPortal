@@ -231,6 +231,8 @@ export async function updatePostDetails(formData: FormData) {
 
   revalidatePath("/content-calendar");
   revalidatePath("/social-plan");
+  revalidatePath("/story-outlines");
+  revalidatePath("/social/stories");
 }
 
 export async function reschedulePost(postId: string, newDateISO: string) {
