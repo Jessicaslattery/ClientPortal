@@ -5,7 +5,7 @@ export const QUARTER_COLORS = ["#C8B89A", "#9B7DB8", "#2D6A4F", "#8C735A"];
 
 export function parseRoadmap(r: { weeksJson: string; monthsJson?: string | null; phase1Focus?: string | null; phase2Focus?: string | null; phase3Focus?: string | null } | null): { months: string[]; weeks: RoadmapWeek[] } {
   let raw: Partial<RoadmapWeek & { focus: string }>[] = [];
-  try { raw = JSON.parse(r?.weeksJson ?? "[]"); } catch {}
+  try { const j = JSON.parse(r?.weeksJson ?? "[]"); if (Array.isArray(j)) raw = j.filter((x) => x && typeof x === "object"); } catch {}
   const weeks: RoadmapWeek[] = [];
   for (let w = 1; w <= 48; w++) {
     const x = raw.find((y) => y.week === w) ?? {};
@@ -19,7 +19,7 @@ export function parseRoadmap(r: { weeksJson: string; monthsJson?: string | null;
     });
   }
   let months: string[] = [];
-  try { months = JSON.parse(r?.monthsJson ?? "[]"); } catch {}
+  try { const j = JSON.parse(r?.monthsJson ?? "[]"); if (Array.isArray(j)) months = j; } catch {}
   const legacy = [r?.phase1Focus, r?.phase2Focus, r?.phase3Focus];
   const out: string[] = [];
   for (let i = 0; i < 12; i++) out.push(String(months[i] ?? (i < 3 ? legacy[i] ?? "" : "")).slice(0, 1000));
