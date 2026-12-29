@@ -11,6 +11,7 @@ const NAV_SECTIONS = [
     section: "Overview",
     items: [
       { label: "HQ", href: "/dashboard", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1" y="1" width="5" height="5" rx="0.5" /><rect x="8" y="1" width="5" height="5" rx="0.5" /><rect x="1" y="8" width="5" height="5" rx="0.5" /><rect x="8" y="8" width="5" height="5" rx="0.5" /></svg> },
+      { label: "Weekly Summary", href: "/weekly-summary", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1.5" y="2" width="11" height="10.5" rx="1" /><path d="M1.5 5.5h11M4.5 1v2M9.5 1v2" /></svg> },
     ],
   },
   {
@@ -28,6 +29,7 @@ const NAV_SECTIONS = [
     section: "Socials",
     items: [
       { label: "Content Planner", href: "/social-planning", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1" y="2.5" width="12" height="10" rx="0.5" /><path d="M1 6h12M4.5 1v3M9.5 1v3M4.5 8.5h2M4.5 10.5h4" /></svg> },
+      { label: "Content Ideas", href: "/content-ideas", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 1.5a4 4 0 00-2 7.5v1.5h4V9a4 4 0 00-2-7.5zM5.5 12.5h3" /></svg> },
       { label: "Analytics", href: "/analytics", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 12.5h11M3 12.5V8.5M6 12.5V5.5M9 12.5V7.5M12 12.5V3.5" /></svg> },
       { label: "Audits", href: "/client-stats", icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 3h11M1.5 6.5h11M1.5 10h11" /><circle cx="4" cy="3" r="1.2" fill="currentColor" stroke="none" /><circle cx="4" cy="6.5" r="1.2" fill="currentColor" stroke="none" /><circle cx="4" cy="10" r="1.2" fill="currentColor" stroke="none" /></svg> },
     ],

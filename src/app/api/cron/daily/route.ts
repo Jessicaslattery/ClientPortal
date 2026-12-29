@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { syncAllConnections } from "@/lib/instagramSync";
 import { notifyClientOfMessage } from "@/lib/notify";
+import { sendClientReminders, sendFounderWeeklySummary } from "@/lib/clientReminders";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -16,7 +17,7 @@ export async function GET(req: NextRequest) {
   }
 
   const founder = await prisma.user.findFirst({ where: { role: "founder" }, select: { id: true } });
-  const summary = { scheduledSent: 0, remindersSent: 0, instagram: 0, errors: [] as string[] };
+  const summary = { scheduledSent: 0, remindersSent: 0, nudgesSent: 0, weeklySummary: false, instagram: 0, errors: [] as string[] };
 
   // 1. Scheduled direct messages that are due
   if (founder) {
@@ -73,6 +74,22 @@ export async function GET(req: NextRequest) {
     for (const r of results) if (r.error) summary.errors.push(`instagram: ${r.error}`);
   } catch (e) {
     summary.errors.push(`instagram: ${String(e)}`);
+  }
+
+  // 4. Friendly nudges to clients (check-in, tasks due, call tomorrow)
+  try {
+    const r = await sendClientReminders();
+    summary.nudgesSent = r.sent;
+    summary.errors.push(...r.errors);
+  } catch (e) {
+    summary.errors.push(`nudges: ${String(e)}`);
+  }
+
+  // 5. Monday weekly summary for the founder
+  try {
+    summary.weeklySummary = await sendFounderWeeklySummary();
+  } catch (e) {
+    summary.errors.push(`weekly summary: ${String(e)}`);
   }
 
   return NextResponse.json(summary);
