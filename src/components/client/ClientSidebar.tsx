@@ -98,7 +98,7 @@ const NAV_SECTIONS: NavSection[] = [
       },
       {
         label: "Story Outlines",
-        href: "/social-plan#story-outlines",
+        href: "/story-outlines",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" /><path d="M4 5h6M4 7.5h6M4 10h4" /></svg>,
         feature: "social-strategy",
       },

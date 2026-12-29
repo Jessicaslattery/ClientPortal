@@ -6,7 +6,7 @@ const SMS_HREF: Record<string, string> = {
   "/tasks": "/social/tasks",
   "/goals": "/social/goals",
   "/social-plan": "/social/plan",
-  "/social-plan#story-outlines": "/social/stories",
+  "/story-outlines": "/social/stories",
   "/ig-analytics": "/social/ig-analytics",
   "/social-audit": "/social/audit",
   "/ig-connect": "/social/ig-connect",

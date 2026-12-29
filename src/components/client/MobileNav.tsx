@@ -59,7 +59,7 @@ const ALL_NAV = [
   { label: "Session Notes", href: "/session-notes" },
   { label: "Social Plan", href: "/social-plan", feature: "social-strategy" },
   { label: "My Content Ideas", href: "/my-ideas", feature: "social-strategy" },
-  { label: "Story Outlines", href: "/social-plan#story-outlines", feature: "social-strategy" },
+  { label: "Story Outlines", href: "/story-outlines", feature: "social-strategy" },
   { label: "Analytics", href: "/ig-analytics", feature: "social-strategy" },
   { label: "Account Audit", href: "/social-audit", feature: "social-strategy" },
   { label: "Connect Instagram", href: "/ig-connect" },
