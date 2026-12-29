@@ -14,13 +14,11 @@ export default async function ClientLayout({
   children: React.ReactNode;
 }) {
   const session = await requireAuth("client");
-  const labels = await getLabelOverrides();
-
   // SMS-only clients don't belong in this portal
   if (session.package === "sms") redirect("/social/overview");
 
-  const profile = session.clientProfileId
-    ? await prisma.clientProfile.findUnique({
+  const [labels, profile] = await Promise.all([getLabelOverrides(), session.clientProfileId
+    ? prisma.clientProfile.findUnique({
         where: { id: session.clientProfileId },
         select: {
           founderName: true,
@@ -34,7 +32,7 @@ export default async function ClientLayout({
           },
         },
       })
-    : null;
+    : Promise.resolve(null)]);
 
   const unreadCount = profile?.messages.length ?? 0;
   const name = profile?.founderName ?? session.name ?? "";

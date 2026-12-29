@@ -44,18 +44,18 @@ export default async function ClientHomePage() {
 
   if (!profile) redirect("/login");
 
-  const announcements = await getClientAnnouncements(profile.id, profile.package, profile.currentMonth);
-
-  const startSteps: StartStep[] = await getStartSteps(profile.id);
+  // Everything below is independent, so it is fetched at the same time instead of one after the other
+  const [announcements, startSteps, completedTasks, onboardingLinks]: [Awaited<ReturnType<typeof getClientAnnouncements>>, StartStep[], number, { bookingUrl?: string | null } | null] = await Promise.all([
+    getClientAnnouncements(profile.id, profile.package, profile.currentMonth),
+    getStartSteps(profile.id),
+    prisma.task.count({ where: { clientProfileId: profile.id, assignedTo: "client", completed: true } }),
+    profile.callBookingUrl ? Promise.resolve(null) : getOnboardingLinks(),
+  ]);
 
   const now = new Date();
   const weekStart = new Date(now);
   weekStart.setDate(now.getDate() - now.getDay() + 1);
   weekStart.setHours(0, 0, 0, 0);
-
-  const completedTasks = await prisma.task.count({
-    where: { clientProfileId: profile.id, assignedTo: "client", completed: true },
-  });
 
   const lastCheckIn = profile.checkIns[0];
   const hasCheckInThisWeek =
@@ -63,7 +63,7 @@ export default async function ClientHomePage() {
 
   const nextCall = profile.calls[0];
   const recurringAt = nextRecurringCall(profile);
-  const bookingUrl = profile.callBookingUrl || (await getOnboardingLinks()).bookingUrl;
+  const bookingUrl = profile.callBookingUrl || onboardingLinks?.bookingUrl || undefined;
   // Show whichever is sooner: a specific booked call, or the next slot in their recurring meeting
   const upcomingCall =
     nextCall && (!recurringAt || new Date(nextCall.scheduledAt) <= recurringAt)

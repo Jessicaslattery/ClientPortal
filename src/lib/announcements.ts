@@ -4,9 +4,11 @@ import { prisma } from "@/lib/db";
 export async function getClientAnnouncements(clientProfileId: string, pkg: string | null, currentMonth: number | null) {
   const social = pkg === "sms" || pkg === "social";
   const audiences = ["all", social ? "social" : "consulting", pkg ?? "consulting", currentMonth === 1 ? "onboarding" : "active"];
-  const dismissed = await prisma.announcementDismissal.findMany({ where: { clientProfileId }, select: { announcementId: true } }).catch(() => []);
   // Only announcements made after this client joined, never older ones
-  const joined = await prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { createdAt: true } }).catch(() => null);
+  const [dismissed, joined] = await Promise.all([
+    prisma.announcementDismissal.findMany({ where: { clientProfileId }, select: { announcementId: true } }).catch(() => []),
+    prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { createdAt: true } }).catch(() => null),
+  ]);
   const rows = await prisma.announcement.findMany({
     where: {
       audience: { in: audiences },

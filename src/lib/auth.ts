@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
@@ -120,6 +121,11 @@ export async function getSession(): Promise<SessionUser | null> {
   return real;
 }
 
+const isClientActive = cache(async (id: string) => {
+  const profile = await prisma.clientProfile.findUnique({ where: { id }, select: { isActive: true } });
+  return !!profile?.isActive;
+});
+
 export async function requireAuth(
   role?: "founder" | "client" | "staff" | Array<"founder" | "client" | "staff">
 ): Promise<SessionUser> {
@@ -136,11 +142,8 @@ export async function requireAuth(
   }
   // For client sessions, re-check isActive on every request so lock-out takes effect immediately
   if (session.role === "client" && session.clientProfileId) {
-    const profile = await prisma.clientProfile.findUnique({
-      where: { id: session.clientProfileId },
-      select: { isActive: true },
-    });
-    if (!profile?.isActive) redirect("/login");
+    // Cached for the length of one page load, so the layout and the page do not both ask the database
+    if (!(await isClientActive(session.clientProfileId))) redirect("/login");
   }
   return session;
 }
