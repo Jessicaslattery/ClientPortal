@@ -47,11 +47,6 @@ const NAV_SECTIONS: NavSection[] = [
         href: "/tasks",
         icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2.5 4h9M2.5 7h9M2.5 10h5" /></svg>,
       },
-      {
-        label: "My Progress",
-        href: "/progress",
-        icon: <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M1.5 12.5h11M3 10V7M6 10V4M9 10V6M12 10V2.5" /></svg>,
-      },
     ],
   },
   {

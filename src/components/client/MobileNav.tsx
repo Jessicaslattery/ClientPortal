@@ -52,7 +52,6 @@ const ALL_NAV = [
   { label: "Messages", href: "/messages" },
   { label: "Check-in", href: "/check-in" },
   { label: "Tasks", href: "/tasks" },
-  { label: "My Progress", href: "/progress" },
   { label: "Business Health", href: "/health" },
   { label: "Goals", href: "/goals" },
   { label: "Roadmap", href: "/roadmap" },

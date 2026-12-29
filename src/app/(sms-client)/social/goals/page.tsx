@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
+import { ProgressSummary } from "@/components/client/ProgressSummary";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
   active:      { label: "Active",      color: "#2D6A4F", bg: "#E5F2EC" },
@@ -57,6 +58,8 @@ export default async function GoalsPage() {
           What you are working toward and how you are tracking. Updated by your strategist.
         </p>
       </div>
+
+      <ProgressSummary clientProfileId={session.clientProfileId} />
 
       {/* Summary */}
       <div className="grid grid-cols-3 gap-4">

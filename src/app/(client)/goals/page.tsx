@@ -1,3 +1,4 @@
+import { ProgressSummary } from "@/components/client/ProgressSummary";
 import { WinsSection } from "@/components/client/WinsSection";
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -25,6 +26,8 @@ export default async function GoalsPage() {
           {goals.filter((g) => g.status === "active").length !== 1 ? "s" : ""}
         </p>
       </div>
+
+      <ProgressSummary clientProfileId={session.clientProfileId} />
 
       <div className="space-y-5">
         {goals.map((goal) => (
