@@ -366,12 +366,14 @@ function AddForm({
   clientProfileId,
   month,
   onDone,
+  only,
 }: {
   clientProfileId: string;
   month: string;
   onDone: () => void;
+  only?: "post" | "story";
 }) {
-  const [kind, setKind] = useState<"post" | "story">("post");
+  const [kind, setKind] = useState<"post" | "story">(only ?? "post");
   const [addPostState, addPostAction, addPostPending] = useActionState(founderAddPostAction, {});
   const [addStoryState, addStoryAction, addStoryPending] = useActionState(founderAddStoryAction, {});
 
@@ -394,7 +396,7 @@ function AddForm({
 
   return (
     <div className="rounded-2xl border border-[#C8B89A] bg-[#FDFCFA] p-5 space-y-4">
-      <div className="flex items-center rounded-xl border border-[#EDEBE6] overflow-hidden w-fit">
+      <div className={`flex items-center rounded-xl border border-[#EDEBE6] overflow-hidden w-fit ${only ? "hidden" : ""}`}>
         <button type="button" onClick={() => setKind("post")}
           className={`px-3 py-1.5 text-[10px] tracking-[0.1em] transition-colors ${kind === "post" ? "bg-[#1A1917] text-[#FAFAF8]" : "text-[#7a7268]"}`}>Post</button>
         <button type="button" onClick={() => setKind("story")}
@@ -478,10 +480,12 @@ export function FounderContentCalendar({
   posts,
   clientProfileId,
   month,
+  only,
 }: {
   posts: Post[];
   clientProfileId: string;
   month: string;
+  only?: "post" | "story";
 }) {
   const [showAdd, setShowAdd] = useState(false);
   const [showBulk, setShowBulk] = useState(false);
@@ -535,7 +539,7 @@ export function FounderContentCalendar({
       )}
 
       {showAdd && (
-        <AddForm clientProfileId={clientProfileId} month={month} onDone={() => setShowAdd(false)} />
+        <AddForm clientProfileId={clientProfileId} month={month} onDone={() => setShowAdd(false)} only={only} />
       )}
 
       {/* Post list */}
@@ -553,7 +557,7 @@ export function FounderContentCalendar({
         }
         return (
           <div className="space-y-6">
-            <div>
+            {only !== "story" && <div>
               <p className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-2">Posts · {postItems.length}</p>
               <div className="rounded-3xl border border-[#EDEBE6] bg-[#FFFFFF]" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
                 {postItems.length === 0 ? (
@@ -566,8 +570,8 @@ export function FounderContentCalendar({
                   ))
                 )}
               </div>
-            </div>
-            <div>
+            </div>}
+            {only !== "post" && <div>
               <p className="text-[10px] tracking-[0.1em] text-[#b0a89e] mb-2">Stories · {storyItems.length}</p>
               <div className="rounded-3xl border border-[#EDEBE6] bg-[#FFFFFF]" style={{ boxShadow: "0 1px 3px rgba(92,71,48,0.08)" }}>
                 {storyItems.length === 0 ? (
@@ -580,7 +584,7 @@ export function FounderContentCalendar({
                   ))
                 )}
               </div>
-            </div>
+            </div>}
           </div>
         );
       })()}

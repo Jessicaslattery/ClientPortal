@@ -33,8 +33,14 @@ async function syncSchema() {
   try {
     const { prisma } = await import("@/lib/db");
     // Each statement runs on its own, so one failure never stops the others.
+    // Each change waits at most 2 seconds for a table lock, so this can never hold up pages that are in use.
     const run = async (sql: string) => {
-      try { await prisma.$executeRawUnsafe(sql); } catch (e) { console.error("Schema statement failed:", sql.slice(0, 80), e); }
+      try {
+        await prisma.$transaction(async (tx) => {
+          await tx.$executeRawUnsafe("SET LOCAL lock_timeout = '2s'");
+          await tx.$executeRawUnsafe(sql);
+        });
+      } catch (e) { console.error("Schema statement failed:", sql.slice(0, 80), e); }
     };
     await run(`ALTER TABLE "Call" ADD COLUMN IF NOT EXISTS "meetUrl" TEXT`);
     for (const n of [1, 2, 3, 4]) {
@@ -73,7 +79,7 @@ async function syncSchema() {
     // Everything else in the schema: add any table, column or index the live database is missing.
     const { SCHEMA_SYNC_STATEMENTS } = await import("@/lib/schemaSync.generated");
     for (const sql of SCHEMA_SYNC_STATEMENTS) {
-      try { await prisma.$executeRawUnsafe(sql); } catch { /* already fine or needs a manual change */ }
+      try { await run(sql); } catch { /* already fine or needs a manual change */ }
     }
 
     const seeded = await prisma.appContent.findUnique({ where: { key: "seed:setup-todos-1" } });

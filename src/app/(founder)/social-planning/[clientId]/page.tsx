@@ -16,7 +16,7 @@ export default async function ClientSocialPlanningPage({
   await requireAuth("founder");
   const { clientId } = await params;
   const { month: monthParam, tab: tabParam } = await searchParams;
-  const activeTab = tabParam === "planner" ? "planner" : "calendar";
+  const activeTab: "posts" | "stories" | "planner" = tabParam === "planner" ? "planner" : tabParam === "stories" ? "stories" : "posts";
 
   const client = await prisma.clientProfile.findUnique({
     where: { id: clientId },
@@ -34,7 +34,7 @@ export default async function ClientSocialPlanningPage({
   const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}`;
   const nextMonth = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, "0")}`;
 
-  const [posts, allMonths] = await Promise.all([
+  const [monthPosts, allMonths] = await Promise.all([
     prisma.contentPost.findMany({
       where: { clientProfileId: clientId, month },
       orderBy: { postDate: "asc" },
@@ -47,8 +47,12 @@ export default async function ClientSocialPlanningPage({
     }),
   ]);
 
+  const posts = activeTab === "planner" ? monthPosts.filter((p) => p.contentType !== "story") : monthPosts.filter((p) => (p.contentType === "story") === (activeTab === "stories"));
+  const storyCount = monthPosts.filter((p) => p.contentType === "story").length;
+  const postCount = monthPosts.length - storyCount;
+
   // Opened without a month and this month is empty: jump to the nearest month that has content.
-  if (!monthParam && posts.length === 0 && allMonths.length > 0) {
+  if (!monthParam && monthPosts.length === 0 && allMonths.length > 0) {
     const months = allMonths.map((a) => a.month).sort();
     const target = months.find((x) => x >= month) ?? months[months.length - 1];
     if (target && target !== month) redirect(`/social-planning/${clientId}?month=${target}${tabParam ? `&tab=${tabParam}` : ""}`);
@@ -88,50 +92,18 @@ export default async function ClientSocialPlanningPage({
 
       {/* Tab switcher */}
       <div className="flex gap-1 p-1 bg-[#F5F2ED] rounded-xl w-fit">
-        <Link
-          href={tabHref("calendar")}
-          className={`px-4 py-1.5 rounded-lg text-xs tracking-[0.08em] transition-colors ${
-            activeTab === "calendar"
-              ? "bg-white text-[#1A1917] shadow-sm"
-              : "text-[#7a7268] hover:text-[#1A1917]"
-          }`}
-        >
-          Calendar
-        </Link>
-        <Link
-          href={tabHref("planner")}
-          className={`px-4 py-1.5 rounded-lg text-xs tracking-[0.08em] transition-colors ${
-            activeTab === "planner"
-              ? "bg-white text-[#1A1917] shadow-sm"
-              : "text-[#7a7268] hover:text-[#1A1917]"
-          }`}
-        >
-          Planner
-        </Link>
+        {([["posts", `Posts (${postCount})`], ["stories", `Stories (${storyCount})`], ["planner", "Planner"]] as const).map(([t, label]) => (
+          <Link
+            key={t}
+            href={tabHref(t)}
+            className={`px-4 py-1.5 rounded-lg text-xs tracking-[0.08em] transition-colors ${
+              activeTab === t ? "bg-white text-[#1A1917] shadow-sm" : "text-[#7a7268] hover:text-[#1A1917]"
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
       </div>
-
-      {/* Month tabs (calendar only) */}
-      {activeTab === "calendar" && allMonths.length > 1 && (
-        <div className="flex gap-2 flex-wrap">
-          {allMonths.map(({ month: mo }) => {
-            const [y, mn] = mo.split("-").map(Number);
-            const label = new Date(y, mn - 1, 1).toLocaleDateString("en-AU", { month: "short", year: "numeric" });
-            return (
-              <Link
-                key={mo}
-                href={`/social-planning/${clientId}?month=${mo}&tab=calendar`}
-                className={`px-3 py-1 rounded-xl text-xs transition-colors ${
-                  mo === month
-                    ? "bg-[#1A1917] text-white"
-                    : "border border-[#EDEBE6] text-[#7a7268] hover:border-[#8C735A]/40"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
 
       {/* Content */}
       {activeTab === "planner" ? (
@@ -150,7 +122,7 @@ export default async function ClientSocialPlanningPage({
             status: p.status,
           }))}
         />
-      ) : activeTab === "calendar" ? (
+      ) : (
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_290px] gap-6 items-start">
         <FounderContentCalendar
           posts={posts.map((p) => ({
@@ -183,10 +155,11 @@ export default async function ClientSocialPlanningPage({
           }))}
           clientProfileId={clientId}
           month={month}
+          only={activeTab === "stories" ? "story" : "post"}
         />
         <IgFeedPreview clientProfileId={clientId} />
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
