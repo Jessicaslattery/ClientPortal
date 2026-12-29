@@ -13,7 +13,6 @@ import {
 } from "@/app/(client)/content-calendar/actions";
 import { StatusSummary } from "@/components/shared/StatusSummary";
 import { CalendarGrid } from "@/components/shared/CalendarGrid";
-import { AnalyticsForm } from "@/components/client/AnalyticsForm";
 import {
   POST_TYPES,
   POST_TYPE_LABELS,
@@ -732,7 +731,6 @@ export function ContentCalendar({
 
       {/* Analytics overview */}
       <AnalyticsOverview posts={posts} />
-      <AnalyticsForm clientProfileId={clientProfileId} />
     </div>
   );
 }
