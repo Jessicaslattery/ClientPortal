@@ -1276,6 +1276,7 @@ model ClientContentIdea {
   clientProfileId String
   kind            String   @default("post") // post | story
   text            String
+  inspo           String?  // link or note about a reel/post they love
   used            Boolean  @default(false)
   createdAt       DateTime @default(now())
 

@@ -753,9 +753,6 @@ export function ContentCalendar({
               <button onClick={() => setAddKind("post")} className="px-5 py-2.5 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase hover:bg-[#2C2520] transition-colors">
                 Add Post
               </button>
-              <button onClick={() => setAddKind("story")} className="px-5 py-2.5 rounded-full border border-[#EDEBE6] text-[#7a7268] text-[10px] tracking-[0.12em] uppercase hover:border-[#1A1917] hover:text-[#1A1917] transition-colors">
-                Add Story
-              </button>
             </div>
           )}
           {addKind === "post" && <AddPostForm defaultDate={addForDate} onClose={() => { setAddForDate(null); setAddKind(null); }} />}

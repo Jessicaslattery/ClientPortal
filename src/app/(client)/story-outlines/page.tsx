@@ -12,7 +12,7 @@ export default async function StoryOutlinesPage() {
     <div className="space-y-8 max-w-3xl">
       <div>
         <h1 className="text-4xl font-[200] text-[#1A1917]">Story Outlines</h1>
-        <p className="mt-1.5 text-sm text-[#7a7268]">Every story planned for you, day by day</p>
+        <p className="mt-1.5 text-sm text-[#7a7268]">Pick a month, then open any story to see its outline</p>
       </div>
       <StoryOutlinesList clientProfileId={session.clientProfileId} />
     </div>

@@ -30,6 +30,9 @@ export default async function MyIdeasPage() {
               <li key={i.id} className="py-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm text-[#1A1917] whitespace-pre-wrap break-words">{i.text}</p>
+                  {i.inspo && (/^https?:\/\//i.test(i.inspo)
+                    ? <a href={i.inspo} target="_blank" rel="noopener noreferrer" className="block text-xs text-[#8B7355] underline mt-1 break-all">Inspo: {i.inspo}</a>
+                    : <p className="text-xs text-[#8B7355] mt-1 break-words">Inspo: {i.inspo}</p>)}
                   <p className="text-[10px] text-[#b0a89e] mt-1">
                     {i.createdAt.toLocaleDateString("en-AU", { day: "numeric", month: "short" })}{i.used ? " · Jess has planned this" : ""}
                   </p>
@@ -50,7 +53,7 @@ export default async function MyIdeasPage() {
     <div className="space-y-6 max-w-3xl">
       <div>
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">My Content Ideas</h1>
-        <p className="mt-1 text-sm text-[#7a7268]">Got an idea for a post or a story? Type it here and Jess will see it when she plans your content.</p>
+        <p className="mt-1 text-sm text-[#7a7268]">Got an idea for a post or a story? Type it and press Enter. It is saved in your list below and Jess sees it too.</p>
       </div>
       {section("post", "Post ideas", "Reels, carousels and photo posts.", "e.g. Show how I plan a week of meals in 10 minutes")}
       {section("story", "Story ideas", "Quick ideas for your Instagram stories.", "e.g. Poll: what do you struggle with most on a Monday?")}

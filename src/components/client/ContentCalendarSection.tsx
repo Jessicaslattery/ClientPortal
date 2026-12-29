@@ -16,11 +16,11 @@ export async function ContentCalendarSection({ clientProfileId }: { clientProfil
 
   const [posts, allTimePosts, analyticsWeeks] = await Promise.all([
     prisma.contentPost.findMany({
-      where: { clientProfileId: clientProfileId, month: { in: months } },
+      where: { clientProfileId: clientProfileId, month: { in: months }, contentType: { not: "story" } },
       orderBy: { postDate: "asc" },
     }),
     prisma.contentPost.findMany({
-      where: { clientProfileId: clientProfileId },
+      where: { clientProfileId: clientProfileId, contentType: { not: "story" } },
       select: { funnel: true, contentType: true, status: true, views: true, likes: true, comments: true, shares: true, saves: true, reach: true },
     }),
     prisma.contentAnalytics.findMany({
@@ -36,7 +36,7 @@ export async function ContentCalendarSection({ clientProfileId }: { clientProfil
           Content Calendar
         </h2>
         <p className="mt-1.5 text-sm text-[#7a7268]">
-          Your personalised day-to-day content plan
+          Your reels, carousels and posts for the feed. Stories are on the Story Outlines page.
         </p>
       </div>
 

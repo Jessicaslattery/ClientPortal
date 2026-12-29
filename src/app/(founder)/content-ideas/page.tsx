@@ -57,6 +57,9 @@ export default async function ContentIdeasPage({ searchParams }: { searchParams:
                 <div className="min-w-0">
                   <p className="text-[10px] tracking-[0.12em] uppercase text-[#8C735A]">{nameOf.get(i.clientProfileId) ?? "Client"} · {i.kind === "story" ? "Story" : "Post"}</p>
                   <p className="text-sm text-[#1A1917] whitespace-pre-wrap break-words mt-0.5">{i.text}</p>
+                  {i.inspo && (/^https?:\/\//i.test(i.inspo)
+                    ? <a href={i.inspo} target="_blank" rel="noopener noreferrer" className="block text-xs text-[#8B7355] underline mt-1 break-all">Inspo: {i.inspo}</a>
+                    : <p className="text-xs text-[#8B7355] mt-1 break-words">Inspo: {i.inspo}</p>)}
                   <p className="text-[10px] text-[#b0a89e] mt-1">{i.createdAt.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}</p>
                 </div>
                 <div className="flex shrink-0 gap-3">

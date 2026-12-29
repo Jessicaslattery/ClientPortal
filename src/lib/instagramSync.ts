@@ -76,18 +76,21 @@ export async function syncConnection(connectionId: string): Promise<SyncResult> 
       if (prev) await save(today, "followers_gained", me.followers_count - prev.value);
     }
 
-    // Daily reach for the last 30 days
-    try {
-      const since = new Date(today.getTime() - 29 * 86400_000);
-      const r = await ig<{ data: { name: string; values: { value: number; end_time: string }[] }[] }>("me/insights", token, {
-        metric: "reach",
-        period: "day",
-        since: unix(since),
-        until: unix(new Date(today.getTime() + 86400_000)),
-      });
-      for (const v of r.data?.[0]?.values ?? []) await save(dayStart(new Date(v.end_time)), "reach", v.value);
-    } catch (e) {
-      if (e instanceof IgError && e.code === 190) throw e;
+    // Daily reach for the last 90 days, fetched in three 30 day chunks (Instagram's limit per request)
+    for (let chunk = 0; chunk < 3; chunk++) {
+      try {
+        const since = new Date(today.getTime() - (29 + chunk * 30) * 86400_000);
+        const until = new Date(today.getTime() + 86400_000 - chunk * 30 * 86400_000);
+        const r = await ig<{ data: { name: string; values: { value: number; end_time: string }[] }[] }>("me/insights", token, {
+          metric: "reach",
+          period: "day",
+          since: unix(since),
+          until: unix(until),
+        });
+        for (const v of r.data?.[0]?.values ?? []) await save(dayStart(new Date(v.end_time)), "reach", v.value);
+      } catch (e) {
+        if (e instanceof IgError && e.code === 190) throw e;
+      }
     }
 
     // Yesterday's totals for the other account metrics

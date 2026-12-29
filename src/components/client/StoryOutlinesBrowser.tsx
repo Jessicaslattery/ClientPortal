@@ -1,0 +1,90 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+export type StoryRow = { id: string; month: string; date: string; topic: string; details: string; posted: boolean };
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const label = (m: string) => { const [y, mm] = m.split("-").map(Number); return `${MONTHS[mm - 1]} ${y}`; };
+
+// Month picker, calendar and a drop-down outline for every story.
+export function StoryOutlinesBrowser({ stories, initialMonth }: { stories: StoryRow[]; initialMonth: string }) {
+  const months = useMemo(() => [...new Set(stories.map((s) => s.month))].sort(), [stories]);
+  const [month, setMonth] = useState(initialMonth);
+  const [open, setOpen] = useState<string | null>(null);
+  const idx = months.indexOf(month);
+  const list = stories.filter((s) => s.month === month).sort((a, b) => a.date.localeCompare(b.date));
+  const [y, m] = month.split("-").map(Number);
+  const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const byDay = new Map<number, StoryRow[]>();
+  for (const s of list) { const d = Number(s.date.slice(8, 10)); byDay.set(d, [...(byDay.get(d) ?? []), s]); }
+
+  function pick(s: StoryRow) {
+    setOpen(s.id);
+    requestAnimationFrame(() => document.getElementById(`story-${s.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-3">
+        <button disabled={idx <= 0} onClick={() => { setMonth(months[idx - 1]); setOpen(null); }} className="h-9 w-9 rounded-full border border-[#EDEBE6] text-[#1A1917] disabled:opacity-30">&larr;</button>
+        <select value={month} onChange={(e) => { setMonth(e.target.value); setOpen(null); }} className="rounded-full border border-[#EDEBE6] bg-white px-4 py-2 text-sm text-[#1A1917]">
+          {months.map((mo) => <option key={mo} value={mo}>{label(mo)}</option>)}
+        </select>
+        <button disabled={idx >= months.length - 1} onClick={() => { setMonth(months[idx + 1]); setOpen(null); }} className="h-9 w-9 rounded-full border border-[#EDEBE6] text-[#1A1917] disabled:opacity-30">&rarr;</button>
+        <p className="text-xs text-[#7a7268]">{list.length} {list.length === 1 ? "story" : "stories"}</p>
+      </div>
+
+      <div className="rounded-3xl border border-[#E8E2D9] bg-white overflow-x-auto">
+        <div className="min-w-[640px]">
+          <div className="grid grid-cols-7 border-b border-[#E8E2D9]">
+            {DAYS.map((d) => <div key={d} className="py-2 text-center text-[10px] tracking-[0.1em] uppercase text-[#8C8277]">{d}</div>)}
+          </div>
+          <div className="grid grid-cols-7">
+            {Array.from({ length: lead }).map((_, i) => <div key={`e${i}`} className="min-h-[96px] border-b border-r border-[#E8E2D9] bg-[#FAFAF8]" />)}
+            {Array.from({ length: count }, (_, i) => i + 1).map((d) => (
+              <div key={d} className="min-h-[96px] border-b border-r border-[#E8E2D9] p-1.5">
+                <p className="text-[11px] text-[#5C5550] mb-1">{d}</p>
+                {(byDay.get(d) ?? []).map((s) => (
+                  <button key={s.id} onClick={() => pick(s)} className={`w-full text-left rounded-lg border-l-2 border-[#C8B89A] px-2 py-1 text-[11px] leading-4 line-clamp-3 ${open === s.id ? "bg-[#F5F2ED]" : "bg-white hover:bg-[#FAFAF8]"} text-[#1A1917]`}>
+                    {s.topic || "Story"}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        {list.length === 0 && <p className="text-sm text-[#b0a89e]">No stories planned this month.</p>}
+        {list.map((s) => {
+          const dt = new Date(`${s.date}T12:00:00Z`);
+          const isOpen = open === s.id;
+          return (
+            <div key={s.id} id={`story-${s.id}`} className="rounded-2xl border border-[#EDEBE6] bg-white overflow-hidden scroll-mt-6">
+              <button onClick={() => setOpen(isOpen ? null : s.id)} className="w-full flex items-center gap-4 px-5 py-4 text-left">
+                <div className="w-12 shrink-0 text-center">
+                  <p className="text-[10px] uppercase text-[#b0a89e]">{DAYS[dt.getUTCDay()]}</p>
+                  <p className="text-lg font-[300] text-[#1A1917] leading-none">{dt.getUTCDate()}</p>
+                </div>
+                <p className="flex-1 text-sm text-[#1A1917]">{s.topic || "Story"}</p>
+                {s.posted && <span className="text-[10px] text-[#2D6A4F]">Posted</span>}
+                <span className={`text-[#b0a89e] text-xs transition-transform ${isOpen ? "rotate-180" : ""}`}>&#9662;</span>
+              </button>
+              {isOpen && (
+                <div className="px-5 pb-5 pl-[84px] -mt-1">
+                  {s.details
+                    ? <p className="text-sm text-[#5C5550] whitespace-pre-wrap leading-6">{s.details}</p>
+                    : <p className="text-sm text-[#b0a89e]">No outline added for this story yet.</p>}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

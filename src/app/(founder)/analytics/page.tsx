@@ -7,7 +7,8 @@ function engagementScore(p: { likes: number | null; comments: number | null; sha
   return (p.likes ?? 0) + (p.comments ?? 0) * 2 + (p.shares ?? 0) * 3 + (p.saves ?? 0) * 3;
 }
 
-export default async function FounderAnalyticsPage() {
+export default async function FounderAnalyticsPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+  const { range } = await searchParams;
   await requireAuth("founder");
 
   const now = new Date();
@@ -79,7 +80,7 @@ export default async function FounderAnalyticsPage() {
 
   return (
     <div className="space-y-10">
-      <IgWeeklyOverview />
+      <IgWeeklyOverview days={Number(range) || 7} />
       <div>
         <h1 className="text-4xl font-[300] tracking-tight text-[#1A1917]">Analytics</h1>
         <p className="mt-1.5 text-sm text-[#7a7268]">{monthName}: performance across all clients</p>
