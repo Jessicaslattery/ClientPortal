@@ -12,7 +12,7 @@ function hmac(data: string): string {
 }
 
 async function signSession(payload: SessionUser): Promise<string> {
-  const exp = Date.now() + 30 * 60 * 1000; // 30 min preview
+  const exp = Date.now() + 8 * 60 * 60 * 1000; // 8 hour preview
   const encoded = Buffer.from(JSON.stringify({ ...payload, exp })).toString("base64url");
   return `${encoded}.${hmac(encoded)}`;
 }
@@ -62,7 +62,7 @@ export async function GET(
     httpOnly: true,
     secure: isSecure,
     sameSite: "lax",
-    maxAge: 30 * 60,
+    maxAge: 8 * 60 * 60,
     path: "/",
   });
 

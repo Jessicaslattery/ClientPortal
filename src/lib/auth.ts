@@ -73,6 +73,7 @@ export async function login(email: string, password: string): Promise<{ error?: 
 
   const token = await signSession(sessionUser);
   const cookieStore = await cookies();
+  cookieStore.delete("pivot_preview");
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production" && (process.env.APP_URL ?? "").startsWith("https://"),
@@ -88,6 +89,7 @@ export async function login(email: string, password: string): Promise<{ error?: 
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE);
+  cookieStore.delete("pivot_preview");
   redirect("/login");
 }
 
@@ -101,25 +103,29 @@ export async function getRealSession(): Promise<SessionUser | null> {
 
 export async function getSession(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
-  // Check preview cookie first (set when founder uses "View portal" link)
+  const real = await getRealSession();
+  // The "View portal" preview only applies while the real signed-in user is the founder or staff.
   const previewToken = cookieStore.get("pivot_preview")?.value;
-  if (previewToken) {
+  if (previewToken && real && real.role !== "client") {
     const session = await verifySession(previewToken);
     if (session) return session;
   }
-  const token = cookieStore.get(SESSION_COOKIE)?.value;
-  if (!token) return null;
-  return verifySession(token);
+  return real;
 }
 
 export async function requireAuth(
   role?: "founder" | "client" | "staff" | Array<"founder" | "client" | "staff">
 ): Promise<SessionUser> {
-  const session = await getSession();
+  let session = await getSession();
   if (!session) redirect("/login");
   if (role) {
     const allowed = Array.isArray(role) ? role : [role];
-    if (!allowed.includes(session.role)) redirect("/login");
+    if (!allowed.includes(session.role)) {
+      // While previewing a client, founder pages must still work with the real founder login.
+      const real = await getRealSession();
+      if (real && allowed.includes(real.role)) session = real;
+      else redirect("/login");
+    }
   }
   // For client sessions, re-check isActive on every request so lock-out takes effect immediately
   if (session.role === "client" && session.clientProfileId) {
