@@ -40,6 +40,7 @@ export async function ContentCalendarSection({ clientProfileId }: { clientProfil
         </p>
       </div>
 
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_290px] gap-6 items-start">
       <ContentCalendar
         allPosts={posts.map((p) => ({
           id: p.id,
@@ -71,6 +72,7 @@ export async function ContentCalendarSection({ clientProfileId }: { clientProfil
       />
 
       <IgFeedPreview clientProfileId={clientProfileId} />
+      </div>
 
       <ContentAnalyticsHistory
         allPosts={allTimePosts}

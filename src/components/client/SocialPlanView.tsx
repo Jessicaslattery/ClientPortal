@@ -77,17 +77,10 @@ export function SocialPlanView({
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+      {currentPlan && (
         <div>
           <h2 className="text-xl font-[300] text-[#1A1917]">{planMonth} {planYear}</h2>
           <p className="text-xs text-[#b0a89e] mt-0.5">Your monthly content strategy</p>
-        </div>
-      </div>
-
-      {!currentPlan && (
-        <div className="rounded-2xl border border-[#EDEBE6] bg-[#FFFFFF] p-8 text-center space-y-4">
-          <p className="text-sm text-[#7a7268]">No strategy published for {currentMonthName} {currentYear} yet.</p>
         </div>
       )}
 

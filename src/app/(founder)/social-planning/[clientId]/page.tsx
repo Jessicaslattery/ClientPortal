@@ -151,7 +151,7 @@ export default async function ClientSocialPlanningPage({
           }))}
         />
       ) : activeTab === "calendar" ? (
-        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-6 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_290px] gap-6 items-start">
         <FounderContentCalendar
           posts={posts.map((p) => ({
             id: p.id,

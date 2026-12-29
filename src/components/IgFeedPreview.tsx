@@ -1,37 +1,52 @@
 import { prisma } from "@/lib/db";
 
-// A small preview of the client's real Instagram feed, newest first.
+// The client's Instagram feed inside a phone, newest first. Placeholder tiles show until Instagram is connected.
 export async function IgFeedPreview({ clientProfileId }: { clientProfileId: string }) {
-  const media = await prisma.instagramMedia
-    .findMany({
-      where: { connection: { smsClient: { clientProfileId } } },
-      orderBy: { timestamp: "desc" },
-      take: 12,
-      select: { id: true, thumbnailUrl: true, permalink: true, mediaType: true, timestamp: true },
-    })
-    .catch(() => []);
+  const [media, profile] = await Promise.all([
+    prisma.instagramMedia
+      .findMany({
+        where: { connection: { smsClient: { clientProfileId } } },
+        orderBy: { timestamp: "desc" },
+        take: 18,
+        select: { id: true, thumbnailUrl: true, permalink: true },
+      })
+      .catch(() => []),
+    prisma.clientProfile.findUnique({ where: { id: clientProfileId }, select: { instagram: true, founderName: true } }).catch(() => null),
+  ]);
+  const handle = (profile?.instagram ?? "").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/.*$/, "");
+  const tiles = Array.from({ length: 18 }, (_, i) => media[i] ?? null);
   return (
-    <div className="rounded-2xl border border-[#EDEBE6] bg-white p-4">
-      <p className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-3">Instagram feed</p>
-      {media.length === 0 ? (
-        <p className="text-xs text-[#b0a89e] leading-5">Instagram is not connected yet. Once it is, the latest posts show up here.</p>
-      ) : (
-        <div className="grid grid-cols-3 gap-1">
-          {media.map((m) => (
-            <a key={m.id} href={m.permalink ?? undefined} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/5] overflow-hidden rounded-md bg-[#F5F2ED]">
-              {m.thumbnailUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={m.thumbnailUrl} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+    <div className="xl:sticky xl:top-6 mx-auto w-[270px]">
+      <div className="rounded-[44px] bg-[#1A1917] p-[9px] shadow-[0_18px_40px_rgba(26,25,23,0.25)]">
+        <div className="relative rounded-[36px] bg-white overflow-hidden h-[540px] flex flex-col">
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 h-[22px] w-[78px] rounded-full bg-[#1A1917] z-10" />
+          <div className="pt-9 px-4 pb-2 flex items-center justify-between border-b border-[#EDEBE6] bg-white">
+            <p className="text-[13px] font-semibold text-[#1A1917] truncate">{handle ? `@${handle}` : (profile?.founderName ?? "Instagram")}</p>
+            <span className="text-[#1A1917] text-lg leading-none">+</span>
+          </div>
+          <div className="flex-1 overflow-y-auto">
+            <div className="grid grid-cols-3 gap-[1px] bg-[#EDEBE6]">
+              {tiles.map((m, i) =>
+                m ? (
+                  <a key={m.id} href={m.permalink ?? undefined} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/5] bg-[#F5F2ED]">
+                    {m.thumbnailUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.thumbnailUrl} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    )}
+                  </a>
+                ) : (
+                  <div key={`p${i}`} className="aspect-[4/5] bg-[#F5F2ED]" />
+                )
               )}
-              {m.timestamp && (
-                <span className="absolute bottom-0.5 left-0.5 rounded bg-black/50 px-1 text-[8px] text-white">
-                  {m.timestamp.toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
-                </span>
-              )}
-            </a>
-          ))}
+            </div>
+          </div>
+          <div className="h-11 border-t border-[#EDEBE6] bg-white flex items-center justify-around text-[#1A1917]">
+            {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`h-4 w-4 rounded-[5px] border ${i === 4 ? "bg-[#1A1917] border-[#1A1917] rounded-full" : "border-[#1A1917]"}`} />)}
+          </div>
+          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-24 rounded-full bg-[#1A1917]/80" />
         </div>
-      )}
+      </div>
+      {media.length === 0 && <p className="text-[11px] text-[#b0a89e] text-center mt-3 leading-4">Instagram is not connected yet. The latest posts show here once it is.</p>}
     </div>
   );
 }
