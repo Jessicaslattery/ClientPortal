@@ -7,6 +7,7 @@ import {
   founderAddStoryAction,
   founderDeletePostAction,
   founderUpdatePostStatusAction,
+  founderLogMetricsAction,
   founderReschedulePostAction,
   founderAcknowledgeFeedbackAction,
 } from "@/app/(founder)/clients/[id]/content-calendar/actions";
@@ -252,6 +253,23 @@ function PostRow({
                     </p>
                   </div>
                 </>
+              )}
+
+              {/* Type in results by hand */}
+              {!story && (
+                <details className="rounded-2xl border border-[#EDEBE6] bg-white p-4">
+                  <summary className="cursor-pointer text-[10px] tracking-[0.12em] text-[#7a7268]">{hasMetrics ? "Edit results" : "Add results (marks it Posted)"}</summary>
+                  <form action={founderLogMetricsAction} className="mt-3 grid grid-cols-3 gap-2">
+                    <input type="hidden" name="postId" value={post.id} />
+                    <input type="hidden" name="clientProfileId" value={clientProfileId} />
+                    {([["likes", "Likes"], ["comments", "Comments"], ["saves", "Saves"], ["shares", "Shares"], ["views", "Views"], ["reach", "Reach"]] as const).map(([k, l]) => (
+                      <label key={k} className="text-[10px] text-[#b0a89e]">{l}
+                        <input name={k} type="number" min={0} defaultValue={(post[k] as number | null | undefined) ?? ""} className="mt-1 w-full rounded-lg border border-[#EDEBE6] px-2 py-1.5 text-xs text-[#1A1917]" />
+                      </label>
+                    ))}
+                    <button className="col-span-3 mt-1 px-4 py-2 rounded-full bg-[#1A1917] text-[#FAFAF8] text-[10px] tracking-[0.12em] uppercase">Save results</button>
+                  </form>
+                </details>
               )}
 
               {/* Analytics */}

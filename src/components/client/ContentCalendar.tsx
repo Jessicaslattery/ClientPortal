@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useActionState, useTransition } from "react";
+import { Fragment, useState, useActionState, useTransition } from "react";
 import {
   updatePostStatus,
   updatePostOutcome,
@@ -763,76 +763,70 @@ export function ContentCalendar({
 function ListView({ posts }: { posts: Post[] }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const sorted = [...posts].sort((a, b) => new Date(a.postDate).getTime() - new Date(b.postDate).getTime());
-
-  const byWeek = new Map<string, Post[]>();
-  for (const post of sorted) {
-    const d = new Date(post.postDate);
-    const monday = new Date(d);
-    monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    const key = monday.toISOString().slice(0, 10);
-    if (!byWeek.has(key)) byWeek.set(key, []);
-    byWeek.get(key)!.push(post);
-  }
+  const heads = ["Date", "Type", "Topic", "Hook", "Inspo", "Funnel", "Status", "Results"];
 
   return (
-    <div className="space-y-6">
-      {Array.from(byWeek.entries()).map(([weekStart, weekPosts]) => {
-        const weekDate = new Date(weekStart);
-        const weekEnd = new Date(weekDate);
-        weekEnd.setDate(weekDate.getDate() + 6);
-        const weekLabel = `${weekDate.toLocaleDateString("en-AU", { day: "numeric", month: "short" })} – ${weekEnd.toLocaleDateString("en-AU", { day: "numeric", month: "short" })}`;
-        return (
-          <div key={weekStart}>
-            <p className="text-[10px] tracking-[0.15em] uppercase text-[#b0a89e] mb-3">{weekLabel}</p>
-            <div className="rounded-2xl border border-[#EDEBE6] divide-y divide-[#EDEBE6]">
-              {weekPosts.map((post) => {
-                const isExpanded = expandedId === post.id;
-                const story = isStory(post);
-                return (
-                  <div key={post.id}>
-                    <button
-                      onClick={() => setExpandedId(isExpanded ? null : post.id)}
-                      className="w-full text-left px-5 py-5 hover:bg-[#F5F2ED] transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="min-w-0 space-y-2">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs text-[#7a7268]">
-                              {new Date(post.postDate).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}
-                            </span>
-                            <span
-                              className="text-[10px] px-1.5 py-0.5 rounded-full text-white"
-                              style={{ backgroundColor: TYPE_COLORS[post.contentType] }}
-                            >{story ? "Story" : POST_TYPE_LABELS[post.contentType] ?? post.contentType}</span>
-                            {!story && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: `${FUNNEL_COLORS[post.funnel]}20`, color: FUNNEL_COLORS[post.funnel] }}>
-                                {FUNNEL_LABELS[post.funnel]}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-sm text-[#1A1917] font-medium leading-snug">{story ? (post.planDetails?.slice(0, 60) || "Story") : (post.hook || "Untitled")}</p>
-                          {post.status === "complete" && (
-                            <p className="text-[10px] text-[#7a7268] mt-1">Likes {post.likes ?? "-"} · Comments {post.comments ?? "-"} · Saves {post.saves ?? "-"} · Shares {post.shares ?? "-"}</p>
-                          )}
-                        </div>
-                        <span className="shrink-0 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-[0.08em]" style={{ backgroundColor: STATUS_BG[post.status], color: STATUS_TEXT[post.status] }}>
-                          {post.status === "complete" ? "Posted" : STATUS_LABELS[post.status]}
-                        </span>
-                      </div>
-                    </button>
-                    {isExpanded && (
-                      <div className="px-5 pb-5 border-t border-[#EDEBE6] bg-[#FAFAF8] pt-5">
-                        <PostContent post={post} />
-                      </div>
+    <div className="overflow-x-auto rounded-2xl border border-[#EDEBE6] bg-white">
+      <table className="w-full text-left border-collapse min-w-[900px]">
+        <thead>
+          <tr className="border-b border-[#EDEBE6] bg-[#FAFAF8]">
+            {heads.map((h) => (
+              <th key={h} className="px-3 py-2.5 text-[9px] tracking-[0.14em] uppercase text-[#b0a89e] font-[400] whitespace-nowrap">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.length === 0 && (
+            <tr><td colSpan={heads.length} className="px-6 py-10 text-center text-sm text-[#7a7268]">Nothing planned for this month.</td></tr>
+          )}
+          {sorted.map((post) => {
+            const story = isStory(post);
+            const open = expandedId === post.id;
+            const posted = post.status === "complete";
+            return (
+              <Fragment key={post.id}>
+                <tr onClick={() => setExpandedId(open ? null : post.id)} className="border-b border-[#EDEBE6] hover:bg-[#F5F2ED] cursor-pointer align-top">
+                  <td className="px-3 py-2.5 text-xs text-[#1A1917] whitespace-nowrap">
+                    {new Date(post.postDate).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full text-white whitespace-nowrap" style={{ backgroundColor: TYPE_COLORS[post.contentType] }}>
+                      {story ? "Story" : POST_TYPE_LABELS[post.contentType] ?? post.contentType}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2.5 text-xs text-[#1A1917] min-w-[160px]">{story ? (post.planDetails?.slice(0, 80) || "Story") : (post.topic || "-")}</td>
+                  <td className="px-3 py-2.5 text-xs text-[#1A1917] min-w-[160px]">{story ? "" : post.hook}</td>
+                  <td className="px-3 py-2.5 text-xs">
+                    {post.inspirationLink ? (
+                      <a href={post.inspirationLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-[#8C735A] underline">Link</a>
+                    ) : ""}
+                  </td>
+                  <td className="px-3 py-2.5">
+                    {!story && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap" style={{ backgroundColor: `${FUNNEL_COLORS[post.funnel]}20`, color: FUNNEL_COLORS[post.funnel] }}>
+                        {FUNNEL_LABELS[post.funnel]}
+                      </span>
                     )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full uppercase tracking-[0.08em] whitespace-nowrap" style={{ backgroundColor: STATUS_BG[post.status], color: STATUS_TEXT[post.status] }}>
+                      {posted ? "Posted" : STATUS_LABELS[post.status]}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2.5 text-[10px] text-[#7a7268] whitespace-nowrap">
+                    {posted ? `Likes ${post.likes ?? "-"} · Comments ${post.comments ?? "-"} · Saves ${post.saves ?? "-"} · Shares ${post.shares ?? "-"}` : ""}
+                  </td>
+                </tr>
+                {open && (
+                  <tr className="border-b border-[#EDEBE6] bg-[#FAFAF8]">
+                    <td colSpan={heads.length} className="px-5 py-5"><PostContent post={post} /></td>
+                  </tr>
+                )}
+              </Fragment>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
-

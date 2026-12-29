@@ -222,3 +222,24 @@ export async function founderAcknowledgeFeedbackAction(
   });
   revalidateCalendar(clientProfileId);
 }
+
+// The founder types in a post's results by hand (until Instagram is connected and fills them in).
+export async function founderLogMetricsAction(formData: FormData) {
+  await requireAuth("founder");
+  const postId = String(formData.get("postId") ?? "");
+  const clientProfileId = String(formData.get("clientProfileId") ?? "");
+  const num = (k: string) => {
+    const v = String(formData.get(k) ?? "").trim();
+    const n = v === "" ? null : parseInt(v, 10);
+    return n == null || isNaN(n) || n < 0 ? null : n;
+  };
+  await prisma.contentPost.updateMany({
+    where: { id: postId, clientProfileId },
+    data: {
+      views: num("views"), likes: num("likes"), comments: num("comments"),
+      shares: num("shares"), saves: num("saves"), reach: num("reach"),
+      status: "complete", productionStage: "posted", metricsLoggedAt: new Date(),
+    },
+  });
+  revalidateCalendar(clientProfileId);
+}
