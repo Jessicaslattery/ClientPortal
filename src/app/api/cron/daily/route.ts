@@ -16,6 +16,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // Keep the database layout up to date overnight (does nothing when it is already current).
+  try { const { syncSchemaOnce } = await import("@/instrumentation"); await syncSchemaOnce(); } catch { /* reported by Check database */ }
+
   const founder = await prisma.user.findFirst({ where: { role: "founder" }, select: { id: true } });
   const summary = { scheduledSent: 0, remindersSent: 0, nudgesSent: 0, weeklySummary: false, instagram: 0, errors: [] as string[] };
 

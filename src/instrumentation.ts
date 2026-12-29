@@ -3,14 +3,13 @@
 // never take pages down.
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || !process.env.DATABASE_URL) return;
-  // Never hold the server back while this runs: pages must load straight away. It runs in the background,
-  // and only when the database layout changed since the last time it ran.
-  await syncSchemaOnce();
+  // Nothing runs at startup any more: a slow database must never stop pages from loading.
+  // The repair is run from the nightly job and the "Check database" button instead.
 }
 
 const SYNC_VERSION = "v3";
 
-async function syncSchemaOnce() {
+export async function syncSchemaOnce() {
   try {
     const crypto = await import("crypto");
     const { prisma } = await import("@/lib/db");
