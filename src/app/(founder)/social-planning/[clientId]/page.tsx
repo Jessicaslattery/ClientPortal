@@ -1,6 +1,6 @@
 import { requireAuth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { FounderContentCalendar } from "@/components/founder/FounderContentCalendar";
 import { PostPlannerTable } from "@/components/founder/PostPlannerTable";
@@ -45,6 +45,13 @@ export default async function ClientSocialPlanningPage({
       orderBy: { month: "desc" },
     }),
   ]);
+
+  // Opened without a month and this month is empty: jump to the nearest month that has content.
+  if (!monthParam && posts.length === 0 && allMonths.length > 0) {
+    const months = allMonths.map((a) => a.month).sort();
+    const target = months.find((x) => x >= month) ?? months[months.length - 1];
+    if (target && target !== month) redirect(`/social-planning/${clientId}?month=${target}${tabParam ? `&tab=${tabParam}` : ""}`);
+  }
 
   const tabHref = (t: string) => `/social-planning/${clientId}?month=${month}&tab=${t}`;
 
