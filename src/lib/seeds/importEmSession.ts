@@ -27,6 +27,15 @@ GOALS
 - Em can comfortably onboard 5 to 10 new clients a week.
 - Bring in a DM VA at around 40 clients.`;
 
+const WINS = [
+  "Signed a new client today from a website application, replacing the one who pulled out",
+  "4 new website enquiries this week, and one is already signed",
+  "Came up first when asked AI for the best fitness coach in Australia (the Perth client and Monday's consult both came from AI)",
+  "Giselle is down 2kg in 2 weeks, plus centimetres",
+  "Exercise physiology PD points done before the 31 December deadline",
+  "11 people opted in for the free guides, 7 of them for Sustainable Weight Loss",
+];
+
 const DECISIONS = [
   "New client pricing: Signature $89 now, $93 from the week of 4 Jan, $99 from the week of 11 Jan.",
   "New client pricing: Essential $73 now, $83 from the week of 4 Jan and the week of 11 Jan. Nutrition only matches Essential at $83.",
@@ -104,6 +113,12 @@ export async function importEmSession(): Promise<string> {
     });
   }
   await prisma.appContent.upsert({ where: { key: KEY }, create: { key: KEY, value: "done" }, update: { value: "done" } }).catch(() => {});
+  const haveWins = await prisma.clientWin.findMany({ where: { clientProfileId: emily.id }, select: { title: true } });
+  const seenWins = new Set(haveWins.map((w) => w.title.trim().toLowerCase()));
+  const newWins = WINS.filter((w) => !seenWins.has(w.trim().toLowerCase()));
+  if (newWins.length) {
+    await prisma.clientWin.createMany({ data: newWins.map((title) => ({ clientProfileId: emily.id, title, category: "session", celebratedAt: when })) });
+  }
   const em = rows.filter((r) => r.assignedTo === "client").length;
-  return `Em's 29 Dec session: ${notes}, ${em} tasks added to Em's tasks and ${rows.length - em} to My Tasks.`;
+  return `Em's 29 Dec session: ${notes}, ${em} tasks added to Em's tasks and ${rows.length - em} to My Tasks, ${newWins.length} wins added to her Wins.`;
 }

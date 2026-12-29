@@ -67,6 +67,13 @@ export default async function ClientProfilePage({
 
   if (!client) notFound();
   const activity = await prisma.activityLog.findMany({ where: { clientProfileId: id }, orderBy: { createdAt: "desc" }, take: 200 }).catch(() => []);
+  const sessionNotes = await prisma.call.findMany({
+    where: { clientProfileId: id, summaryContent: { not: null } },
+    orderBy: { scheduledAt: "desc" },
+    take: 100,
+    select: { id: true, title: true, scheduledAt: true, summaryContent: true, keyDecisions: true, nextSteps: true },
+  }).catch(() => []);
+  const allWins = await prisma.clientWin.findMany({ where: { clientProfileId: id }, orderBy: { celebratedAt: "desc" }, take: 200, select: { id: true, title: true, description: true, celebratedAt: true } }).catch(() => []);
   const myNotes = await prisma.clientNote.findMany({ where: { clientProfileId: id }, orderBy: { createdAt: "desc" }, take: 50 }).catch(() => []);
   if (await syncOnboardingSteps(id).catch(() => false)) {
     client.onboardingSteps = await prisma.onboardingStep.findMany({ where: { clientProfileId: id }, orderBy: { step: "asc" } });
@@ -610,7 +617,7 @@ export default async function ClientProfilePage({
           { key: "deliverables", label: "Deliverables", content: deliverablesContent },
           { key: "instagram", label: "Instagram", content: igContent },
           { key: "data", label: "Goals & Data", content: <ClientDataTab clientId={client.id} /> },
-          { key: "activity", label: "Activity", content: <ClientActivityTab entries={activity} /> },
+          { key: "activity", label: "Activity", content: <ClientActivityTab entries={activity} sessionNotes={sessionNotes} wins={allWins} /> },
         ]}
       />
 
