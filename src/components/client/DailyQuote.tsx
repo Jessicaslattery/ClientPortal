@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const BG = "#F5F2ED";
 const INK = "#1A1714";
@@ -25,44 +25,33 @@ async function makeImage(quote: string): Promise<Blob> {
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.textBaseline = "top";
-  let size = 84;
+  const FONT = `"Plus Jakarta Sans", Inter, system-ui, sans-serif`;
+  try { await Promise.all([document.fonts.load(`300 80px ${FONT}`), document.fonts.load(`200 80px ${FONT}`)]); } catch { /* fall back to system font */ }
+  let size = 124;
   let lines: string[] = [];
-  for (; size >= 52; size -= 4) {
-    ctx.font = `300 ${size}px Georgia, 'Times New Roman', serif`;
-    lines = wrap(ctx, quote, W - 220);
-    if (lines.length <= 8) break;
+  for (; size >= 56; size -= 4) {
+    ctx.font = `300 ${size}px ${FONT}`;
+    lines = wrap(ctx, quote, W - 180);
+    if (lines.length * size * 1.28 <= 1050) break;
   }
-  const lh = size * 1.3;
-  let y = 300;
-  ctx.fillStyle = "#C8B89A"; ctx.fillRect(W / 2 - 40, 220, 80, 3);
+  const lh = size * 1.28;
+  let y = 330;
+  ctx.fillStyle = "#C8B89A"; ctx.fillRect(W / 2 - 40, 230, 80, 3);
   ctx.fillStyle = INK;
   for (const l of lines) { ctx.fillText(l, W / 2, y); y += lh; }
   const img = new Image();
   await new Promise<void>((res) => { img.onload = () => res(); img.onerror = () => res(); img.src = "/logo.svg"; });
   if (img.naturalWidth) {
-    const lw = 360, lhgt = (lw * 230) / 420;
-    ctx.drawImage(img, (W - lw) / 2, H - 200 - lhgt, lw, lhgt);
+    const lw = 210, lhgt = (lw * 230) / 420;
+    ctx.drawImage(img, (W - lw) / 2, H - 170 - lhgt, lw, lhgt);
   }
   return await new Promise<Blob>((res) => c.toBlob((b) => res(b!), "image/png"));
 }
 
-export function DailyQuote({ quote, dateKey }: { quote: string; dateKey: string }) {
+export function DailyQuote({ quote }: { quote: string; dateKey?: string }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
-  const seen = useRef(false);
-
-  useEffect(() => {
-    if (seen.current) return;
-    seen.current = true;
-    try {
-      if (localStorage.getItem("pivot_quote_seen") !== dateKey) {
-        setOpen(true);
-        localStorage.setItem("pivot_quote_seen", dateKey);
-      }
-    } catch { /* private mode: skip the popup */ }
-  }, [dateKey]);
-
   async function share() {
     setBusy(true); setNote("");
     try {
@@ -81,11 +70,11 @@ export function DailyQuote({ quote, dateKey }: { quote: string; dateKey: string 
   }
 
   const card = (
-    <div className="relative rounded-3xl bg-[#F5F2ED] flex flex-col items-center text-center px-8 pt-12 pb-10 w-full aspect-[9/14] max-h-[78vh]">
+    <div className="relative rounded-3xl bg-[#F5F2ED] flex flex-col items-center text-center px-8 pt-12 pb-10 w-full aspect-[9/16] max-h-[80vh]">
       <span className="block w-10 h-px bg-[#C8B89A] mb-8" />
-      <p className="font-[300] text-[#1A1714] text-[1.65rem] leading-[1.3] tracking-tight" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>{quote}</p>
+      <p className="font-[300] text-[#1A1714] text-[2rem] leading-[1.28] tracking-tight">{quote}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg" alt="Pivot Co." className="mt-auto w-28" />
+      <img src="/logo.svg" alt="Pivot Co." className="mt-auto w-16" />
     </div>
   );
 
@@ -94,7 +83,7 @@ export function DailyQuote({ quote, dateKey }: { quote: string; dateKey: string 
       <div className="rounded-3xl bg-[#F5F2ED] px-6 py-6 md:px-8 flex flex-wrap items-center gap-4 justify-between">
         <div className="min-w-0 flex-1">
           <p className="text-[9px] tracking-[0.2em] uppercase text-[#7a7268] mb-2">Today&apos;s quote</p>
-          <p className="text-lg md:text-xl font-[300] text-[#1A1714] leading-snug" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>{quote}</p>
+          <p className="text-lg md:text-xl font-[300] text-[#1A1714] leading-snug">{quote}</p>
         </div>
         <div className="flex gap-2 shrink-0">
           <button onClick={() => setOpen(true)} className="px-4 py-2 rounded-full border border-[#1A1917] text-[#1A1917] text-[10px] tracking-[0.12em] uppercase">View</button>
