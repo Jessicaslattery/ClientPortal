@@ -488,6 +488,10 @@ function PostContent({ post }: { post: Post }) {
         <form action={formAction} className="space-y-4 pt-1">
           <input type="hidden" name="postId" value={post.id} />
           <input type="hidden" name="isStory" value={story ? "true" : "false"} />
+          <div>
+            <label className={labelClass}>Date</label>
+            <input type="date" name="postDate" defaultValue={post.postDate.slice(0, 10)} className={inputClass} />
+          </div>
           {story ? (
             <div>
               <label className={labelClass}>Outline</label>
@@ -699,7 +703,7 @@ export function ContentCalendar({
           onAddClick={openAdd}
           onDropPost={handleDropPost}
           onDayClick={(key) => { setModalDate(modalDate === key ? null : key); setAddForDate(null); }}
-          canDrag={(post) => post.createdBy !== "founder" || post.clientApproved}
+          canDrag={() => true}
           renderChip={(post) => {
             const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
             const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);

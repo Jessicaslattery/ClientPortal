@@ -191,6 +191,17 @@ export async function updatePostDetails(formData: FormData) {
   const postId = formData.get("postId") as string;
   const isStory = formData.get("isStory") === "true";
 
+  const dateStr = String(formData.get("postDate") ?? "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const d = new Date(`${dateStr}T12:00:00Z`);
+    if (!isNaN(d.getTime())) {
+      await prisma.contentPost.updateMany({
+        where: { id: postId, clientProfileId: session.clientProfileId },
+        data: { postDate: d, month: dateStr.slice(0, 7) },
+      });
+    }
+  }
+
   if (isStory) {
     await prisma.contentPost.updateMany({
       where: { id: postId, clientProfileId: session.clientProfileId },
@@ -229,10 +240,6 @@ export async function reschedulePost(postId: string, newDateISO: string) {
     where: { id: postId, clientProfileId: session.clientProfileId },
   });
   if (!post) return;
-
-  // A founder-planned post still awaiting sign-off can't be silently moved.
-  // the client needs to approve or request changes first.
-  if (post.createdBy === "founder" && !post.clientApproved) return;
 
   const postDate = new Date(newDateISO);
   const month = `${postDate.getFullYear()}-${String(postDate.getMonth() + 1).padStart(2, "0")}`;
