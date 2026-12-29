@@ -159,21 +159,18 @@ function PostRow({
               Feedback
             </span>
           )}
-          {post.createdBy === "founder" && (
-            <span className={`text-[10px] tracking-[0.08em] px-2 py-0.5 rounded-full ${post.clientApproved ? "text-[#2D6A4F] bg-[#EAF3DE]" : "text-[#B7791F] bg-[#FEF3C7]"}`}>
-              {post.clientApproved ? "Approved" : "Awaiting approval"}
-            </span>
-          )}
           {isPosted && (
             <span className="text-[10px] tracking-[0.08em] text-[#2D6A4F] bg-[#EAF3DE] px-2 py-0.5 rounded-full">Posted</span>
           )}
-          {isPosted && (
-            <span className="hidden md:flex items-center gap-3 text-[10px] text-[#7a7268]" title="Likes, comments, saves, shares">
-              <span>Likes {post.likes ?? "-"}</span>
-              <span>Comments {post.comments ?? "-"}</span>
-              <span>Saves {post.saves ?? "-"}</span>
-              <span>Shares {post.shares ?? "-"}</span>
-            </span>
+          {!story && (
+            <div className="hidden md:grid grid-cols-4 gap-4 text-center" title="Likes, comments, saves, shares">
+              {([["Likes", post.likes], ["Comments", post.comments], ["Saves", post.saves], ["Shares", post.shares]] as const).map(([l, v]) => (
+                <div key={l} className="w-14">
+                  <p className={`text-sm leading-none ${v == null ? "text-[#d8d2c8]" : "text-[#1A1917]"}`}>{v ?? "-"}</p>
+                  <p className="text-[8px] tracking-[0.1em] uppercase text-[#b0a89e] mt-1">{l}</p>
+                </div>
+              ))}
+            </div>
           )}
           <span
             className="px-2.5 py-1 rounded-full text-[10px] tracking-[0.08em] font-medium"
@@ -617,7 +614,6 @@ export function FounderContentCalendar({
             posts={posts}
             onDropPost={(postId, dateKey) => founderReschedulePostAction(postId, clientProfileId, dateKey)}
             renderChip={(post) => {
-              const pendingApproval = post.createdBy === "founder" && !post.clientApproved;
               const posted = post.status === "complete" || post.productionStage === "posted" || !!post.publishedLink;
               const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
               const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);
@@ -628,7 +624,6 @@ export function FounderContentCalendar({
                     <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase" style={{ color }}>
                       <span>{label}</span>
                       {post.clientFeedback && <span className="ml-auto text-[#9B2335]" title="Client requested changes">●</span>}
-                      {!post.clientFeedback && pendingApproval && <span className="ml-auto text-[#B7791F]" title="Awaiting client approval">●</span>}
                       {posted && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
                     </div>
                     <p className="text-[10px] leading-snug text-[#1A1917] line-clamp-3 break-words">{text}</p>

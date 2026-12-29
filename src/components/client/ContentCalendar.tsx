@@ -483,7 +483,6 @@ function PostContent({ post }: { post: Post }) {
       </div>
 
       <StatusButtons post={post} />
-      <ApprovalPanel post={post} />
 
       {editing ? (
         <form action={formAction} className="space-y-4 pt-1">
@@ -702,7 +701,6 @@ export function ContentCalendar({
           onDayClick={(key) => { setModalDate(modalDate === key ? null : key); setAddForDate(null); }}
           canDrag={(post) => post.createdBy !== "founder" || post.clientApproved}
           renderChip={(post) => {
-            const pendingApproval = post.createdBy === "founder" && !post.clientApproved;
             const color = TYPE_COLORS[post.contentType] ?? "#7a7268";
             const label = isStory(post) ? "Story" : (POST_TYPE_LABELS[post.contentType] ?? post.contentType);
             const text = isStory(post) ? (post.planDetails?.slice(0, 90) || "Story") : (post.topic || post.hook || "Untitled");
@@ -711,8 +709,7 @@ export function ContentCalendar({
                 <div className="rounded-lg bg-white border border-[#EDEBE6] hover:border-[#C8B89A] transition-colors px-1.5 py-1 space-y-0.5" style={{ borderLeft: `3px solid ${color}` }}>
                   <div className="flex items-center gap-1 text-[8px] tracking-[0.08em] uppercase" style={{ color }}>
                     <span>{label}</span>
-                    {pendingApproval && <span className="ml-auto text-[#B7791F]" title="Awaiting your approval">●</span>}
-                    {!pendingApproval && post.status === "complete" && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
+                    {post.status === "complete" && <span className="ml-auto text-[#2D6A4F] normal-case tracking-normal">Posted</span>}
                   </div>
                   <p className="text-[10px] leading-snug text-[#1A1917] line-clamp-3 break-words">{text}</p>
                 </div>
@@ -814,7 +811,7 @@ function ListView({ posts }: { posts: Post[] }) {
                     </span>
                   </td>
                   <td className="px-3 py-2.5 text-[10px] text-[#7a7268] whitespace-nowrap">
-                    {posted ? `Likes ${post.likes ?? "-"} · Comments ${post.comments ?? "-"} · Saves ${post.saves ?? "-"} · Shares ${post.shares ?? "-"}` : ""}
+                    {story ? "" : `Likes ${post.likes ?? "-"} · Comments ${post.comments ?? "-"} · Saves ${post.saves ?? "-"} · Shares ${post.shares ?? "-"}`}
                   </td>
                 </tr>
                 {open && (
